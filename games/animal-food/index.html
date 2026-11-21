@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-component="animal-food-game">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="color-scheme" content="light">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Animals &amp; Food</title>
+    <link rel="stylesheet" href="animal-food.css">
+    <link rel="stylesheet" href="../../static/performance.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="top-btn" href="../index.html">← Games</a>
+        <h1 class="activity-title">Animals &amp; Food</h1>
+        <button class="top-btn" id="fs-btn" type="button" title="Fullscreen">⛶</button>
+    </header>
+
+    <main class="stage">
+        <div class="pic-card">
+            <div class="pic-frame" id="pic-frame">
+                <img id="animal-img" alt="" draggable="false">
+            </div>
+        </div>
+
+        <div class="info">
+            <div class="name" id="animal-name">Monica</div>
+
+            <div class="sentence" id="sentence"></div>
+
+            <div class="hint-row">
+                <button class="hint-toggle" id="hint-toggle" type="button" aria-pressed="false">
+                    <span class="toggle-ic" aria-hidden="true">💡</span>
+                    <span class="toggle-label">Show Vocabulary Hints</span>
+                </button>
+                <div class="hints" id="hints" hidden>
+                    <span class="hint-chip">Animal: <b id="hint-animal"></b></span>
+                    <span class="hint-chip">Food: <b id="hint-food"></b></span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="nav">
+        <button class="nav-btn prev-btn" id="prev-btn" type="button">
+            <span aria-hidden="true">◀</span> Previous
+        </button>
+        <span class="counter" id="counter">1 / 36</span>
+        <button class="nav-btn next-btn" id="next-btn" type="button">
+            Next Animal <span aria-hidden="true">▶</span>
+        </button>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="animal-food.js"></script>
+    <script src="../../version-display.js"></script>
+</body>
+</html>

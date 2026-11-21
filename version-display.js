@@ -21,6 +21,7 @@
     "quiz-game":{"n":"Grammar Quiz","v":"1.1.0","d":"2026-05-30"},
     "grammar-quiz":{"n":"Grammar Quiz","v":"1.0.0","d":"2026-09-27"},
     "likes-game":{"n":"Likes & Dislikes","v":"1.0.0","d":"2026-10-23"},
+    "animal-food-game":{"n":"Animals & Food","v":"1.0.1","d":"2026-11-21"},
     "routines-game":{"n":"Daily Routines","v":"1.0.0","d":"2026-10-24"},
     "town-game":{"n":"Town","v":"1.0.0","d":"2026-11-13"},
     "mystery-game":{"n":"Mystery Animal","v":"1.0.0","d":"2026-11-16"},

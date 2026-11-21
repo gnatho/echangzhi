@@ -199,6 +199,17 @@
       "games/likes/likes.css"
     ]
   },
+  "animal-food-game": {
+    "name": "Animals & Food",
+    "version": "1.0.1",
+    "date": "2026-11-21",
+    "files": [
+      "games/animal-food/index.html",
+      "games/animal-food/animal-food.js",
+      "games/animal-food/animal-food.css",
+      "games/animal-food/data.js"
+    ]
+  },
   "routines-game": {
     "name": "Daily Routines",
     "version": "1.0.0",
