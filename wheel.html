@@ -17,8 +17,8 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at 50% 35%, #5b6ee1 0%, #3b2d7a 55%, #1e1646 100%);
             color: white;
             min-height: 100vh;
             min-height: 100dvh;
@@ -26,68 +26,104 @@
             align-items: center;
             justify-content: center;
             touch-action: manipulation;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Subtle ambient stage glow */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: -20%;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 215, 0, 0.12), transparent 40%),
+                radial-gradient(circle at 80% 75%, rgba(46, 204, 113, 0.12), transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(102, 126, 234, 0.25), transparent 60%);
+            pointer-events: none;
+            z-index: 0;
         }
 
         #wheelModal.flipped {
             transform: rotate(180deg);
-            transition: transform 0.3s ease;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Top bar buttons */
+        .back-btn,
+        .flip-btn,
+        .fullscreen-btn,
+        .sound-btn {
+            position: fixed;
+            top: 18px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            color: #4a3f99;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 999px;
+            padding: 10px 20px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            z-index: 100;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            user-select: none;
+        }
+
+        .back-btn:hover,
+        .flip-btn:hover,
+        .fullscreen-btn:hover,
+        .sound-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+            background: #ffffff;
+        }
+
+        .back-btn:active,
+        .flip-btn:active,
+        .fullscreen-btn:active,
+        .sound-btn:active {
+            transform: translateY(0) scale(0.96);
         }
 
         .back-btn {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            background: white;
-            color: #667eea;
-            border: none;
-            border-radius: 25px;
-            padding: 12px 25px;
-            font-size: 1.2rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-decoration: none;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            z-index: 100;
+            left: 18px;
         }
 
         .fullscreen-btn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: white;
-            color: #667eea;
-            border: none;
-            border-radius: 25px;
-            padding: 12px 20px;
-            font-size: 1.2rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            z-index: 100;
+            right: 18px;
+            padding: 10px 16px;
         }
 
         .flip-btn {
-            position: absolute;
-            top: 20px;
-            right: 140px;
-            background: white;
-            color: #667eea;
-            border: none;
-            border-radius: 25px;
-            padding: 12px 20px;
-            font-size: 1.2rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            z-index: 100;
+            right: 80px;
+            padding: 10px 16px;
         }
 
+        .sound-btn {
+            right: 142px;
+            padding: 10px 16px;
+        }
+
+        .sound-btn.muted {
+            opacity: 0.72;
+            color: #7f8c8d;
+        }
+
+        /* Wheel stage */
         .wheel-modal {
             display: flex !important;
             position: relative !important;
             background: transparent !important;
-            width: min(85vw, 75vh);
-            height: min(85vw, 75vh);
+            width: min(84vw, 74vh);
+            height: min(84vw, 74vh);
+            z-index: 10;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .wheel-container {
@@ -96,15 +132,30 @@
             height: 100%;
         }
 
+        /* Soft spotlight halo behind the wheel */
+        .wheel-container::before {
+            content: '';
+            position: absolute;
+            inset: -5%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
         .wheel {
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            border: 8px solid #ffffff;
-            box-shadow: 0 0 0 4px #e1e8ed, 0 15px 50px rgba(0,0,0,0.5);
+            border: 10px solid #ffffff;
+            box-shadow:
+                0 0 0 5px #ffd166,
+                0 0 0 9px rgba(255, 255, 255, 0.35),
+                0 22px 60px rgba(0, 0, 0, 0.55);
             transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
             overflow: hidden;
-            background: white;
+            background: #241b52;
+            position: relative;
         }
 
         .wheel svg {
@@ -113,49 +164,68 @@
             display: block;
         }
 
+        /* Styled pointer / flapper */
         .wheel-pointer {
             position: absolute;
-            top: -20px;
+            top: -24px;
             left: 50%;
             transform: translateX(-50%);
-            width: 0;
-            height: 0;
-            border-left: 22px solid transparent;
-            border-right: 22px solid transparent;
-            border-top: 40px solid #ff4757;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
-            z-index: 10;
+            transform-origin: 50% 8px;
+            width: 46px;
+            height: 52px;
+            z-index: 15;
+            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+            pointer-events: none;
+            transition: transform 0.06s ease-out;
         }
 
+        .wheel-pointer.tick {
+            transform: translateX(-50%) rotate(-18deg);
+        }
+
+        /* Center Spin Button */
         .wheel-spin-btn {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: min(16vw, 14vh, 90px);
-            height: min(16vw, 14vh, 90px);
-            background: white;
-            border: 5px solid #ff4757;
+            width: min(18vw, 15vh, 98px);
+            height: min(18vw, 15vh, 98px);
+            background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f4f6fb 70%, #dfe6f2 100%);
+            border: 6px solid #ff4757;
             color: #ff4757;
             border-radius: 50%;
             font-size: clamp(14px, 3vw, 20px);
             font-weight: 900;
+            letter-spacing: 0.5px;
             cursor: pointer;
-            z-index: 5;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            transition: transform 0.1s, background 0.2s;
+            z-index: 12;
+            box-shadow:
+                0 0 0 4px rgba(255, 255, 255, 0.85),
+                0 8px 22px rgba(0, 0, 0, 0.4);
+            transition: transform 0.12s ease, background 0.2s ease, box-shadow 0.2s ease;
+            user-select: none;
+        }
+
+        .wheel-spin-btn:not(:disabled):hover {
+            transform: translate(-50%, -50%) scale(1.06);
+            box-shadow:
+                0 0 0 5px rgba(255, 255, 255, 0.95),
+                0 10px 28px rgba(255, 71, 87, 0.45);
         }
 
         .wheel-spin-btn:active {
-            transform: translate(-50%, -50%) scale(0.95);
+            transform: translate(-50%, -50%) scale(0.94);
         }
 
         .wheel-spin-btn:disabled {
-            border-color: #ccc;
-            color: #aaa;
+            border-color: #cbd5e1;
+            color: #94a3b8;
             cursor: not-allowed;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
         }
 
+        /* Fullscreen Result Overlay */
         .fullscreen-result {
             display: none;
             position: fixed;
@@ -164,103 +234,176 @@
             width: 100vw;
             height: 100vh;
             height: 100dvh;
-            background: rgba(255, 255, 255, 0.95);
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.97) 0%, rgba(240, 244, 255, 0.94) 100%);
+            backdrop-filter: blur(10px);
             z-index: 2000;
             justify-content: center;
             align-items: center;
             flex-direction: column;
             cursor: pointer;
+            overflow: hidden;
         }
 
         .fullscreen-result.active {
             display: flex;
         }
 
+        #confettiCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .result-badge {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
+        }
+
         .fullscreen-result .result-text {
-            font-size: clamp(100px, 30vw, 250px);
+            font-size: clamp(104px, 30vw, 240px);
             font-weight: 900;
-            text-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            line-height: 1;
+            text-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
             opacity: 0;
             transform: scale(0.5);
+            -webkit-text-stroke: 3px rgba(255, 255, 255, 0.9);
         }
 
         @keyframes burstIn {
-            0% { opacity: 0; transform: scale(0.2) rotate(-15deg); }
-            60% { opacity: 1; transform: scale(1.1) rotate(5deg); }
+            0% { opacity: 0; transform: scale(0.2) rotate(-14deg); }
+            60% { opacity: 1; transform: scale(1.12) rotate(4deg); }
             80% { transform: scale(0.95) rotate(-2deg); }
             100% { opacity: 1; transform: scale(1) rotate(0deg); }
         }
 
+        @keyframes shakeIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            45% { opacity: 1; transform: scale(1.06) rotate(-5deg); }
+            65% { transform: scale(1) rotate(5deg); }
+            80% { transform: scale(1) rotate(-3deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
         @keyframes fadeInPulse {
-            0%, 100% { opacity: 0.4; }
+            0%, 100% { opacity: 0.45; }
             50% { opacity: 1; }
         }
 
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(8px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
         .fullscreen-result.active .result-text {
-            animation: burstIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            animation: burstIn 0.75s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .fullscreen-result.active .result-text.lose {
+            animation: shakeIn 0.7s ease-out forwards;
         }
 
         .fullscreen-result .tap-continue {
-            margin-top: 30px;
-            font-size: 24px;
-            color: #888;
-            font-weight: bold;
+            position: relative;
+            z-index: 2;
+            margin-top: 26px;
+            font-size: clamp(16px, 3vw, 22px);
+            color: #64748b;
+            font-weight: 700;
             opacity: 0;
             animation: fadeInPulse 2s infinite;
-            animation-delay: 1s;
+            animation-delay: 0.9s;
         }
 
         .spin-again-btn {
-            margin-top: 20px;
-            padding: 15px 40px;
+            position: relative;
+            z-index: 2;
+            margin-top: 28px;
+            padding: 15px 42px;
             font-size: 22px;
-            font-weight: 700;
+            font-weight: 800;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.45);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
             opacity: 0;
-            animation: fadeIn 0.5s ease-out forwards;
-            animation-delay: 0.5s;
-        }
-
-        @keyframes fadeIn {
-            0% { opacity: 0; }
-            100% { opacity: 1; }
+            animation: fadeIn 0.45s ease-out forwards;
+            animation-delay: 0.45s;
         }
 
         .spin-again-btn:hover {
-            transform: scale(1.05);
+            transform: scale(1.06);
+            box-shadow: 0 12px 28px rgba(102, 126, 234, 0.55);
+        }
+
+        .spin-again-btn:active {
+            transform: scale(0.97);
+        }
+
+        @media (max-width: 520px) {
+            .back-btn,
+            .flip-btn,
+            .fullscreen-btn,
+            .sound-btn {
+                top: 12px;
+                padding: 8px 14px;
+                font-size: 0.95rem;
+            }
+            .back-btn { left: 12px; }
+            .fullscreen-btn { right: 12px; }
+            .flip-btn { right: 64px; }
+            .sound-btn { right: 116px; }
         }
     </style>
     <link rel="stylesheet" href="static/performance.css">
 </head>
 <body>
-
     <a class="back-btn" href="index.html">← Back</a>
-    <button class="flip-btn" onclick="toggleFlip()">↔</button>
-    <button class="fullscreen-btn" onclick="toggleFullscreen()">⛶</button>
+    <button class="sound-btn" id="soundBtn" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+    <button class="flip-btn" onclick="toggleFlip()" aria-label="Flip wheel" title="Flip wheel">🔄</button>
+    <button class="fullscreen-btn" onclick="toggleFullscreen()" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
 
     <div class="wheel-modal" id="wheelModal">
         <div class="wheel-container">
-            <div class="wheel-pointer"></div>
+            <div class="wheel-pointer" id="wheelPointer">
+                <svg viewBox="0 0 46 52" width="46" height="52" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="pointerGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ff6b81"/>
+                            <stop offset="100%" stop-color="#e8293b"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M23 50 L4 14 C2 7 8 2 15 2 L31 2 C38 2 44 7 42 14 Z" fill="url(#pointerGrad)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+                    <circle cx="23" cy="13" r="5" fill="#ffffff"/>
+                </svg>
+            </div>
             <div class="wheel" id="wheel"></div>
             <button class="wheel-spin-btn" id="spinBtn" onclick="spinWheel()">SPIN</button>
         </div>
     </div>
 
     <div id="fullscreenResult" class="fullscreen-result" onclick="handleOverlayClick(event)">
-        <div id="fsResultText" class="result-text">+3</div>
+        <canvas id="confettiCanvas"></canvas>
+        <div class="result-badge">
+            <div id="fsResultText" class="result-text">+3</div>
+        </div>
         <button id="spinAgainBtn" class="spin-again-btn" onclick="spinWheelAgain(event)">Spin again</button>
         <div class="tap-continue">Tap outside to close</div>
     </div>
 
     <script>
-        // Audio
+        // Audio (Web Audio API)
         let audioCtx = null;
+        let isMuted = false;
 
         function initAudio() {
             if (!audioCtx) {
@@ -271,59 +414,160 @@
             }
         }
 
-        function playTone(freq, type, duration, vol=0.1) {
-            if (!audioCtx) return;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            
-            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
-            
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + duration);
+        function toggleSound() {
+            isMuted = !isMuted;
+            const btn = document.getElementById('soundBtn');
+            btn.textContent = isMuted ? '🔇' : '🔊';
+            btn.classList.toggle('muted', isMuted);
+            if (!isMuted) {
+                initAudio();
+                soundButtonClick();
+            }
         }
 
-        function soundTick() { playTone(800, 'triangle', 0.05, 0.05); }
-        function soundPop() { playTone(400, 'sine', 0.15, 0.2); }
-        function soundNeutral() { playTone(300, 'triangle', 0.2, 0.15); }
-
-        function soundWin() {
-            if(!audioCtx) return;
+        function soundButtonClick() {
+            if (isMuted || !audioCtx) return;
             const now = audioCtx.currentTime;
-            const notes = [440, 554.37, 659.25, 880];
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(760, now + 0.045);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.06);
+        }
+
+        // Crisp wooden/plastic peg tick
+        function soundTick() {
+            if (isMuted || !audioCtx) return;
+            const now = audioCtx.currentTime;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(950, now);
+            osc.frequency.exponentialRampToValueAtTime(320, now + 0.032);
+
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.04);
+        }
+
+        // +1 cheerful upward pop
+        function soundPop() {
+            if (isMuted || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const notes = [440, 587.33];
             notes.forEach((freq, i) => {
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.type = 'sine';
-                osc.frequency.value = freq;
-                gain.gain.setValueAtTime(0, now + i*0.1);
-                gain.gain.linearRampToValueAtTime(0.15, now + i*0.1 + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + i*0.1 + 0.3);
+                osc.frequency.setValueAtTime(freq, now + i * 0.07);
+                gain.gain.setValueAtTime(0.16, now + i * 0.07);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.16);
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
-                osc.start(now + i*0.1);
-                osc.stop(now + i*0.1 + 0.3);
+                osc.start(now + i * 0.07);
+                osc.stop(now + i * 0.07 + 0.17);
             });
         }
 
-        function soundLose() {
-            if(!audioCtx) return;
+        // 0 playful neutral marimba-like two-note chime
+        function soundNeutral() {
+            if (isMuted || !audioCtx) return;
             const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(300, now);
-            osc.frequency.exponentialRampToValueAtTime(150, now + 0.5);
-            gain.gain.setValueAtTime(0.15, now);
-            gain.gain.linearRampToValueAtTime(0.01, now + 0.5);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 0.5);
+            [392, 349.23].forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + i * 0.11);
+                gain.gain.setValueAtTime(0.14, now + i * 0.11);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.18);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + i * 0.11);
+                osc.stop(now + i * 0.11 + 0.2);
+            });
+        }
+
+        // +2 / +3 game-show fanfare
+        function soundWin(isJackpot) {
+            if (isMuted || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const notes = isJackpot
+                ? [523.25, 659.25, 783.99, 1046.5, 1318.51]
+                : [440, 554.37, 659.25, 880];
+
+            notes.forEach((freq, i) => {
+                const t = now + i * 0.085;
+                const osc = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.value = freq;
+                osc2.type = 'sine';
+                osc2.frequency.value = freq * 2;
+
+                const subGain = audioCtx.createGain();
+                subGain.gain.value = 0.22;
+
+                gain.gain.setValueAtTime(0.001, t);
+                gain.gain.linearRampToValueAtTime(0.16, t + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + (i === notes.length - 1 ? 0.55 : 0.28));
+
+                osc.connect(gain);
+                osc2.connect(subGain);
+                subGain.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(t);
+                osc2.start(t);
+                osc.stop(t + 0.6);
+                osc2.stop(t + 0.6);
+            });
+        }
+
+        // -1 lighthearted cartoon "wah-wah" slide
+        function soundLose() {
+            if (isMuted || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const notes = [
+                { start: 311.13, end: 293.66, t: 0, dur: 0.22 },
+                { start: 277.18, end: 185.00, t: 0.22, dur: 0.45 }
+            ];
+
+            notes.forEach(n => {
+                const osc = audioCtx.createOscillator();
+                const filter = audioCtx.createBiquadFilter();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(n.start, now + n.t);
+                osc.frequency.exponentialRampToValueAtTime(n.end, now + n.t + n.dur);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(900, now + n.t);
+                filter.frequency.exponentialRampToValueAtTime(420, now + n.t + n.dur);
+
+                gain.gain.setValueAtTime(0.001, now + n.t);
+                gain.gain.linearRampToValueAtTime(0.13, now + n.t + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.dur);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + n.t);
+                osc.stop(now + n.t + n.dur + 0.02);
+            });
         }
 
         document.body.addEventListener('click', initAudio, { once: true });
@@ -335,16 +579,26 @@
             '+3': '#f1c40f',
             '+2': '#2ecc71',
             '+1': '#3498db',
-            '0':  '#9b59b6',
+            '0': '#9b59b6',
             '-1': '#e74c3c'
+        };
+        const gradientPalette = {
+            '+3': ['#ffe066', '#f39c12'],
+            '+2': ['#58e88f', '#20a85a'],
+            '+1': ['#5dade2', '#2471a3'],
+            '0':  ['#bb8fce', '#7d3c98'],
+            '-1': ['#ff7675', '#c0392b']
         };
 
         let currentRotation = 0;
         let isSpinning = false;
         let isFlipped = false;
-        let tickInterval;
+        let tickRafId = null;
+        let confettiRafId = null;
 
         function toggleFlip() {
+            initAudio();
+            soundButtonClick();
             isFlipped = !isFlipped;
             document.getElementById('wheelModal').classList.toggle('flipped', isFlipped);
         }
@@ -354,10 +608,51 @@
             const numSegments = wheelSegments.length;
             const TWO_PI = 2 * Math.PI;
             const segmentAngle = TWO_PI / numSegments;
-            const cx = 150, cy = 150, r = 148;
+            const cx = 150, cy = 150, r = 146;
 
-            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            const svgNS = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(svgNS, 'svg');
             svg.setAttribute('viewBox', '0 0 300 300');
+
+            // Gradients
+            const defs = document.createElementNS(svgNS, 'defs');
+            Object.entries(gradientPalette).forEach(([key, [light, dark]]) => {
+                const grad = document.createElementNS(svgNS, 'radialGradient');
+                grad.setAttribute('id', `grad-${key.replace('+', 'pos').replace('-', 'neg')}`);
+                grad.setAttribute('cx', '50%');
+                grad.setAttribute('cy', '50%');
+                grad.setAttribute('r', '55%');
+
+                const s1 = document.createElementNS(svgNS, 'stop');
+                s1.setAttribute('offset', '25%');
+                s1.setAttribute('stop-color', light);
+                const s2 = document.createElementNS(svgNS, 'stop');
+                s2.setAttribute('offset', '100%');
+                s2.setAttribute('stop-color', dark);
+
+                grad.appendChild(s1);
+                grad.appendChild(s2);
+                defs.appendChild(grad);
+            });
+
+            // Subtle glossy top sheen
+            const sheenGrad = document.createElementNS(svgNS, 'linearGradient');
+            sheenGrad.setAttribute('id', 'wheelSheen');
+            sheenGrad.setAttribute('x1', '0%');
+            sheenGrad.setAttribute('y1', '0%');
+            sheenGrad.setAttribute('x2', '0%');
+            sheenGrad.setAttribute('y2', '100%');
+            const sh1 = document.createElementNS(svgNS, 'stop');
+            sh1.setAttribute('offset', '0%');
+            sh1.setAttribute('stop-color', 'rgba(255,255,255,0.22)');
+            const sh2 = document.createElementNS(svgNS, 'stop');
+            sh2.setAttribute('offset', '50%');
+            sh2.setAttribute('stop-color', 'rgba(255,255,255,0)');
+            sheenGrad.appendChild(sh1);
+            sheenGrad.appendChild(sh2);
+            defs.appendChild(sheenGrad);
+
+            svg.appendChild(defs);
 
             wheelSegments.forEach((value, index) => {
                 const startAngle = index * segmentAngle - Math.PI / 2;
@@ -368,41 +663,134 @@
                 const x2 = cx + r * Math.cos(endAngle);
                 const y2 = cy + r * Math.sin(endAngle);
 
-                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                const gradId = `grad-${value.replace('+', 'pos').replace('-', 'neg')}`;
+                const path = document.createElementNS(svgNS, 'path');
                 path.setAttribute('d', `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} Z`);
-                path.setAttribute('fill', friendlyColors[value]);
-                path.setAttribute('stroke', '#ffffff');
-                path.setAttribute('stroke-width', '2');
+                path.setAttribute('fill', `url(#${gradId})`);
+                path.setAttribute('stroke', 'rgba(255,255,255,0.9)');
+                path.setAttribute('stroke-width', '2.5');
                 svg.appendChild(path);
 
                 const midAngle = startAngle + segmentAngle / 2;
-                const textR = r * 0.70;
+                const textR = r * 0.68;
                 const tx = cx + textR * Math.cos(midAngle);
                 const ty = cy + textR * Math.sin(midAngle);
                 const rotateDeg = (midAngle * 180 / Math.PI) + 90;
 
-                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                const text = document.createElementNS(svgNS, 'text');
                 text.setAttribute('x', tx);
                 text.setAttribute('y', ty);
                 text.setAttribute('text-anchor', 'middle');
                 text.setAttribute('dominant-baseline', 'central');
                 text.setAttribute('fill', 'white');
-                text.setAttribute('font-size', value === '+3' ? '24' : '20');
+                text.setAttribute('font-size', value === '+3' ? '26' : '22');
                 text.setAttribute('font-weight', '900');
                 text.setAttribute('transform', `rotate(${rotateDeg}, ${tx}, ${ty})`);
-                text.setAttribute('style', 'text-shadow: 1px 1px 3px rgba(0,0,0,0.3);');
+                text.setAttribute('style', 'text-shadow: 0 2px 4px rgba(0,0,0,0.35);');
                 text.textContent = value;
                 svg.appendChild(text);
+
+                // Rim peg on each divider
+                const pegX = cx + (r - 6) * Math.cos(startAngle);
+                const pegY = cy + (r - 6) * Math.sin(startAngle);
+                const peg = document.createElementNS(svgNS, 'circle');
+                peg.setAttribute('cx', pegX);
+                peg.setAttribute('cy', pegY);
+                peg.setAttribute('r', '3.5');
+                peg.setAttribute('fill', '#ffffff');
+                peg.setAttribute('stroke', 'rgba(0,0,0,0.25)');
+                peg.setAttribute('stroke-width', '1');
+                svg.appendChild(peg);
             });
+
+            // Inner decorative ring
+            const innerRing = document.createElementNS(svgNS, 'circle');
+            innerRing.setAttribute('cx', cx);
+            innerRing.setAttribute('cy', cy);
+            innerRing.setAttribute('r', r - 1);
+            innerRing.setAttribute('fill', 'url(#wheelSheen)');
+            innerRing.setAttribute('pointer-events', 'none');
+            svg.appendChild(innerRing);
 
             wheel.innerHTML = '';
             wheel.appendChild(svg);
         }
 
+        function triggerPointerTick() {
+            const pointer = document.getElementById('wheelPointer');
+            pointer.classList.add('tick');
+            clearTimeout(pointer._tickTimeout);
+            pointer._tickTimeout = setTimeout(() => {
+                pointer.classList.remove('tick');
+            }, 65);
+        }
+
+        function launchConfetti(palette) {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            if (confettiRafId) cancelAnimationFrame(confettiRafId);
+
+            const pieces = Array.from({ length: 85 }, () => ({
+                x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+                y: canvas.height / 2 - 40,
+                vx: (Math.random() - 0.5) * 16,
+                vy: -Math.random() * 14 - 4,
+                size: Math.random() * 8 + 5,
+                color: palette[Math.floor(Math.random() * palette.length)],
+                rot: Math.random() * Math.PI * 2,
+                vRot: (Math.random() - 0.5) * 0.25,
+                alpha: 1
+            }));
+
+            function frame() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let alive = false;
+                pieces.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.38;
+                    p.vx *= 0.99;
+                    p.rot += p.vRot;
+                    if (p.y < canvas.height + 30) {
+                        alive = true;
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rot);
+                        ctx.fillStyle = p.color;
+                        ctx.globalAlpha = Math.max(0, p.alpha);
+                        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.6);
+                        ctx.restore();
+                    }
+                });
+                if (alive) {
+                    confettiRafId = requestAnimationFrame(frame);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            confettiRafId = requestAnimationFrame(frame);
+        }
+
+        function stopConfetti() {
+            if (confettiRafId) {
+                cancelAnimationFrame(confettiRafId);
+                confettiRafId = null;
+            }
+            const canvas = document.getElementById('confettiCanvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
         function spinWheel() {
             if (isSpinning) return;
             initAudio();
-            
+            soundButtonClick();
+
             isSpinning = true;
             const wheel = document.getElementById('wheel');
             const spinBtn = document.getElementById('spinBtn');
@@ -410,40 +798,62 @@
 
             const targetIndex = Math.floor(Math.random() * 12);
             const finalResult = wheelSegments[targetIndex];
-            
+
             const segmentAngle = 360 / 12;
             const targetAngle = 360 - (targetIndex * segmentAngle) - (segmentAngle / 2);
-            
+
             const spins = 5;
+            const startRotation = currentRotation;
             const newRotation = currentRotation + (spins * 360) + targetAngle - (currentRotation % 360);
             currentRotation = newRotation;
-            
+
             wheel.style.transform = `rotate(${newRotation}deg)`;
 
-            let ticks = 0;
-            const maxTicks = 20;
-            tickInterval = setInterval(() => {
-                soundTick();
-                ticks++;
-                if (ticks >= maxTicks) clearInterval(tickInterval);
-            }, 180);
+            // Synced decelerating peg ticks over the 4000ms spin
+            const duration = 4000;
+            const startTime = performance.now();
+            let lastSegment = Math.floor(startRotation / segmentAngle);
+
+            if (tickRafId) cancelAnimationFrame(tickRafId);
+            function trackTicks(now) {
+                const t = Math.min(1, (now - startTime) / duration);
+                // Smooth deceleration curve matching CSS cubic-bezier(0.17, 0.67, 0.12, 0.99)
+                const eased = 1 - Math.pow(1 - t, 3.6);
+                const angle = startRotation + (newRotation - startRotation) * eased;
+                const seg = Math.floor(angle / segmentAngle);
+                if (seg !== lastSegment) {
+                    lastSegment = seg;
+                    soundTick();
+                    triggerPointerTick();
+                }
+                if (t < 1 && isSpinning) {
+                    tickRafId = requestAnimationFrame(trackTicks);
+                }
+            }
+            tickRafId = requestAnimationFrame(trackTicks);
 
             setTimeout(() => {
-                clearInterval(tickInterval);
-                
+                if (tickRafId) cancelAnimationFrame(tickRafId);
+
                 const fsOverlay = document.getElementById('fullscreenResult');
                 const fsText = document.getElementById('fsResultText');
-                
+
                 fsText.textContent = finalResult;
                 fsText.style.color = friendlyColors[finalResult];
+                fsText.classList.toggle('lose', finalResult === '-1');
                 fsOverlay.classList.add('active');
 
-                if (finalResult === '+2' || finalResult === '+3') {
-                    soundWin();
+                if (finalResult === '+3') {
+                    soundWin(true);
+                    launchConfetti(['#f1c40f', '#ff6b81', '#2ecc71', '#3498db', '#a29bfe']);
+                } else if (finalResult === '+2') {
+                    soundWin(false);
+                    launchConfetti(['#2ecc71', '#f1c40f', '#3498db', '#ffffff']);
                 } else if (finalResult === '-1') {
                     soundLose();
                 } else if (finalResult === '+1') {
                     soundPop();
+                    launchConfetti(['#3498db', '#74b9ff', '#ffffff']);
                 } else {
                     soundNeutral();
                 }
@@ -456,6 +866,9 @@
 
         function spinWheelAgain(event) {
             event.stopPropagation();
+            initAudio();
+            soundButtonClick();
+            stopConfetti();
             document.getElementById('fullscreenResult').classList.remove('active');
             const spinBtn = document.getElementById('spinBtn');
             spinBtn.disabled = false;
@@ -466,11 +879,14 @@
 
         function handleOverlayClick(event) {
             if (event.target.id === 'fullscreenResult' || event.target.classList.contains('tap-continue')) {
+                stopConfetti();
                 document.getElementById('fullscreenResult').classList.remove('active');
             }
         }
 
         function toggleFullscreen() {
+            initAudio();
+            soundButtonClick();
             if (!document.fullscreenElement) {
                 document.documentElement.requestFullscreen().catch(() => {});
             } else {
@@ -480,6 +896,6 @@
 
         createWheel();
     </script>
-<script src="version-display.js"></script>
+    <script src="version-display.js"></script>
 </body>
 </html>
