@@ -195,6 +195,18 @@ const PHONEME_DATA = [
             "[st]ool", "[st]ove", "[st]udy", "[st]eel", "[st]eam",
             "[st]uff", "[st]ock", "[st]ump", "[st]are", "[st]ate"
         ]
+    },
+    {
+        key: "sSh",
+        name: "S/SH",
+        words: [
+            "[s]un", "[s]it", "[s]ad", "[s]ip", "[s]ix",
+            "[s]et", "[s]at", "[s]ee", "[s]ock", "[s]oap",
+            "[s]and", "[s]ink", "[s]ell", "[s]ong", "[s]oup",
+            "[sh]ip", "[sh]op", "[sh]ell", "[sh]eep", "[sh]oe",
+            "[sh]ut", "[sh]ed", "[sh]ow", "[sh]in", "[sh]ark",
+            "[sh]irt", "[sh]ort", "[sh]e", "fi[sh]", "di[sh]"
+        ]
     }
 ];
 
