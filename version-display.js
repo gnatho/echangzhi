@@ -2,6 +2,7 @@
   var registry = {
     "hub":{"n":"Hub Page","v":"1.0.0","d":"2026-05-07"},
     "phonics-app":{"n":"Phonics App","v":"1.0.0","d":"2026-05-07"},
+    "phonics2-app":{"n":"Phonics 2 — Sound Sweep","v":"1.0.0","d":"2026-12-03"},
     "spin-wheel":{"n":"Spin Wheel","v":"1.0.0","d":"2026-11-29"},
     "spin-pen":{"n":"Spin the Pen","v":"1.0.0","d":"2026-05-07"},
     "soundboard":{"n":"Soundboard","v":"1.0.0","d":"2026-05-07"},

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-component="phonics2-app">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#22201c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Sound Sweep — classroom phonics flashcard game for consonant blends, phonics sets, and vocabulary levels.">
+    <title>Sound Sweep — Phonics 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="phonics2.css">
+    <link rel="stylesheet" href="static/performance.css">
+</head>
+<body>
+
+    <!-- ================= TOP CONTROLS BAR ================= -->
+    <header class="topbar" aria-label="Game controls">
+        <div class="topbar-left">
+            <a class="top-btn top-btn-back" href="index.html">← Back</a>
+
+            <select id="sourceSelector" class="top-select" aria-label="Word source">
+                <option value="sweep">Sound Sweep (tr- · gr- · br-)</option>
+                <option value="phonemes">Phonics Sets</option>
+                <option value="levels">Levels &amp; Units</option>
+            </select>
+
+            <select id="wordSetSelector" class="top-select" style="display: none;" aria-label="Phonics word set"></select>
+            <select id="levelSelector" class="top-select" style="display: none;" aria-label="Level"></select>
+            <select id="unitSelector" class="top-select" style="display: none;" aria-label="Unit"></select>
+        </div>
+
+        <div class="topbar-right">
+            <div class="mode-switch" role="group" aria-label="Player mode">
+                <button type="button" id="btnModeSolo" class="mode-btn active" onclick="setGameMode('solo')">Solo</button>
+                <button type="button" id="btnModeTeams" class="mode-btn" onclick="setGameMode('teams')">Two Teams</button>
+            </div>
+
+            <button type="button" id="soundToggleBtn" class="top-btn top-btn-icon" onclick="toggleSound()" aria-pressed="true" title="Toggle sound">🔊 Sound</button>
+            <button type="button" class="top-btn top-btn-stamp" onclick="newGame()">🔀 New Game</button>
+            <button type="button" class="top-btn top-btn-icon" onclick="toggleFullscreen()" title="Fullscreen">⛶</button>
+        </div>
+    </header>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <main class="workspace">
+
+        <!-- ---------- LEFT RAIL: MASTHEAD + GRADE BOOK ---------- -->
+        <aside class="gradebook-rail">
+            <section class="masthead-card">
+                <div class="masthead-overlay"></div>
+                <div class="masthead-content">
+                    <p class="label masthead-eyebrow" id="mastheadEyebrow">Phonics drill · consonant blends</p>
+                    <h1 class="display masthead-title">Sound Sweep</h1>
+                    <div class="masthead-badges" id="mastheadBadges"></div>
+                </div>
+            </section>
+
+            <section class="gradebook-panel">
+                <div class="gradebook-head">
+                    <span class="label text-mute">Grade book</span>
+                    <span class="label text-mute tnum" id="roundLabel">Round 1</span>
+                </div>
+                <div class="hairline"></div>
+
+                <!-- Active Score -->
+                <div class="score-block">
+                    <p class="label text-mute" id="activeTurnLabel">Solo score</p>
+                    <div class="score-row">
+                        <span class="display tnum score-value" id="activeScoreValue">0</span>
+                        <span class="label text-mute score-unit">pts</span>
+                    </div>
+                    <span class="float-delta display tnum" id="floatDelta" aria-hidden="true"></span>
+                </div>
+
+                <!-- Two Teams Box -->
+                <div class="teams-grid" id="teamsGrid" style="display: none;">
+                    <div class="team-box team-red active" id="teamBox0">
+                        <span class="label team-label">Red</span>
+                        <span class="display tnum team-score" id="teamScore0">0</span>
+                    </div>
+                    <div class="team-box team-blue" id="teamBox1">
+                        <span class="label team-label">Blue</span>
+                        <span class="display tnum team-score" id="teamScore1">0</span>
+                    </div>
+                </div>
+
+                <!-- Points by Blend / Round Breakdown -->
+                <div class="breakdown-block" id="breakdownBlock"></div>
+
+                <!-- Stamp Values Legend -->
+                <div class="legend-block">
+                    <p class="label text-mute">Stamp values</p>
+                    <div class="stamp-chips">
+                        <span class="stamp-chip display tnum" style="--rot: 3deg;">+1</span>
+                        <span class="stamp-chip display tnum" style="--rot: -4deg;">+2</span>
+                        <span class="stamp-chip display tnum" style="--rot: 3deg;">+3</span>
+                        <span class="stamp-chip stamp-chip-miss display tnum" style="--rot: -5deg;">−1</span>
+                    </div>
+                </div>
+
+                <!-- Live Status & Open Report CTA -->
+                <div class="rail-footer">
+                    <p class="status-note" id="statusNote">
+                        <strong class="tnum" id="leftCount">30</strong> cards face down · Grade: <strong id="liveGrade">D</strong>
+                    </p>
+                    <button type="button" id="openReportBtn" class="report-cta label" style="display: none;" onclick="openReportCard()">
+                        Open Report Card
+                    </button>
+                    <div class="steps-micro">
+                        <span><strong>01</strong> Read aloud</span>
+                        <span><strong>02</strong> Tap to flip</span>
+                        <span><strong>03</strong> Sweep points</span>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+        <!-- ---------- RIGHT BOARD: WORD CARDS ---------- -->
+        <section class="board-area" aria-label="Word cards board">
+            <div class="board-header">
+                <div class="board-title-group">
+                    <span class="label text-mute" id="boardEyebrow">The board</span>
+                    <h2 class="display board-title" id="boardTitle">30 word cards</h2>
+                </div>
+                <div class="board-counter">
+                    <span class="label text-mute">swept</span>
+                    <span class="display tnum board-swept-val">
+                        <span id="sweptCount">0</span><span class="board-total-val" id="totalCount"> / 30</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="hairline board-divider"></div>
+
+            <div class="cards-grid" id="cardsGrid"></div>
+        </section>
+
+    </main>
+
+    <!-- ================= REPORT CARD MODAL ================= -->
+    <div id="reportModal" class="report-modal" role="dialog" aria-modal="true" aria-labelledby="reportHeading">
+        <div class="report-card">
+            <div class="report-top">
+                <div>
+                    <p class="label text-mute">Sound Sweep · Report Card</p>
+                    <h2 class="display report-heading" id="reportHeading">Round 1 is in the books.</h2>
+                </div>
+                <div class="grade-seal" aria-label="Round grade">
+                    <span class="display grade-letter" id="reportGrade">A+</span>
+                </div>
+            </div>
+
+            <div class="hairline report-divider"></div>
+
+            <div class="report-metrics">
+                <div>
+                    <p class="label text-mute">Class total</p>
+                    <p class="display tnum report-big-num">
+                        <span id="reportTotal">0</span>
+                        <span class="report-max-num" id="reportMax"> / 46</span>
+                    </p>
+                </div>
+                <div>
+                    <p class="label text-mute">Cards swept</p>
+                    <p class="display tnum report-mid-num" id="reportSwept">30 / 30</p>
+                </div>
+                <div>
+                    <p class="label text-mute">Misses</p>
+                    <p class="display tnum report-mid-num text-mute" id="reportMisses">0</p>
+                </div>
+            </div>
+
+            <p class="display report-note" id="reportNote"></p>
+
+            <div class="report-teams" id="reportTeams" style="display: none;"></div>
+
+            <div class="report-breakdown" id="reportBreakdown"></div>
+
+            <div class="report-missed-wrap" id="reportMissedWrap" style="display: none;">
+                <p class="label text-mute">Read these again</p>
+                <div class="report-missed-list" id="reportMissedList"></div>
+            </div>
+
+            <div class="report-actions">
+                <button type="button" class="report-btn-primary label" onclick="newGame()">Play again</button>
+                <button type="button" class="report-btn-secondary label" onclick="closeReportCard()">Look at the board</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data/phonems.js"></script>
+    <script src="data/level_words.js"></script>
+    <script src="phonics2.js"></script>
+    <script src="version-display.js"></script>
+</body>
+</html>

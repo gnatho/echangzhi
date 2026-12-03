@@ -17,6 +17,18 @@
       "styles.css"
     ]
   },
+  "phonics2-app": {
+    "name": "Phonics 2 — Sound Sweep",
+    "version": "1.0.0",
+    "date": "2026-12-03",
+    "files": [
+      "phonics2.html",
+      "phonics2.css",
+      "phonics2.js",
+      "static/imgs/phonics2/desk.jpg",
+      "static/imgs/phonics2/paper.jpg"
+    ]
+  },
   "spin-wheel": {
     "name": "Spin Wheel",
     "version": "1.0.0",

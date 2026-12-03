@@ -1,0 +1,1094 @@
+/* ==========================================================================
+   phonics2.css — Sound Sweep (Tablet Landscape Optimized)
+   Matches the visual identity & graphics of Sound Sweep while fitting
+   1920 × 1200 landscape tablets in a single 100dvh viewport.
+   ========================================================================== */
+
+:root {
+  --manila: #efe3cc;
+  --paper: #e3d2b4;
+  --ink: #22201c;
+  --mute: #6e6353;
+  --tr: #c2452d;
+  --gr: #4c6b3c;
+  --br: #2c5c7a;
+  --stamp: #e0a72e;
+  --card-front: #f8f0dd;
+  --font-display: "Fraunces", "Georgia", "Times New Roman", serif;
+  --font-ui: "Archivo", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: light !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--manila);
+  background-image:
+    linear-gradient(rgba(239, 227, 204, 0.72), rgba(239, 227, 204, 0.72)),
+    url("static/imgs/phonics2/paper.jpg");
+  background-size: auto, 620px 620px;
+  background-repeat: repeat;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------- Typographic Helpers ---------- */
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.label {
+  font-family: var(--font-ui);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1.2;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.text-mute {
+  color: var(--mute);
+}
+
+.hairline {
+  width: 100%;
+  height: 1px;
+  flex-shrink: 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(34, 32, 28, 0.3) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+/* ==========================================================================
+   TOP CONTROLS BAR
+   ========================================================================== */
+.topbar {
+  flex-shrink: 0;
+  height: clamp(46px, 5.2dvh, 56px);
+  padding: 6px clamp(12px, 1.5vw, 24px);
+  background-color: var(--ink);
+  color: var(--manila);
+  border-bottom: 2px solid rgba(224, 167, 46, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 20;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.topbar-left {
+  flex: 1 1 auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.topbar-left::-webkit-scrollbar {
+  display: none;
+}
+
+.topbar-right {
+  flex-shrink: 0;
+}
+
+.top-btn,
+.top-select,
+.mode-btn {
+  font-family: var(--font-ui);
+  font-size: clamp(0.76rem, 1.05vw, 0.88rem);
+  font-weight: 700;
+  border-radius: 4px;
+  min-height: 34px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.top-btn:active,
+.mode-btn:active {
+  transform: scale(0.96);
+}
+
+.top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  text-decoration: none;
+  border: 1px solid rgba(239, 227, 204, 0.28);
+  background: rgba(239, 227, 204, 0.12);
+  color: var(--manila);
+}
+
+.top-btn-back {
+  background: rgba(239, 227, 204, 0.16);
+}
+
+.top-btn-stamp {
+  background: var(--stamp);
+  color: var(--ink);
+  border-color: var(--stamp);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.top-btn-icon[aria-pressed="false"] {
+  opacity: 0.55;
+}
+
+.top-select {
+  padding: 0 28px 0 10px;
+  background-color: #322f29;
+  color: var(--manila);
+  border: 1px solid rgba(239, 227, 204, 0.3);
+  outline: none;
+  max-width: 240px;
+}
+
+.top-select:focus-visible,
+.top-btn:focus-visible,
+.mode-btn:focus-visible,
+.card-btn:focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+.mode-switch {
+  display: inline-flex;
+  border: 1px solid rgba(239, 227, 204, 0.3);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.mode-btn {
+  border: none;
+  border-radius: 0;
+  padding: 0 12px;
+  background: transparent;
+  color: rgba(239, 227, 204, 0.78);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: clamp(0.7rem, 0.9vw, 0.78rem);
+}
+
+.mode-btn + .mode-btn {
+  border-left: 1px solid rgba(239, 227, 204, 0.25);
+}
+
+.mode-btn.active {
+  background: var(--manila);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   MAIN LANDSCAPE WORKSPACE
+   ========================================================================== */
+.workspace {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: clamp(10px, 1.4dvh, 18px) clamp(12px, 1.5vw, 24px);
+  display: grid;
+  grid-template-columns: clamp(255px, 19.5vw, 330px) minmax(0, 1fr);
+  gap: clamp(14px, 1.6vw, 24px);
+}
+
+/* ==========================================================================
+   LEFT RAIL: DESK MASTHEAD + GRADE BOOK
+   ========================================================================== */
+.gradebook-rail {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.2dvh, 14px);
+  min-height: 0;
+  height: 100%;
+}
+
+/* Desk photo masthead card */
+.masthead-card {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(34, 32, 28, 0.35);
+  box-shadow: 3px 4px 0 rgba(34, 32, 28, 0.2);
+  background-color: var(--ink);
+  background-image: url("static/imgs/phonics2/desk.jpg");
+  background-size: cover;
+  background-position: 28% center;
+  padding: clamp(12px, 1.6dvh, 18px) clamp(14px, 1.2vw, 18px);
+}
+
+.masthead-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    rgba(34, 32, 28, 0.93) 0%,
+    rgba(34, 32, 28, 0.78) 60%,
+    rgba(34, 32, 28, 0.38) 100%
+  );
+  pointer-events: none;
+}
+
+.masthead-content {
+  position: relative;
+  z-index: 1;
+}
+
+.masthead-eyebrow {
+  color: var(--stamp);
+  font-size: clamp(0.58rem, 0.78vw, 0.68rem);
+}
+
+.masthead-title {
+  margin-top: 4px;
+  font-size: clamp(1.85rem, 3.1dvh, 2.7rem);
+  line-height: 0.9;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--manila);
+}
+
+.masthead-badges {
+  margin-top: clamp(8px, 1dvh, 12px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.masthead-badge {
+  border-radius: 2px;
+  padding: 3px 7px;
+  font-size: clamp(0.58rem, 0.75vw, 0.66rem);
+  letter-spacing: 0.12em;
+}
+
+/* Grade book panel */
+.gradebook-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(6px, 1dvh, 12px);
+  background: rgba(248, 240, 221, 0.68);
+  border: 1px solid rgba(34, 32, 28, 0.22);
+  border-radius: 4px;
+  padding: clamp(10px, 1.4dvh, 16px) clamp(12px, 1.2vw, 16px);
+  box-shadow: 3px 4px 0 rgba(34, 32, 28, 0.12);
+}
+
+.gradebook-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.score-block {
+  position: relative;
+}
+
+.score-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.score-value {
+  font-size: clamp(2.8rem, 5.4dvh, 4.4rem);
+  line-height: 0.88;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.score-unit {
+  margin-bottom: 6px;
+}
+
+.float-delta {
+  position: absolute;
+  right: 0;
+  top: -2px;
+  font-size: clamp(1.2rem, 2dvh, 1.65rem);
+  font-weight: 900;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.float-delta.is-visible {
+  animation: float-up 850ms ease-out both;
+}
+
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.team-box {
+  border: 1.5px solid rgba(34, 32, 28, 0.2);
+  border-radius: 3px;
+  padding: 6px 10px;
+  background: transparent;
+  transition: transform 0.15s ease;
+}
+
+.team-red .team-label {
+  color: var(--tr);
+}
+.team-blue .team-label {
+  color: var(--br);
+}
+
+.team-red.active {
+  border-color: var(--tr);
+  background: rgba(194, 69, 45, 0.11);
+}
+
+.team-blue.active {
+  border-color: var(--br);
+  background: rgba(44, 92, 122, 0.11);
+}
+
+.team-score {
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(1.25rem, 2.1dvh, 1.6rem);
+  line-height: 1;
+  font-weight: 900;
+}
+
+/* Breakdown block */
+.breakdown-block {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.9dvh, 10px);
+}
+
+.blend-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.blend-pill {
+  border-radius: 2px;
+  padding: 2px 6px;
+  font-size: 0.62rem;
+}
+
+.blend-stat {
+  font-size: 0.82rem;
+  color: var(--mute);
+}
+
+.blend-stat strong {
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.blend-bar-track {
+  margin-top: 4px;
+  height: 7px;
+  border: 1px solid rgba(34, 32, 28, 0.22);
+  background: rgba(227, 210, 180, 0.55);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.blend-bar-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 350ms ease-out;
+}
+
+/* Stamp legend */
+.legend-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stamp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stamp-chip {
+  width: clamp(32px, 3.4dvh, 40px);
+  height: clamp(32px, 3.4dvh, 40px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  border: 2px solid rgba(34, 32, 28, 0.72);
+  font-size: clamp(0.9rem, 1.4dvh, 1.15rem);
+  font-weight: 900;
+  color: var(--ink);
+  transform: rotate(var(--rot, 0deg));
+}
+
+.stamp-chip-miss {
+  border-color: rgba(110, 99, 83, 0.75);
+  color: var(--mute);
+}
+
+.rail-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.status-note {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--mute);
+}
+
+.status-note strong {
+  color: var(--ink);
+}
+
+.report-cta {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--stamp);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+}
+
+.report-cta:active {
+  transform: scale(0.98);
+}
+
+.steps-micro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(34, 32, 28, 0.22);
+  font-size: 0.7rem;
+  color: var(--mute);
+}
+
+.steps-micro strong {
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   RIGHT BOARD: WORD CARDS GRID
+   ========================================================================== */
+.board-area {
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid rgba(34, 32, 28, 0.22);
+  padding-left: clamp(12px, 1.5vw, 24px);
+}
+
+.board-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: clamp(6px, 0.8dvh, 10px);
+}
+
+.board-title {
+  margin-top: 2px;
+  font-size: clamp(1.35rem, 2.6dvh, 2.1rem);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.board-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.board-swept-val {
+  font-size: clamp(1.4rem, 2.6dvh, 2rem);
+  line-height: 1;
+  font-weight: 900;
+}
+
+.board-total-val {
+  font-size: 0.65em;
+  color: var(--mute);
+}
+
+.board-divider {
+  margin-bottom: clamp(8px, 1.1dvh, 14px);
+}
+
+.cards-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows, 5), minmax(0, 1fr));
+  gap: clamp(7px, 1.15vmin, 15px);
+  padding: 4px 4px 6px 2px;
+}
+
+/* ==========================================================================
+   PINNED FLASHCARD TILE (3D FLIP + RUBBER STAMP)
+   ========================================================================== */
+.card-perspective {
+  perspective: 1100px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  transform: rotate(var(--card-rot, 0deg));
+}
+
+.card-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: transform 150ms ease-out;
+}
+
+.card-btn:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.card-btn:disabled {
+  cursor: default;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 560ms cubic-bezier(0.2, 0.9, 0.25, 1.05);
+}
+
+.card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 3px 4px 0 rgba(34, 32, 28, 0.18);
+}
+
+.card-front {
+  background-color: var(--card-front);
+  border: 1px solid rgba(34, 32, 28, 0.22);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(7px, 1.1dvh, 12px) clamp(9px, 0.9vw, 14px);
+}
+
+.card-front-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.card-tag {
+  border-radius: 2px;
+  padding: 2px 6px;
+  font-size: clamp(0.55rem, 0.72vw, 0.65rem);
+  letter-spacing: 0.12em;
+  max-width: 82%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pin {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: radial-gradient(circle at 35% 30%, #f6f1e6 0 22%, #cfc4b0 55%, #8d8272 100%);
+  box-shadow: 0 1px 2px rgba(34, 32, 28, 0.35);
+}
+
+.card-word {
+  font-size: clamp(1.2rem, min(2.2vw, 3.2dvh), 2.15rem);
+  line-height: 1.04;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  word-break: break-word;
+  hyphens: none;
+  margin: auto 0;
+  padding: 2px 0;
+}
+
+.card-word.is-long {
+  font-size: clamp(0.95rem, min(1.65vw, 2.4dvh), 1.55rem);
+}
+
+.card-front-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-front-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.card-front-meta .label {
+  font-size: clamp(0.52rem, 0.66vw, 0.62rem);
+}
+
+/* Back face: rubber stamp */
+.card-back {
+  transform: rotateY(180deg);
+  border: 1.5px solid rgba(34, 32, 28, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding: clamp(6px, 1dvh, 11px) clamp(8px, 0.8vw, 12px);
+  gap: 3px;
+}
+
+.card-back-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.card-back-word {
+  font-size: clamp(0.56rem, 0.72vw, 0.66rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stamp-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  border: 3px solid currentColor;
+  padding: clamp(3px, 0.55dvh, 6px) clamp(10px, 1vw, 14px);
+  opacity: 0.95;
+}
+
+.card-inner.is-flipped .stamp-badge {
+  animation: stamp-in 360ms cubic-bezier(0.2, 1.35, 0.35, 1) 150ms both;
+}
+
+.stamp-value {
+  font-size: clamp(1.35rem, min(2.3vw, 3.4dvh), 2.25rem);
+  line-height: 1;
+  font-weight: 900;
+}
+
+.stamp-sub {
+  margin-top: 2px;
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+}
+
+.card-gloss {
+  font-size: clamp(0.62rem, 0.82vw, 0.74rem);
+  line-height: 1.22;
+  font-style: italic;
+  color: rgba(34, 32, 28, 0.78);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   REPORT CARD MODAL
+   ========================================================================== */
+.report-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(34, 32, 28, 0.78);
+  padding: clamp(14px, 3dvh, 36px) 20px;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.report-modal.active {
+  display: flex;
+}
+
+.report-card {
+  width: 100%;
+  max-width: 680px;
+  background-color: var(--manila);
+  background-image:
+    linear-gradient(rgba(239, 227, 204, 0.78), rgba(239, 227, 204, 0.78)),
+    url("static/imgs/phonics2/paper.jpg");
+  background-size: auto, 620px 620px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  padding: clamp(20px, 3dvh, 34px);
+  box-shadow: 12px 12px 0 rgba(34, 32, 28, 0.45);
+  animation: rise 360ms cubic-bezier(0.2, 0.85, 0.3, 1) both;
+}
+
+.report-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.report-heading {
+  margin-top: 6px;
+  font-size: clamp(1.65rem, 3.4vw, 2.75rem);
+  line-height: 0.98;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.grade-seal {
+  width: clamp(76px, 9dvh, 106px);
+  height: clamp(76px, 9dvh, 106px);
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 3px solid var(--tr);
+  color: var(--tr);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-7deg);
+}
+
+.grade-letter {
+  font-size: clamp(2rem, 4dvh, 2.9rem);
+  line-height: 1;
+  font-weight: 900;
+}
+
+.report-divider {
+  margin: 18px 0;
+}
+
+.report-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 34px;
+}
+
+.report-big-num {
+  font-size: clamp(2.8rem, 5.5dvh, 4.2rem);
+  line-height: 0.92;
+  font-weight: 900;
+}
+
+.report-max-num {
+  font-size: 0.38em;
+  font-weight: 400;
+  color: var(--mute);
+}
+
+.report-mid-num {
+  font-size: clamp(1.5rem, 2.8dvh, 2rem);
+  line-height: 1;
+  font-weight: 900;
+}
+
+.report-note {
+  margin-top: 14px;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  font-style: italic;
+  color: rgba(34, 32, 28, 0.82);
+}
+
+.report-teams {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.report-team-card {
+  border: 1px solid rgba(34, 32, 28, 0.25);
+  border-radius: 3px;
+  padding: 12px 14px;
+}
+
+.report-team-score {
+  margin-top: 6px;
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.report-breakdown {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.report-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.report-bar-label {
+  width: 58px;
+  flex-shrink: 0;
+  text-align: center;
+  padding: 4px 6px;
+  border-radius: 2px;
+}
+
+.report-bar-track {
+  flex: 1;
+  height: 12px;
+  border: 1px solid rgba(34, 32, 28, 0.22);
+  background: rgba(227, 210, 180, 0.55);
+}
+
+.report-bar-fill {
+  height: 100%;
+  transition: width 500ms ease-out;
+}
+
+.report-bar-val {
+  width: 44px;
+  text-align: right;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.report-missed-wrap {
+  margin-top: 18px;
+}
+
+.report-missed-list {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.missed-chip {
+  border: 1px solid rgba(34, 32, 28, 0.25);
+  background: rgba(227, 210, 180, 0.6);
+  border-radius: 2px;
+  padding: 4px 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.report-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.report-btn-primary,
+.report-btn-secondary {
+  padding: 12px 20px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.report-btn-primary {
+  background: var(--ink);
+  color: var(--manila);
+  border: 1px solid var(--ink);
+}
+
+.report-btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(34, 32, 28, 0.35);
+}
+
+/* ==========================================================================
+   ANIMATIONS (transform + opacity only)
+   ========================================================================== */
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) scale(1.75);
+  }
+  65% {
+    opacity: 1;
+    transform: rotate(-6deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-7deg) scale(1);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.14) rotate(-1.5deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.score-value.pop {
+  animation: pop 380ms cubic-bezier(0.2, 1.3, 0.35, 1) both;
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.05);
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE FALLBACK FOR PORTRAIT OR NARROW SCREENS
+   ========================================================================== */
+@media (max-width: 899px), (orientation: portrait) {
+  body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    height: auto;
+    gap: 18px;
+  }
+
+  .board-area {
+    border-left: none;
+    border-top: 1px solid rgba(34, 32, 28, 0.22);
+    padding-left: 0;
+    padding-top: 14px;
+    height: auto;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-rows: auto !important;
+    grid-auto-rows: minmax(118px, auto);
+  }
+}
+
+@media (max-width: 520px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
