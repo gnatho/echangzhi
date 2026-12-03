@@ -45,7 +45,7 @@ const PHONEME_DATA = [
             "l[i]ke", "l[igh]t", "cr[y]", "t[ie]",
             "t[i]me", "h[igh]", "sk[y]", "d[ie]",
             "f[i]ve", "r[igh]t", "tr[y]", "l[ie]",
-            "n[i]ne", "f[igh]t", "dr[y]", "d[ie]t",
+            "n[i]ne", "f[igh]t", "dr[y]", "d[i]et",
             "r[i]de", "s[igh]t", "sh[y]", "tr[ie]d",
             "sm[i]le", "br[igh]t", "m[y]", "fr[y]", "h[i]", "sp[y]"
         ]
