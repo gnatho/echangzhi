@@ -97,9 +97,10 @@
     return place.name;
   }
   function placePhrase(place){
-    if(place.kind==='city') return `It's ${state.descriptions.length ? 'a '+state.descriptions.join(' and ') : 'a lovely'} city.`;
-    if(place.kind==='mountains') return `They're ${state.descriptions.length ? state.descriptions.join(' and ') : 'beautiful'} mountains.`;
-    return `It's ${state.descriptions.length ? 'a '+state.descriptions.join(' and ') : 'a lovely'} place.`;
+    const adjectives=state.descriptions.map(item=>item.label).join(' and ');
+    if(place.kind==='city') return `It's ${adjectives ? 'a '+adjectives : 'a lovely'} city.`;
+    if(place.kind==='mountains') return `They're ${adjectives || 'beautiful'} mountains.`;
+    return `It's ${adjectives ? 'a '+adjectives : 'a lovely'} place.`;
   }
   function getSentences(){
     if(!state.place)return [];
