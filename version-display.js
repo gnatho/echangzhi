@@ -29,6 +29,7 @@
     "habitat-quest":{"n":"Habitat Quest","v":"1.0.0","d":"2026-11-20"},
     "wordmap-game":{"n":"Word Map","v":"1.0.0","d":"2026-11-20"},
     "town-quest":{"n":"Town Quest","v":"1.0.0","d":"2026-11-21"},
+    "town-map":{"n":"Town Map","v":"1.0.0","d":"2026-12-04"},
     "the-trap":{"n":"The Trap — Story Challenge","v":"1.0.0","d":"2026-11-21"},
     "stories":{"n":"Stories","v":"1.0.0","d":"2026-11-15"},
     "data-phonems":{"n":"Phoneme Data","v":"1.0.0","d":"2026-05-07"},

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-component="town-map">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#4fb6e8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Town Map — Places in Town</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="town-map.css">
+    <link rel="stylesheet" href="../../static/performance.css">
+</head>
+<body>
+
+    <div class="bg-decor" aria-hidden="true">
+        <span class="sun"></span>
+        <span class="cloud c1"></span>
+        <span class="cloud c2"></span>
+        <span class="cloud c3"></span>
+    </div>
+
+    <div class="app">
+        <header class="topbar">
+            <a class="top-btn back-btn" href="../index.html" aria-label="Back to games">← Games</a>
+            <div class="brand">
+                <span class="brand-emoji" aria-hidden="true">🧭</span>
+                <span class="brand-name">Places in Town</span>
+            </div>
+            <div class="top-actions">
+                <button class="top-btn icon-only" id="sound-btn" type="button" title="Sound on/off" aria-label="Toggle sound" aria-pressed="true">🔊</button>
+                <button class="top-btn icon-only" id="fs-btn" type="button" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
+            </div>
+        </header>
+
+        <main class="workspace">
+            <section class="map-stage" aria-label="Town coordinate map">
+                <div class="map-frame">
+                    <div class="coord-grid" id="coord-grid" role="grid" aria-label="3 by 4 town grid"></div>
+                </div>
+            </section>
+
+            <aside class="control-dock" aria-label="Map controls">
+                <button class="random-btn" id="random-btn" type="button">
+                    <span class="dice-icon" aria-hidden="true">🎲</span>
+                    <span class="btn-label">Random!</span>
+                </button>
+
+                <div class="spotlight-card" id="spotlight-card" aria-live="polite">
+                    <div class="spotlight-empty" id="spotlight-empty">
+                        <div class="spotlight-hint-icon" aria-hidden="true">👆</div>
+                        <p class="spotlight-hint-title">Tap any place!</p>
+                        <p class="spotlight-hint-sub">See its square or press <strong>Random!</strong> to mix up the town.</p>
+                    </div>
+                    <div class="spotlight-active" id="spotlight-active" hidden>
+                        <div class="spotlight-header">
+                            <span class="coord-badge" id="spotlight-coord">3A</span>
+                            <button class="speak-pill" id="speak-btn" type="button" aria-label="Say place name">🔊 Say it</button>
+                        </div>
+                        <div class="spotlight-art" id="spotlight-art" aria-hidden="true"></div>
+                        <div class="spotlight-name" id="spotlight-name">Café</div>
+                        <div class="spotlight-sentence" id="spotlight-sentence">The café is in square 3A.</div>
+                    </div>
+                </div>
+
+                <div class="tool-row">
+                    <button class="tool-btn" id="book-btn" type="button" title="Reset to textbook map">
+                        <span aria-hidden="true">📖</span>
+                        <span>Book Map</span>
+                    </button>
+                    <button class="tool-btn active" id="labels-btn" type="button" aria-pressed="true" title="Show or hide place labels">
+                        <span aria-hidden="true">🏷️</span>
+                        <span id="labels-btn-text">Labels On</span>
+                    </button>
+                </div>
+
+                <p class="drag-tip">💡 Drag any two squares to swap them!</p>
+            </aside>
+        </main>
+    </div>
+
+    <div class="burst-layer" id="burst-layer" aria-hidden="true"></div>
+
+    <script src="town-map.js"></script>
+    <script src="../../version-display.js"></script>
+</body>
+</html>

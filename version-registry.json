@@ -286,6 +286,16 @@
       "games/town-quest/game.js"
     ]
   },
+  "town-map": {
+    "name": "Town Map",
+    "version": "1.0.0",
+    "date": "2026-12-04",
+    "files": [
+      "games/town-map/index.html",
+      "games/town-map/town-map.css",
+      "games/town-map/town-map.js"
+    ]
+  },
   "the-trap": {
     "name": "The Trap — Story Challenge",
     "version": "1.0.0",
