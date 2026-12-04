@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#172554">
+  <title>DUEL: QUICK TAP</title>
+  <link rel="stylesheet" href="../shared/duel-arena.css">
+  <link rel="stylesheet" href="quick-tap.css">
+  <link rel="stylesheet" href="../../../static/performance.css">
+</head>
+<body>
+  <div class="portrait-blocker" role="status" aria-live="polite">
+    <div class="portrait-icon" aria-hidden="true">📱</div>
+    <div class="portrait-title">PLEASE ROTATE YOUR TABLET TO LANDSCAPE</div>
+    <div class="portrait-sub">DUEL is made for two players side by side.</div>
+  </div>
+
+  <main class="duel-app" id="duel-app">
+    <div class="arena-bg" aria-hidden="true"></div>
+    <header class="arena-topbar">
+      <div class="topbar-left">
+        <a class="util-btn" href="../../index.html" aria-label="Back to game menu">← MENU</a>
+        <div class="topbar-brand"><span class="brand-pill">DUEL</span><span>QUICK TAP</span></div>
+      </div>
+      <div class="topbar-right">
+        <button class="util-btn" id="sound-toggle" type="button" aria-pressed="true">🔊 SOUND ON</button>
+        <button class="util-btn" id="fullscreen-toggle" type="button" aria-label="Toggle fullscreen">⛶ FULL</button>
+      </div>
+    </header>
+
+    <section class="arena-shell" id="arena-shell" aria-label="Two-player vocabulary battle">
+      <article class="player-panel p1" id="panel-1" aria-label="Player 1 side">
+        <div class="player-hud">
+          <div class="avatar-wrap" id="avatar-1" aria-hidden="true"></div>
+          <div class="hud-bars">
+            <div class="hud-top-row"><span class="player-name">PLAYER 1</span><span class="hp-readout" id="hp-readout-1">100 HP</span></div>
+            <div class="hp-bar-frame" id="hp-frame-1"><div class="hp-track"><div class="hp-trail" id="hp-trail-1"></div><div class="hp-fill tier-green" id="hp-fill-1"></div></div></div>
+            <div class="hud-status-row">
+              <div class="combo-meter"><div class="combo-pips" id="combo-pips-1" aria-label="Combo progress"></div><span class="combo-label" id="combo-label-1">COMBO 0/5</span></div>
+              <span class="comeback-badge" id="guard-1">🛡️ COMEBACK GUARD</span>
+            </div>
+          </div>
+        </div>
+        <div class="player-round-meta"><span id="answer-state-1">READY?</span><span class="hint-count" id="hint-count-1">✨ HINTS 2</span></div>
+        <div class="question-card">
+          <div class="question-kicker" id="difficulty-1">VOCABULARY</div>
+          <h1 class="question-text" id="question-1">TAP THE CORRECT PICTURE!</h1>
+        </div>
+        <div class="options-grid" id="options-1" aria-label="Player 1 answer choices"></div>
+        <div class="player-actions">
+          <button class="hint-button" id="hint-1" type="button">✨ USE HINT</button>
+          <span class="player-feedback" id="feedback-1" aria-live="polite">Choose one picture!</span>
+        </div>
+      </article>
+
+      <div class="center-divider" role="group" aria-label="Round and match timer">
+        <div class="round-badge" id="round-badge">ROUND<br>1 / 12</div>
+        <div class="timer-pill" id="timer-pill"><div class="timer-num" id="timer-num">3</div><div class="timer-unit" id="timer-unit">READY</div></div>
+        <div class="divider-line"></div>
+        <div class="vs-emblem">VS</div>
+        <div class="divider-line"></div>
+        <div class="center-caption" id="center-caption">GET READY!</div>
+      </div>
+
+      <article class="player-panel p2" id="panel-2" aria-label="Player 2 side">
+        <div class="player-hud">
+          <div class="avatar-wrap" id="avatar-2" aria-hidden="true"></div>
+          <div class="hud-bars">
+            <div class="hud-top-row"><span class="player-name">PLAYER 2</span><span class="hp-readout" id="hp-readout-2">100 HP</span></div>
+            <div class="hp-bar-frame" id="hp-frame-2"><div class="hp-track"><div class="hp-trail" id="hp-trail-2"></div><div class="hp-fill tier-green" id="hp-fill-2"></div></div></div>
+            <div class="hud-status-row">
+              <div class="combo-meter"><div class="combo-pips" id="combo-pips-2" aria-label="Combo progress"></div><span class="combo-label" id="combo-label-2">COMBO 0/5</span></div>
+              <span class="comeback-badge" id="guard-2">🛡️ COMEBACK GUARD</span>
+            </div>
+          </div>
+        </div>
+        <div class="player-round-meta"><span id="answer-state-2">READY?</span><span class="hint-count" id="hint-count-2">✨ HINTS 2</span></div>
+        <div class="question-card">
+          <div class="question-kicker" id="difficulty-2">VOCABULARY</div>
+          <h2 class="question-text" id="question-2">TAP THE CORRECT PICTURE!</h2>
+        </div>
+        <div class="options-grid" id="options-2" aria-label="Player 2 answer choices"></div>
+        <div class="player-actions">
+          <button class="hint-button" id="hint-2" type="button">✨ USE HINT</button>
+          <span class="player-feedback" id="feedback-2" aria-live="polite">Choose one picture!</span>
+        </div>
+      </article>
+      <div class="slash-effect" id="slash-effect" aria-hidden="true"></div>
+      <div class="floating-effects" id="floating-effects" aria-hidden="true"></div>
+    </section>
+
+    <div class="overlay-screen active" id="start-screen" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="game-modal start-modal">
+        <div class="modal-mark">⚡</div>
+        <p class="modal-eyebrow">TWO PLAYERS • ONE TABLET</p>
+        <h1 id="start-title">DUEL: QUICK TAP</h1>
+        <p class="modal-intro">See the same question. Tap your own answer first or take a hint when you need one.</p>
+        <div class="how-to-play">
+          <div><b>✅ Correct</b><span>Send a friendly energy hit!</span></div>
+          <div><b>🌟 5 in a row</b><span>Earn two powered attacks.</span></div>
+          <div><b>💛 Be kind</b><span>Wrong answers only cost 2 HP.</span></div>
+        </div>
+        <div class="start-footer"><span>12 rounds · 10 seconds each · 2 hints per player</span><button class="primary-button" id="start-button" type="button">LET’S PLAY! <span>▶</span></button></div>
+      </div>
+    </div>
+
+    <div class="overlay-screen" id="results-screen" role="dialog" aria-modal="true" aria-labelledby="results-title">
+      <div class="game-modal results-modal">
+        <div class="modal-mark" id="result-mark">🏆</div>
+        <p class="modal-eyebrow">MATCH COMPLETE</p>
+        <h1 id="results-title">GREAT GAME!</h1>
+        <p class="results-subtitle">You both gave it your best. Ready for another round?</p>
+        <div class="results-grid" id="results-grid"></div>
+        <div class="results-actions"><button class="secondary-button" id="back-button" type="button">← GAME MENU</button><button class="primary-button" id="rematch-button" type="button">REMATCH <span>↻</span></button></div>
+      </div>
+    </div>
+    <div class="game-announcer" id="game-announcer" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <script src="../shared/duel-engine.js"></script>
+  <script src="../shared/duel-avatars.js"></script>
+  <script src="../shared/duel-sfx.js"></script>
+  <script src="questions.js"></script>
+  <script src="illustrations.js"></script>
+  <script src="quick-tap.js"></script>
+</body>
+</html>

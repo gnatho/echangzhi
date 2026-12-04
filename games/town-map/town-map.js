@@ -447,7 +447,7 @@
     var spotlightSentence = document.getElementById("spotlight-sentence");
     var speakBtn = document.getElementById("speak-btn");
 
-    /* ═══ Audio System (Web Audio SFX + MP3 / TTS Speech) ═══ */
+    /* ═══ Audio System (Web Audio SFX + MP3 Audio) ═══ */
     var actx = null;
     var currentAudio = null;
 
@@ -506,7 +506,7 @@
     }
 
     function speakPlace(place) {
-        if (!state.sound || !place) return;
+        if (!state.sound || !place || !place.audio) return;
 
         if (currentAudio) {
             try {
@@ -515,29 +515,10 @@
             } catch (e) {}
             currentAudio = null;
         }
-        if (window.speechSynthesis) {
-            try { window.speechSynthesis.cancel(); } catch (e) {}
-        }
 
-        if (place.audio) {
-            var audio = new Audio("../../static/audio/" + place.audio);
-            currentAudio = audio;
-            audio.play().catch(function () {
-                speakTTS(place.name);
-            });
-        } else {
-            speakTTS(place.name);
-        }
-    }
-
-    function speakTTS(text) {
-        if (!state.sound || !window.speechSynthesis || !text) return;
-        try {
-            var utter = new SpeechSynthesisUtterance(text);
-            utter.lang = "en-US";
-            utter.rate = 0.92;
-            window.speechSynthesis.speak(utter);
-        } catch (e) {}
+        var audio = new Audio("../../static/audio/" + place.audio);
+        currentAudio = audio;
+        audio.play().catch(function () {});
     }
 
     /* ═══ Coordinate Helpers ═══ */
@@ -726,11 +707,13 @@
             spotlightArt.innerHTML = getArt("green-park", true, false);
             spotlightName.textContent = "Train";
             spotlightSentence.textContent = "The train is in square 3B (next to 2B).";
+            speakBtn.hidden = false;
         } else {
             spotlightCoord.textContent = coord.label;
             spotlightArt.innerHTML = getArt(placeId, false, isTrainStn);
             spotlightName.textContent = place.label;
             spotlightSentence.textContent = "The " + place.sentenceName + " is in square " + coord.label + ".";
+            speakBtn.hidden = !place.audio;
         }
     }
 
