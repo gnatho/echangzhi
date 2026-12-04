@@ -26,7 +26,7 @@
   }
 
   var BANK = [
-    // ===================== 12 EASY QUESTIONS =====================
+    // ===================== 20 EASY QUESTIONS =====================
     {
       id: 'qt-easy-01',
       difficulty: 'easy',
@@ -195,8 +195,48 @@
         svgOpt('moon', 'Moon', 'weather_moon')
       ]
     },
+    {
+      id: 'qt-easy-13', difficulty: 'easy', category: 'objects',
+      instruction: 'FIND THE KEY!', explanation: 'A key helps us unlock a door!', correctId: 'key',
+      options: [imgOpt('key', 'Key', 'key.jpg'), imgOpt('comb', 'Comb', 'comb.jpg'), imgOpt('spoon', 'Spoon', 'spoon.jpg'), imgOpt('lamp', 'Lamp', 'lamp.jpg')]
+    },
+    {
+      id: 'qt-easy-14', difficulty: 'easy', category: 'objects',
+      instruction: 'TAP THE SPOON!', explanation: 'A spoon helps us eat soup and other food!', correctId: 'spoon',
+      options: [imgOpt('spoon', 'Spoon', 'spoon.jpg'), imgOpt('fork', 'Fork', 'fork.jpg'), imgOpt('plate', 'Plate', 'plate.jpg'), imgOpt('cup', 'Cup', 'cup_and_saucer.jpg')]
+    },
+    {
+      id: 'qt-easy-15', difficulty: 'easy', category: 'clothes',
+      instruction: 'FIND THE SOCKS!', explanation: 'We wear socks on our feet!', correctId: 'socks',
+      options: [imgOpt('socks', 'Socks', 'socks.jpg'), imgOpt('shoes', 'Shoes', 'shoes.jpg'), imgOpt('gloves', 'Gloves', 'gloves.jpg'), imgOpt('hat', 'Hat', 'hat.jpg')]
+    },
+    {
+      id: 'qt-easy-16', difficulty: 'easy', category: 'objects',
+      instruction: 'TAP THE LAMP!', explanation: 'A lamp helps make a room bright!', correctId: 'lamp',
+      options: [imgOpt('lamp', 'Lamp', 'lamp.jpg'), imgOpt('mirror', 'Mirror', 'mirror.jpg'), imgOpt('basket', 'Basket', 'basket.jpg'), imgOpt('pillow', 'Pillow', 'pillow.jpg')]
+    },
+    {
+      id: 'qt-easy-17', difficulty: 'easy', category: 'travel',
+      instruction: 'FIND THE SUITCASE!', explanation: 'We pack clothes in a suitcase for a trip!', correctId: 'suitcase',
+      options: [imgOpt('suitcase', 'Suitcase', 'suitcase.jpg'), imgOpt('bag', 'Bag', 'bag.jpg'), imgOpt('basket', 'Basket', 'basket.jpg'), imgOpt('pillow', 'Pillow', 'pillow.jpg')]
+    },
+    {
+      id: 'qt-easy-18', difficulty: 'easy', category: 'objects',
+      instruction: 'TAP THE GLASSES!', explanation: 'Glasses help some people see clearly!', correctId: 'glasses',
+      options: [imgOpt('glasses', 'Glasses', 'glasses.jpg'), imgOpt('sunglasses', 'Sunglasses', 'sunglasses.jpg'), imgOpt('mirror', 'Mirror', 'mirror.jpg'), imgOpt('comb', 'Comb', 'comb.jpg')]
+    },
+    {
+      id: 'qt-easy-19', difficulty: 'easy', category: 'school',
+      instruction: 'FIND THE PENCIL!', explanation: 'We write and draw with a pencil!', correctId: 'pencil',
+      options: [imgOpt('pencil', 'Pencil', 'pencil.jpg'), imgOpt('pen', 'Pen', 'pen.jpg'), imgOpt('key', 'Key', 'key.jpg'), imgOpt('spoon', 'Spoon', 'spoon.jpg')]
+    },
+    {
+      id: 'qt-easy-20', difficulty: 'easy', category: 'toys',
+      instruction: 'TAP THE KITE!', explanation: 'A kite can fly high in the wind!', correctId: 'kite',
+      options: [imgOpt('kite', 'Kite', 'kite.jpg'), imgOpt('ball', 'Ball', 'ball.jpg'), imgOpt('train', 'Train', 'train.jpg'), imgOpt('drums', 'Drums', 'drums.jpg')]
+    },
 
-    // ===================== 12 NORMAL QUESTIONS =====================
+    // ===================== 20 NORMAL QUESTIONS =====================
     {
       id: 'qt-normal-01',
       difficulty: 'normal',
@@ -365,8 +405,48 @@
         svgOpt('carrot', 'Carrot', 'carrot')
       ]
     },
+    {
+      id: 'qt-normal-13', difficulty: 'normal', category: 'objects',
+      instruction: 'WHICH OBJECT HELPS YOU UNLOCK A DOOR?', explanation: 'A key unlocks a door!', correctId: 'key',
+      options: [imgOpt('key', 'Key', 'key.jpg'), imgOpt('fork', 'Fork', 'fork.jpg'), imgOpt('comb', 'Comb', 'comb.jpg'), imgOpt('spoon', 'Spoon', 'spoon.jpg')]
+    },
+    {
+      id: 'qt-normal-14', difficulty: 'normal', category: 'technology',
+      instruction: 'WHAT DO YOU USE TO TYPE ON A COMPUTER?', explanation: 'A keyboard has keys for typing!', correctId: 'keyboard',
+      options: [imgOpt('keyboard', 'Keyboard', 'keyboard.jpg'), svgOpt('mouse', 'Computer mouse', 'computer_mouse'), imgOpt('laptop', 'Laptop', 'laptop.jpg'), imgOpt('cell_phone', 'Phone', 'cell_phone.jpg')]
+    },
+    {
+      id: 'qt-normal-15', difficulty: 'normal', category: 'objects',
+      instruction: 'WHAT CAN HELP PROTECT YOUR EYES FROM BRIGHT SUNLIGHT?', explanation: 'Sunglasses help protect our eyes from bright sunlight!', correctId: 'sunglasses',
+      options: [imgOpt('sunglasses', 'Sunglasses', 'sunglasses.jpg'), imgOpt('gloves', 'Gloves', 'gloves.jpg'), imgOpt('shoes', 'Shoes', 'shoes.jpg'), imgOpt('socks', 'Socks', 'socks.jpg')]
+    },
+    {
+      id: 'qt-normal-16', difficulty: 'normal', category: 'travel',
+      instruction: 'WHICH ONE CAN CARRY MANY THINGS ON A TRIP?', explanation: 'A suitcase carries clothes and things for a trip!', correctId: 'suitcase',
+      options: [imgOpt('suitcase', 'Suitcase', 'suitcase.jpg'), imgOpt('plate', 'Plate', 'plate.jpg'), imgOpt('lamp', 'Lamp', 'lamp.jpg'), imgOpt('pillow', 'Pillow', 'pillow.jpg')]
+    },
+    {
+      id: 'qt-normal-17', difficulty: 'normal', category: 'objects',
+      instruction: 'WHICH OBJECT SHOWS YOU YOUR REFLECTION?', explanation: 'You can see your reflection in a mirror!', correctId: 'mirror',
+      options: [imgOpt('mirror', 'Mirror', 'mirror.jpg'), imgOpt('map', 'Map', 'map.jpg'), imgOpt('basket', 'Basket', 'basket.jpg'), imgOpt('door', 'Door', 'door.jpg')]
+    },
+    {
+      id: 'qt-normal-18', difficulty: 'normal', category: 'objects',
+      instruction: 'WHAT CAN HELP YOU FIND A PLACE?', explanation: 'A map helps us find places!', correctId: 'map',
+      options: [imgOpt('map', 'Map', 'map.jpg'), imgOpt('key', 'Key', 'key.jpg'), imgOpt('spoon', 'Spoon', 'spoon.jpg'), imgOpt('pillow', 'Pillow', 'pillow.jpg')]
+    },
+    {
+      id: 'qt-normal-19', difficulty: 'normal', category: 'hygiene',
+      instruction: 'WHAT DO YOU USE WITH WATER TO WASH YOUR HANDS?', explanation: 'Soap and water help us wash our hands!', correctId: 'soap',
+      options: [imgOpt('soap', 'Soap', 'soap.jpg'), imgOpt('comb', 'Comb', 'comb.jpg'), imgOpt('pencil', 'Pencil', 'pencil.jpg'), imgOpt('glasses', 'Glasses', 'glasses.jpg')]
+    },
+    {
+      id: 'qt-normal-20', difficulty: 'normal', category: 'actions',
+      instruction: 'WHAT CAN YOU USE TO TIE TWO THINGS TOGETHER?', explanation: 'A rope can be used to tie things together!', correctId: 'rope',
+      options: [imgOpt('rope', 'Rope', 'rope.jpg'), imgOpt('socks', 'Socks', 'socks.jpg'), imgOpt('plate', 'Plate', 'plate.jpg'), imgOpt('mirror', 'Mirror', 'mirror.jpg')]
+    },
 
-    // ===================== 12 CHALLENGE QUESTIONS =====================
+    // ===================== 20 CHALLENGE QUESTIONS =====================
     {
       id: 'qt-chal-01',
       difficulty: 'challenge',
@@ -534,6 +614,46 @@
         svgOpt('dog_eating_bowl', 'Dog eating', 'dog_eating_bowl'),
         svgOpt('cat_sleeping_rug', 'Cat sleeping on rug', 'cat_sleeping_rug')
       ]
+    },
+    {
+      id: 'qt-chal-13', difficulty: 'challenge', category: 'prepositions',
+      instruction: 'FIND THE CAT THAT IS NEXT TO THE BOX!', explanation: 'Next to means beside the box!', correctId: 'cat_next_box',
+      options: [svgOpt('cat_next_box', 'Next to the box', 'cat_next_box'), svgOpt('cat_in_box', 'In the box', 'cat_in_box'), svgOpt('cat_on_box', 'On the box', 'cat_on_box'), svgOpt('cat_under_box', 'Under the box', 'cat_under_box')]
+    },
+    {
+      id: 'qt-chal-14', difficulty: 'challenge', category: 'actions',
+      instruction: 'FIND THE GIRL WHO IS EATING!', explanation: 'The girl is eating in this picture!', correctId: 'scene_girl_eating',
+      options: [svgOpt('scene_girl_eating', 'Eating', 'scene_girl_eating'), svgOpt('scene_girl_reading', 'Reading', 'scene_girl_reading'), svgOpt('scene_girl_running', 'Running', 'scene_girl_running'), svgOpt('scene_girl_singing', 'Singing', 'scene_girl_singing')]
+    },
+    {
+      id: 'qt-chal-15', difficulty: 'challenge', category: 'prepositions',
+      instruction: 'FIND THE BALL THAT IS ABOVE THE TABLE!', explanation: 'Above means higher than the table!', correctId: 'ball_above',
+      options: [svgOpt('ball_above', 'Above the table', 'ball_above_table'), svgOpt('ball_under', 'Under the table', 'ball_under_table'), svgOpt('ball_on', 'On the table', 'ball_on_table'), svgOpt('ball_next', 'Next to the table', 'ball_next_table')]
+    },
+    {
+      id: 'qt-chal-16', difficulty: 'challenge', category: 'actions',
+      instruction: 'FIND THE DOG THAT IS EATING!', explanation: 'The dog is eating from a bowl!', correctId: 'dog_eating',
+      options: [svgOpt('dog_eating', 'Eating', 'dog_eating_bowl'), svgOpt('dog_sleeping', 'Sleeping', 'dog_sleeping_rug'), svgOpt('dog_running', 'Running', 'dog_running_park'), svgOpt('cat_sleeping', 'Cat sleeping', 'cat_sleeping_rug')]
+    },
+    {
+      id: 'qt-chal-17', difficulty: 'challenge', category: 'comparatives',
+      instruction: 'TAP THE SMALLEST BALL!', explanation: 'The tiny ball is the smallest one!', correctId: 'ball_tiny',
+      options: [svgOpt('ball_tiny', 'Tiny ball', 'ball_tiny'), svgOpt('ball_small', 'Small ball', 'ball_small'), svgOpt('ball_medium', 'Medium ball', 'ball_medium'), svgOpt('ball_big', 'Big ball', 'ball_big')]
+    },
+    {
+      id: 'qt-chal-18', difficulty: 'challenge', category: 'animals',
+      instruction: 'FIND THE SMALLEST ANIMAL!', explanation: 'The mouse is much smaller than the whale, dinosaur, and elephant!', correctId: 'animal_mouse',
+      options: [svgOpt('animal_mouse', 'Mouse', 'animal_mouse'), svgOpt('animal_whale', 'Whale', 'animal_whale'), svgOpt('animal_dinosaur', 'Dinosaur', 'animal_dinosaur'), svgOpt('animal_elephant', 'Elephant', 'animal_elephant_svg')]
+    },
+    {
+      id: 'qt-chal-19', difficulty: 'challenge', category: 'actions',
+      instruction: 'FIND THE PICTURE WITH TWO CHILDREN PAINTING!', explanation: 'Two children are painting together!', correctId: 'scene_two_painting',
+      options: [svgOpt('scene_two_painting', 'Two painting', 'scene_two_painting'), svgOpt('scene_two_football', 'Two playing football', 'scene_two_football'), svgOpt('scene_two_reading', 'Two reading', 'scene_two_reading'), svgOpt('scene_one_football', 'One playing football', 'scene_one_football')]
+    },
+    {
+      id: 'qt-chal-20', difficulty: 'challenge', category: 'prepositions',
+      instruction: 'FIND THE GIRL WHO IS UNDER THE TREE!', explanation: 'Under means below the tree!', correctId: 'scene_girl_under_tree',
+      options: [svgOpt('scene_girl_under_tree', 'Under the tree', 'scene_girl_under_tree'), svgOpt('scene_girl_behind_tree', 'Behind the tree', 'scene_girl_behind_tree'), svgOpt('scene_girl_infront_tree', 'In front of the tree', 'scene_girl_infront_tree'), svgOpt('scene_girl_beside_tree', 'Beside the tree', 'scene_girl_beside_tree')]
     }
   ];
 

@@ -54,6 +54,17 @@
 .how-to-play div { padding: 14px 10px; display: flex; flex-direction: column; gap: 4px; border-radius: 15px; background: #fff; border: 2px solid #dbeafe; }
 .how-to-play b { color: #1e3a8a; font-size: clamp(.9rem, 1.4vw, 1.08rem); }
 .how-to-play span { color: #475569; font-size: clamp(.78rem, 1.1vw, .92rem); font-weight: 700; }
+.match-settings { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 10px; margin: 12px 0 20px; text-align: left; }
+.setting-checkbox, .setting-toggle { min-height: 64px; padding: 10px 12px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 2px solid #cbd5e1; border-radius: 14px; background: #fff; color: #1e293b; }
+.setting-checkbox { justify-content: flex-start; cursor: pointer; }
+.setting-checkbox input { width: 24px; height: 24px; flex: 0 0 auto; accent-color: #2563eb; }
+.setting-checkbox span, .setting-toggle { font-size: clamp(.78rem, 1.05vw, .92rem); font-weight: 800; }
+.setting-checkbox b, .setting-checkbox small { display: block; }
+.setting-checkbox small { margin-top: 3px; color: #64748b; font-size: .82em; font-weight: 700; }
+.setting-toggle { flex-direction: column; gap: 4px; border-color: #a5b4fc; }
+.setting-toggle b { color: #4338ca; font-size: .95rem; }
+.setting-toggle[aria-pressed="false"] { background: #f1f5f9; border-color: #cbd5e1; }
+.setting-toggle[aria-pressed="false"] b { color: #64748b; }
 .start-footer, .results-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .start-footer > span { color: #475569; font-size: clamp(.75rem, 1vw, .9rem); font-weight: 800; }
 .primary-button, .secondary-button { min-height: 52px; padding: 10px clamp(16px, 2vw, 28px); border-radius: 14px; font-size: clamp(.95rem, 1.4vw, 1.15rem); font-weight: 1000; white-space: nowrap; }
@@ -91,4 +102,9 @@
   .how-to-play { grid-template-columns: 1fr; }
   .start-footer, .results-actions { flex-direction: column; }
   .results-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .match-settings { grid-template-columns: 1fr; }
+  .setting-checkbox, .setting-toggle { min-height: 52px; }
+  .setting-toggle { flex-direction: row; justify-content: space-between; }
 }

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-component="favourite-place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#fff7df">
+  <title>My Favourite Place</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../static/performance.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="back-link" href="../index.html" aria-label="Back to games">← <span>Games</span></a>
+      <div class="brand"><span aria-hidden="true">🗺️</span><div><strong>MY FAVOURITE PLACE</strong><small>Make it yours. Then read it aloud!</small></div></div>
+      <button class="reset-btn" id="reset-button" type="button">🔄 <span>Start again</span></button>
+    </header>
+
+    <main id="builder-screen" class="builder-screen">
+      <nav class="progress" id="progress" aria-label="Paragraph steps"></nav>
+      <div class="workspace">
+        <section class="builder-panel" aria-live="polite">
+          <div class="stage-heading"><span class="stage-icon" id="stage-icon">📍</span><div><p class="eyebrow" id="stage-count">STEP 1 OF 5</p><h1 id="stage-title">Choose a place</h1><p id="stage-help">Where is your favourite place?</p></div></div>
+          <div class="choices" id="choices"></div>
+          <div class="stage-controls"><button id="back-button" class="nav-button secondary" type="button">← BACK</button><button id="next-button" class="nav-button primary" type="button">NEXT →</button></div>
+        </section>
+        <aside class="preview-panel" aria-label="Your paragraph so far">
+          <div class="preview-heading"><span>✏️</span><div><p class="eyebrow">YOUR PARAGRAPH</p><h2>My Favourite Place</h2></div></div>
+          <div class="preview-lines" id="preview-lines" aria-live="polite"></div>
+          <p class="preview-tip">Your words make your own paragraph!</p>
+        </aside>
+      </div>
+    </main>
+
+    <main id="read-screen" class="read-screen" hidden>
+      <div class="read-card">
+        <p class="read-kicker">📖 READ ALOUD MODE</p>
+        <h1>MY FAVOURITE PLACE</h1>
+        <p class="read-hint">Read your sentences aloud to your teacher.</p>
+        <div class="read-sentences" id="read-sentences"></div>
+        <div class="read-actions"><button class="nav-button secondary" id="edit-button" type="button">← EDIT MY PARAGRAPH</button><button class="nav-button primary" id="new-student-button" type="button">✨ NEXT STUDENT</button></div>
+      </div>
+    </main>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

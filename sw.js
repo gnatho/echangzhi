@@ -1,5 +1,5 @@
 /* Phonics Game Service Worker — offline support */
-const VERSION = '1.3.0';
+const VERSION = '1.3.1';
 const PRECACHE = 'phonics-precache-' + VERSION;
 const RUNTIME  = 'phonics-runtime-' + VERSION;
 const AUDIO    = 'phonics-audio-' + VERSION;
@@ -25,7 +25,10 @@ const PRECACHE_URLS = [
   'manifest.json',
   'static/imgs/icon.svg',
   'static/imgs/icon-maskable.svg',
-  'games/index.html'
+  'games/index.html',
+  'games/favourite-place/index.html',
+  'games/favourite-place/style.css',
+  'games/favourite-place/game.js'
 ];
 
 self.addEventListener('install', (event) => {

@@ -141,18 +141,35 @@ test('hints are independent and remove one incorrect option each', () => {
   assert.equal(match.useHint(1).accepted, false);
 });
 
-test('question selection contains 12 unique questions with a 4/4/4 difficulty split', () => {
+test('question selection contains 30 unique questions with a 10/10/10 difficulty split', () => {
   const picked = DuelEngine.selectMatchQuestions(Questions, () => 0.5);
-  assert.equal(picked.length, 12);
-  assert.equal(new Set(picked.map((question) => question.id)).size, 12);
+  assert.equal(picked.length, 30);
+  assert.equal(new Set(picked.map((question) => question.id)).size, 30);
   for (const difficulty of ['easy', 'normal', 'challenge']) {
-    assert.equal(picked.filter((question) => question.difficulty === difficulty).length, 4);
+    assert.equal(picked.filter((question) => question.difficulty === difficulty).length, 10);
   }
+});
+
+test('separate mode gives both players disjoint 30-question sets and scores their own prompts', () => {
+  const sets = DuelEngine.selectDistinctPlayerQuestions(Questions, () => 0.5);
+  assert.equal(sets[1].length, 30);
+  assert.equal(sets[2].length, 30);
+  const ids1 = new Set(sets[1].map((question) => question.id));
+  assert.equal(sets[2].some((question) => ids1.has(question.id)), false);
+  const match = DuelEngine.createMatch(sets, { rng: () => 0.4 });
+  match.startMatch();
+  match.beginActiveRound();
+  const snapshot = match.getSnapshot();
+  assert.equal(snapshot.separateQuestions, true);
+  assert.notEqual(snapshot.questionsByPlayer[1].id, snapshot.questionsByPlayer[2].id);
+  assert.equal(match.submitAnswer(1, snapshot.questionsByPlayer[1].correctId).isCorrect, true);
+  assert.equal(match.submitAnswer(2, snapshot.questionsByPlayer[2].correctId).isCorrect, true);
+  assert.equal(match.getSnapshot().phase, 'revealing');
 });
 
 test('equal final health produces a friendly draw result', () => {
   const match = matchWith();
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 30; i++) {
     match.submitAnswer(1, correctOption(match));
     match.submitAnswer(2, correctOption(match));
     const next = match.advanceRound();
@@ -165,21 +182,22 @@ test('equal final health produces a friendly draw result', () => {
   assert.equal(results.players[2].accuracyPercent, 100);
 });
 
-test('all 12 rounds complete at low health and a new match resets all player state', () => {
+test('all 30 rounds complete at low health and a new match resets all player state', () => {
   const match = matchWith();
   let last;
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 30; i++) {
     match.submitAnswer(1, wrongOption(match));
-    if (i < 11) {
+    match.submitAnswer(2, correctOption(match));
+    if (i < 29) {
       last = closeRoundAndStartNext(match);
     } else {
-      match.handleTimeout();
       last = match.advanceRound();
     }
+    if (i === 28) assert.equal(match.getSnapshot().players[1].hp, 1);
   }
   assert.equal(last.finished, true);
   assert.equal(match.getSnapshot().phase, 'finished');
-  assert.equal(match.getResults().players[1].hp, 76);
+  assert.equal(match.getResults().players[1].hp, 0);
   assert.equal(match.getResults().players[2].hp, 100);
 
   match.startMatch();

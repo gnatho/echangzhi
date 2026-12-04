@@ -250,6 +250,13 @@
       '</g>',
       '#f1f5f9'
     ),
+    computer_mouse: wrap(
+      '<path d="M80 20 C54 20 40 38 40 62 L40 76 C40 96 56 108 80 108 C104 108 120 96 120 76 L120 62 C120 38 106 20 80 20 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="4"/>' +
+      '<path d="M80 21 L80 54" stroke="#0f172a" stroke-width="3.5"/>' +
+      '<rect x="74" y="34" width="12" height="18" rx="6" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/>' +
+      '<path d="M42 62 Q80 70 118 62" fill="none" stroke="#94a3b8" stroke-width="2.5"/>',
+      '#f1f5f9'
+    ),
 
     birds_1: birdsCount(1),
     birds_2: birdsCount(2),

@@ -16,10 +16,10 @@
     POWERED_ATTACKS_PER_COMBO: 2,
     COMEBACK_GUARD_THRESHOLD: 20,
     GUARD_DAMAGE_REDUCTION: 1,
-    QUESTIONS_PER_MATCH: 12,
-    EASY_COUNT: 4,
-    NORMAL_COUNT: 4,
-    CHALLENGE_COUNT: 4,
+    QUESTIONS_PER_MATCH: 30,
+    EASY_COUNT: 10,
+    NORMAL_COUNT: 10,
+    CHALLENGE_COUNT: 10,
     QUESTION_TIME_SECONDS: 10,
     COUNTDOWN_SECONDS: 3,
     REVEAL_DELAY_MS: 1200,
@@ -45,7 +45,7 @@
   }
 
   /**
-   * Picks 12 unique questions (4 easy, 4 normal, 4 challenge) and shuffles match order.
+   * Picks 30 unique questions (10 per difficulty) and shuffles match order.
    */
   function selectMatchQuestions(questionBank, rng) {
     if (!Array.isArray(questionBank) || questionBank.length === 0) {
@@ -83,6 +83,29 @@
     return shuffleArray(selected, rng);
   }
 
+  /**
+   * Builds two disjoint 30-question sets so the players can receive different prompts.
+   * The bank needs at least 20 questions in each difficulty tier.
+   */
+  function selectDistinctPlayerQuestions(questionBank, rng) {
+    if (!Array.isArray(questionBank) || questionBank.length === 0) {
+      throw new Error('Question bank must be a non-empty array.');
+    }
+    var rand = typeof rng === 'function' ? rng : Math.random;
+    var sets = { 1: [], 2: [] };
+    ['easy', 'normal', 'challenge'].forEach(function (difficulty) {
+      var pool = shuffleArray(questionBank.filter(function (q) { return q.difficulty === difficulty; }), rand);
+      if (pool.length < CONFIG.EASY_COUNT * 2) {
+        throw new Error('Question bank needs at least 20 ' + difficulty + ' questions for two different sets.');
+      }
+      sets[1] = sets[1].concat(pool.slice(0, CONFIG.EASY_COUNT));
+      sets[2] = sets[2].concat(pool.slice(CONFIG.EASY_COUNT, CONFIG.EASY_COUNT * 2));
+    });
+    sets[1] = shuffleArray(sets[1], rand);
+    sets[2] = shuffleArray(sets[2], rand);
+    return sets;
+  }
+
   function createPlayerState(id, name) {
     return {
       id: id,
@@ -109,9 +132,13 @@
   function createMatch(questions, options) {
     var opts = options || {};
     var rng = typeof opts.rng === 'function' ? opts.rng : Math.random;
-    var matchQuestions = Array.isArray(questions) ? questions.slice() : [];
+    var isSeparate = !!(questions && !Array.isArray(questions) && Array.isArray(questions[1]) && Array.isArray(questions[2]));
+    var questionsByPlayer = isSeparate
+      ? { 1: questions[1].slice(), 2: questions[2].slice() }
+      : { 1: Array.isArray(questions) ? questions.slice() : [], 2: Array.isArray(questions) ? questions.slice() : [] };
+    var matchQuestions = questionsByPlayer[1];
 
-    if (matchQuestions.length === 0) {
+    if (matchQuestions.length === 0 || questionsByPlayer[2].length !== matchQuestions.length) {
       throw new Error('Cannot start a match without questions.');
     }
 
@@ -119,6 +146,8 @@
       phase: 'ready', // 'ready' | 'countdown' | 'active' | 'revealing' | 'finished'
       roundIndex: 0,
       questions: matchQuestions,
+      questionsByPlayer: questionsByPlayer,
+      separateQuestions: isSeparate,
       roundOptions: { 1: [], 2: [] },
       players: {
         1: createPlayerState(1, opts.p1Name || 'PLAYER 1'),
@@ -126,15 +155,16 @@
       }
     };
 
-    function getCurrentQuestion() {
-      return state.questions[state.roundIndex] || null;
+    function getCurrentQuestion(playerId) {
+      var pid = playerId === 2 ? 2 : 1;
+      return state.questionsByPlayer[pid][state.roundIndex] || null;
     }
 
     function prepareRound(index) {
       state.roundIndex = index;
-      var q = getCurrentQuestion();
       [1, 2].forEach(function (pid) {
         var p = state.players[pid];
+        var q = getCurrentQuestion(pid);
         p.answeredThisRound = false;
         p.lastOutcome = null;
         p.selectedOptionId = null;
@@ -191,7 +221,7 @@
         return { accepted: false, reason: 'option_eliminated' };
       }
 
-      var q = getCurrentQuestion();
+      var q = getCurrentQuestion(playerId);
       var validOption = q && q.options.some(function (o) { return o.id === optionId; });
       if (!validOption) {
         return { accepted: false, reason: 'invalid_option' };
@@ -318,7 +348,7 @@
         return { accepted: false, reason: 'no_hints_left' };
       }
 
-      var q = getCurrentQuestion();
+      var q = getCurrentQuestion(playerId);
       var availableWrong = state.roundOptions[playerId].filter(function (opt) {
         return opt.id !== q.correctId && player.eliminatedOptions.indexOf(opt.id) === -1;
       });
@@ -359,7 +389,8 @@
         advanced: true,
         finished: false,
         roundIndex: state.roundIndex,
-        question: getCurrentQuestion()
+        question: getCurrentQuestion(1),
+        questionsByPlayer: { 1: getCurrentQuestion(1), 2: getCurrentQuestion(2) }
       };
     }
 
@@ -411,7 +442,9 @@
         phase: state.phase,
         roundIndex: state.roundIndex,
         totalQuestions: state.questions.length,
-        question: getCurrentQuestion(),
+        question: getCurrentQuestion(1),
+        questionsByPlayer: { 1: getCurrentQuestion(1), 2: getCurrentQuestion(2) },
+        separateQuestions: state.separateQuestions,
         roundOptions: {
           1: state.roundOptions[1].slice(),
           2: state.roundOptions[2].slice()
@@ -447,6 +480,7 @@
     shuffleArray: shuffleArray,
     getHealthColorTier: getHealthColorTier,
     selectMatchQuestions: selectMatchQuestions,
+    selectDistinctPlayerQuestions: selectDistinctPlayerQuestions,
     createMatch: createMatch
   };
 }));

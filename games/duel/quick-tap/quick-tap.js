@@ -11,6 +11,7 @@
   var roundEnding = false;
   var announcerTimer = null;
   var renderedQuestionKey = null;
+  var matchSettings = { separateQuestions: false, skipCountdown: false, noTimeLimit: false };
 
   function setText(id, value) { byId(id).textContent = value; }
   function clearTimers() {
@@ -80,8 +81,7 @@
   }
 
   function renderQuestion(snapshot) {
-    var q = snapshot.question;
-    var questionKey = snapshot.roundIndex + ':' + q.id;
+    var questionKey = snapshot.roundIndex + ':' + snapshot.questionsByPlayer[1].id + ':' + snapshot.questionsByPlayer[2].id;
     if (renderedQuestionKey !== questionKey) {
       renderedQuestionKey = questionKey;
       [1, 2].forEach(function (pid) {
@@ -93,6 +93,7 @@
       });
     }
     [1, 2].forEach(function (pid) {
+      var q = snapshot.questionsByPlayer[pid] || snapshot.question;
       setText('question-' + pid, q.instruction);
       setText('difficulty-' + pid, q.category + ' · ' + q.difficulty);
       var options = byId('options-' + pid);
@@ -253,6 +254,12 @@
 
   function beginCountdown() {
     roundEnding = false;
+    if (matchSettings.skipCountdown) {
+      setText('center-caption', 'TAP WHEN READY!');
+      updateTimer(matchSettings.noTimeLimit ? '∞' : CONFIG.QUESTION_TIME_SECONDS, matchSettings.noTimeLimit ? 'NO LIMIT' : 'SECONDS', false);
+      activateRound();
+      return;
+    }
     var count = CONFIG.COUNTDOWN_SECONDS;
     setText('center-caption', 'GET READY!');
     updateTimer(count, 'READY', false);
@@ -270,18 +277,28 @@
       setText('center-caption', 'GOOD LUCK!');
       playSound('countdownTick', 0);
       transitionTimer = setTimeout(function () {
-        if (!game || !game.beginActiveRound()) return;
-        secondsRemaining = CONFIG.QUESTION_TIME_SECONDS;
-        updateTimer(secondsRemaining, 'SECONDS', false);
-        render(game.getSnapshot());
-        tickTimer = setInterval(function () {
-          if (!game || game.getSnapshot().phase !== 'active') return;
-          secondsRemaining -= 1;
-          updateTimer(secondsRemaining, 'SECONDS', secondsRemaining <= 3);
-          if (secondsRemaining <= 3 && secondsRemaining > 0) playSound('countdownTick', secondsRemaining);
-          if (secondsRemaining <= 0) timeoutRound();
-        }, 1000);
+        activateRound();
       }, 380);
+    }, 1000);
+  }
+
+  function activateRound() {
+    if (!game || !game.beginActiveRound()) return;
+    render(game.getSnapshot());
+    if (matchSettings.noTimeLimit) {
+      updateTimer('∞', 'NO LIMIT', false);
+      setText('center-caption', 'TAKE YOUR TIME!');
+      return;
+    }
+    secondsRemaining = CONFIG.QUESTION_TIME_SECONDS;
+    updateTimer(secondsRemaining, 'SECONDS', false);
+    setText('center-caption', 'TAP THE RIGHT PICTURE!');
+    tickTimer = setInterval(function () {
+      if (!game || game.getSnapshot().phase !== 'active') return;
+      secondsRemaining -= 1;
+      updateTimer(secondsRemaining, 'SECONDS', secondsRemaining <= 3);
+      if (secondsRemaining <= 3 && secondsRemaining > 0) playSound('countdownTick', secondsRemaining);
+      if (secondsRemaining <= 0) timeoutRound();
     }, 1000);
   }
 
@@ -292,15 +309,18 @@
     var snapshot = game.getSnapshot();
     if (snapshot.phase !== 'revealing') return;
     updateTimer('✓', 'REVEAL', false);
-    setText('center-caption', snapshot.question.explanation);
+    setText('center-caption', 'ANSWERS REVEALED!');
     [1, 2].forEach(function (pid) {
+      var q = snapshot.questionsByPlayer[pid] || snapshot.question;
+      var correctOption = q.options.find(function (option) { return option.id === q.correctId; });
       var buttons = byId('options-' + pid).querySelectorAll('.answer-option');
       buttons.forEach(function (button) {
         button.disabled = true;
-        if (button.dataset.optionId === snapshot.question.correctId) button.classList.add('is-correct');
+        if (button.dataset.optionId === q.correctId) button.classList.add('is-correct');
         else if (button.dataset.optionId === snapshot.players[pid].selectedOptionId && snapshot.players[pid].lastOutcome === 'wrong') button.classList.add('is-wrong');
       });
-      if (snapshot.players[pid].lastOutcome === 'timeout') setText('feedback-' + pid, 'No answer this time — ready for the next one!');
+      if (snapshot.players[pid].lastOutcome === 'timeout') setText('feedback-' + pid, 'No answer. Correct: ' + correctOption.label);
+      else setText('feedback-' + pid, q.explanation);
     });
     playSound('reveal');
     transitionTimer = setTimeout(function () {
@@ -388,7 +408,12 @@
   function startMatch() {
     clearTimers();
     byId('results-screen').classList.remove('active');
-    var questions = DuelEngine.selectMatchQuestions(QuickTapQuestions.BANK);
+    matchSettings.separateQuestions = byId('different-questions').checked;
+    matchSettings.skipCountdown = byId('countdown-toggle').getAttribute('aria-pressed') !== 'true';
+    matchSettings.noTimeLimit = byId('timer-toggle').getAttribute('aria-pressed') !== 'true';
+    var questions = matchSettings.separateQuestions
+      ? DuelEngine.selectDistinctPlayerQuestions(QuickTapQuestions.BANK)
+      : DuelEngine.selectMatchQuestions(QuickTapQuestions.BANK);
     game = DuelEngine.createMatch(questions);
     game.startMatch();
     renderedQuestionKey = null;
@@ -410,6 +435,16 @@
   byId('back-button').addEventListener('click', function () { window.location.href = '../../index.html'; });
   byId('hint-1').addEventListener('click', function () { useHint(1); });
   byId('hint-2').addEventListener('click', function () { useHint(2); });
+  byId('countdown-toggle').addEventListener('click', function () {
+    var enabled = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    this.querySelector('b').textContent = enabled ? 'ON · 3 sec' : 'OFF · instant';
+  });
+  byId('timer-toggle').addEventListener('click', function () {
+    var enabled = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    this.querySelector('b').textContent = enabled ? 'ON · 10 sec' : 'OFF · no limit';
+  });
   byId('sound-toggle').addEventListener('click', function () {
     var enabled = !DuelSFX.isEnabled();
     DuelSFX.setEnabled(enabled);

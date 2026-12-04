@@ -101,7 +101,12 @@
           <div><b>🌟 5 in a row</b><span>Earn two powered attacks.</span></div>
           <div><b>💛 Be kind</b><span>Wrong answers only cost 2 HP.</span></div>
         </div>
-        <div class="start-footer"><span>12 rounds · 10 seconds each · 2 hints per player</span><button class="primary-button" id="start-button" type="button">LET’S PLAY! <span>▶</span></button></div>
+        <div class="match-settings" aria-label="Match settings">
+          <label class="setting-checkbox"><input id="different-questions" type="checkbox"><span><b>Different questions</b><small>Give each player a unique set of 30.</small></span></label>
+          <button class="setting-toggle" id="countdown-toggle" type="button" aria-pressed="true"><span>Ready countdown</span><b>ON · 3 sec</b></button>
+          <button class="setting-toggle" id="timer-toggle" type="button" aria-pressed="true"><span>Answer timer</span><b>ON · 10 sec</b></button>
+        </div>
+        <div class="start-footer"><span>30 rounds · 2 hints per player</span><button class="primary-button" id="start-button" type="button">LET’S PLAY! <span>▶</span></button></div>
       </div>
     </div>
 
