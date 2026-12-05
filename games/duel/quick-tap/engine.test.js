@@ -28,31 +28,31 @@ function closeRoundAndStartNext(match) {
   return advanced;
 }
 
-test('a correct answer deals 5 HP and a wrong answer costs 2 HP', () => {
+test('a correct answer deals 3 HP and a wrong answer costs 1 HP', () => {
   const correct = matchWith();
   const result = correct.submitAnswer(1, correctOption(correct));
-  assert.equal(result.actualDamage, 5);
-  assert.equal(correct.getSnapshot().players[2].hp, 95);
+  assert.equal(result.actualDamage, 3);
+  assert.equal(correct.getSnapshot().players[2].hp, 97);
 
   const wrong = matchWith();
   const missed = wrong.submitAnswer(1, wrongOption(wrong));
-  assert.equal(missed.selfDamage, 2);
-  assert.equal(wrong.getSnapshot().players[1].hp, 98);
+  assert.equal(missed.selfDamage, 1);
+  assert.equal(wrong.getSnapshot().players[1].hp, 99);
 });
 
-test('both correct answers resolve independently; a correct plus wrong answer costs 7 HP total', () => {
+test('both correct answers resolve independently; a correct plus wrong answer costs 4 HP total', () => {
   const simultaneous = matchWith();
   simultaneous.submitAnswer(1, correctOption(simultaneous));
   const second = simultaneous.submitAnswer(2, correctOption(simultaneous));
   assert.equal(second.accepted, true);
-  assert.equal(simultaneous.getSnapshot().players[1].hp, 95);
-  assert.equal(simultaneous.getSnapshot().players[2].hp, 95);
+  assert.equal(simultaneous.getSnapshot().players[1].hp, 97);
+  assert.equal(simultaneous.getSnapshot().players[2].hp, 97);
   assert.equal(simultaneous.getSnapshot().phase, 'revealing');
 
   const mixed = matchWith();
   mixed.submitAnswer(1, correctOption(mixed));
   mixed.submitAnswer(2, wrongOption(mixed));
-  assert.equal(mixed.getSnapshot().players[2].hp, 93);
+  assert.equal(mixed.getSnapshot().players[2].hp, 96);
 });
 
 test('a timeout deals no damage and resets the unanswered player streak', () => {
@@ -61,11 +61,11 @@ test('a timeout deals no damage and resets the unanswered player streak', () => 
   const timedOut = match.handleTimeout();
   assert.deepEqual(timedOut.timedOutPlayers, [2]);
   assert.equal(match.getSnapshot().players[1].hp, 100);
-  assert.equal(match.getSnapshot().players[2].hp, 95);
+  assert.equal(match.getSnapshot().players[2].hp, 97);
   assert.equal(match.getSnapshot().players[2].streak, 0);
 });
 
-test('five consecutive correct answers grant two 7 HP powered attacks', () => {
+test('five consecutive correct answers grant two 4 HP powered attacks', () => {
   const match = matchWith();
   for (let i = 0; i < 5; i++) {
     const outcome = match.submitAnswer(1, correctOption(match));
@@ -79,12 +79,12 @@ test('five consecutive correct answers grant two 7 HP powered attacks', () => {
 
   const first = match.submitAnswer(1, correctOption(match));
   assert.equal(first.usedPowered, true);
-  assert.equal(first.actualDamage, 7);
+  assert.equal(first.actualDamage, 4);
   match.submitAnswer(2, correctOption(match));
   closeRoundAndStartNext(match);
   const second = match.submitAnswer(1, correctOption(match));
   assert.equal(second.usedPowered, true);
-  assert.equal(second.actualDamage, 7);
+  assert.equal(second.actualDamage, 4);
   assert.equal(match.getSnapshot().players[1].comboCharges, 0);
 });
 
@@ -107,25 +107,30 @@ test('a player cannot answer twice and the opponent still can retaliate', () => 
   assert.equal(duplicate.accepted, false);
   const opponent = match.submitAnswer(2, correctOption(match));
   assert.equal(opponent.accepted, true);
-  assert.equal(match.getSnapshot().players[1].hp, 95);
-  assert.equal(match.getSnapshot().players[2].hp, 95);
+  assert.equal(match.getSnapshot().players[1].hp, 97);
+  assert.equal(match.getSnapshot().players[2].hp, 97);
 });
 
-test('Comeback Guard activates 20 HP behind and reduces normal incoming damage by 1', () => {
+test('Comeback Guard reduces normal and powered incoming damage by 1', () => {
   const match = matchWith();
+  for (let i = 0; i < 7; i++) {
+    match.submitAnswer(1, correctOption(match));
+    closeRoundAndStartNext(match);
+  }
+  assert.equal(match.getSnapshot().players[2].hp, 77);
+  assert.equal(match.getSnapshot().players[2].comebackGuard, true);
+  const guarded = match.submitAnswer(1, correctOption(match));
+  assert.equal(guarded.guardBlocked, true);
+  assert.equal(guarded.rawDamage, 3);
+  assert.equal(guarded.actualDamage, 2);
+  closeRoundAndStartNext(match);
   for (let i = 0; i < 4; i++) {
     match.submitAnswer(1, correctOption(match));
     closeRoundAndStartNext(match);
   }
-  assert.equal(match.getSnapshot().players[2].hp, 80);
-  assert.equal(match.getSnapshot().players[2].comebackGuard, true);
-  const guarded = match.submitAnswer(1, correctOption(match));
-  assert.equal(guarded.guardBlocked, true);
-  assert.equal(guarded.actualDamage, 4);
-  closeRoundAndStartNext(match);
   const powered = match.submitAnswer(1, correctOption(match));
-  assert.equal(powered.rawDamage, 7);
-  assert.equal(powered.actualDamage, 6);
+  assert.equal(powered.rawDamage, 4);
+  assert.equal(powered.actualDamage, 3);
 });
 
 test('hints are independent and remove one incorrect option each', () => {
@@ -167,6 +172,21 @@ test('separate mode gives both players disjoint 30-question sets and scores thei
   assert.equal(match.getSnapshot().phase, 'revealing');
 });
 
+test('perfect play keeps both players above the HP floor after 20 rounds', () => {
+  const match = matchWith();
+  for (let i = 0; i < 20; i++) {
+    match.submitAnswer(1, correctOption(match));
+    match.submitAnswer(2, correctOption(match));
+    if (i < 19) {
+      match.advanceRound();
+      match.beginActiveRound();
+    }
+  }
+  const players = match.getSnapshot().players;
+  assert.equal(players[1].hp, 35);
+  assert.equal(players[2].hp, 35);
+});
+
 test('equal final health produces a friendly draw result', () => {
   const match = matchWith();
   for (let i = 0; i < 30; i++) {
@@ -182,7 +202,7 @@ test('equal final health produces a friendly draw result', () => {
   assert.equal(results.players[2].accuracyPercent, 100);
 });
 
-test('all 30 rounds complete at low health and a new match resets all player state', () => {
+test('all 30 rounds finish without early elimination and a new match resets all player state', () => {
   const match = matchWith();
   let last;
   for (let i = 0; i < 30; i++) {
