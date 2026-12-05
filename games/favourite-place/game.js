@@ -94,13 +94,15 @@
     if(place.id==='beach')return 'the beach';
     if(place.id==='mountains')return 'the mountains';
     if(place.id==='greatwall')return 'the Great Wall';
-    return place.name;
+    if(place.kind==='city'||place.id==='disneyland')return place.name;
+    return `the ${place.name.toLowerCase()}`;
   }
   function placePhrase(place){
     const adjectives=state.descriptions.map(item=>item.label).join(' and ');
-    if(place.kind==='city') return `It's ${adjectives ? 'a '+adjectives : 'a lovely'} city.`;
+    const adjectiveArticle=/^[aeiou]/i.test(state.descriptions[0]?.label||'lovely')?'an':'a';
+    if(place.kind==='city') return `It's ${adjectives ? adjectiveArticle+' '+adjectives : 'a lovely'} city.`;
     if(place.kind==='mountains') return `They're ${adjectives || 'beautiful'} mountains.`;
-    return `It's ${adjectives ? 'a '+adjectives : 'a lovely'} place.`;
+    return `It's ${adjectives ? adjectiveArticle+' '+adjectives : 'a lovely'} place.`;
   }
   function getSentences(){
     if(!state.place)return [];
