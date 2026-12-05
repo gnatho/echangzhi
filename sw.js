@@ -1,5 +1,5 @@
 /* Phonics Game Service Worker — offline support */
-const VERSION = '1.3.2';
+const VERSION = '1.3.3';
 const PRECACHE = 'phonics-precache-' + VERSION;
 const RUNTIME  = 'phonics-runtime-' + VERSION;
 const AUDIO    = 'phonics-audio-' + VERSION;
@@ -28,7 +28,20 @@ const PRECACHE_URLS = [
   'games/index.html',
   'games/favourite-place/index.html',
   'games/favourite-place/style.css',
-  'games/favourite-place/game.js'
+  'games/favourite-place/game.js',
+  'games/town/index.html',
+  'games/town/town.js',
+  'games/town/town.css',
+  'games/town/data/audio/train-station.mp3',
+  'games/town/data/audio/hospital.mp3',
+  'games/town/data/audio/movie-theater.mp3',
+  'games/town/data/audio/playground.mp3',
+  'games/town/data/audio/cafe.mp3',
+  'games/town/data/audio/store.mp3',
+  'games/town/data/audio/bus-stop.mp3',
+  'games/town/data/audio/park.mp3',
+  'games/town/data/audio/school.mp3',
+  'games/town/data/audio/swimming-pool.mp3'
 ];
 
 self.addEventListener('install', (event) => {
@@ -92,7 +105,7 @@ self.addEventListener('fetch', (event) => {
   if (req.destination === 'audio' || /\.(?:mp3|wav|ogg|m4a|aac)$/i.test(url.pathname)) {
     event.respondWith(
       caches.open(AUDIO).then((cache) =>
-        cache.match(req).then((cached) => {
+        cache.match(req).then((cached) => cached || caches.match(req)).then((cached) => {
           const network = fetch(req)
             .then((res) => {
               if (res && (res.status === 200 || res.type === 'opaque')) {

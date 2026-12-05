@@ -128,6 +128,13 @@ PHONICS GAME/
 
 ---
 
+### Town Game (`games/town/`)
+
+- `index.html`, `town.js`, and `town.css` implement the town builder and place-question activity. Street generation randomly shows five to seven of the ten places; automatic mode asks about all ten in shuffled order.
+- Correct automatic answers award one point. Incorrect answers and timeouts award no point. The compact time-limit selector offers 5, 8, 10, 15, or 20 seconds and remembers the choice in local storage.
+- Question MP3s are preloaded from `games/town/data/audio/{place-id}.mp3`. Browser speech synthesis is the fallback when a clip is unavailable.
+- To generate or refresh the ten clips, set `INWORLD_API_KEY` to the Basic credential from the Inworld portal and run `python games/town/data/generate_questions.py`. The generator uses Inworld TTS-2 with Nate, English (`en-US`), speed `0.9`, stable delivery, and MP3 audio at 22.05 kHz. It writes the MP3s and `games/town/data/questions.json`; pass `--force` to regenerate existing clips. Keep API keys out of the repository.
+
 ## Entry Points
 
 ### Run the Main App

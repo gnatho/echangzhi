@@ -64,6 +64,22 @@
         <section class="console">
             <div class="bank-head">
                 <span class="bank-title"><span aria-hidden="true">🏘️</span> Places</span>
+                <div class="game-controls">
+                    <label class="auto-toggle" title="Ask about every place automatically">
+                        <input id="auto-toggle" type="checkbox" aria-label="Automatic questions">
+                        <span class="switch" aria-hidden="true"></span>
+                        <span>Auto</span>
+                    </label>
+                    <label class="timer-setting" for="timer-setting">Time
+                        <select id="timer-setting" aria-label="Answer time limit">
+                            <option value="5">5s</option>
+                            <option value="8">8s</option>
+                            <option value="10" selected>10s</option>
+                            <option value="15">15s</option>
+                            <option value="20">20s</option>
+                        </select>
+                    </label>
+                </div>
                 <button class="new-street" id="new-street" type="button">
                     <span aria-hidden="true">🎲</span> New street
                 </button>
@@ -74,6 +90,9 @@
             <div class="ask-row">
                 <div class="question">
                     <div class="q-text" id="q-text">Choose a place to ask about.</div>
+                </div>
+                <div class="round-status" id="round-status" aria-live="polite" hidden>
+                    <span id="round-progress"></span><span class="timer" id="round-timer">10s</span>
                 </div>
                 <div class="answers">
                     <button class="answer yes" id="yes-btn" type="button" disabled>Yes, it does.</button>
@@ -92,9 +111,10 @@
                 <li><span class="n">2</span> Tap a place below.</li>
                 <li><span class="n">3</span> Ask: <b>Does your town have a train station?</b></li>
                 <li><span class="n">4</span> Answer: <b>Yes, it does.</b> or <b>No, it doesn’t.</b></li>
-                <li><span class="n">5</span> Tap an answer to check it.</li>
+                <li><span class="n">5</span> Tap an answer to check it. Correct answers earn a point.</li>
+                <li><span class="n">6</span> Turn on <b>Auto</b> to ask about every place. Use <b>Time</b> to set the answer limit.</li>
             </ol>
-            <p class="help-tip">Tap <b>New street</b> to build a brand new town.</p>
+            <p class="help-tip">In Auto mode, answer before the timer reaches zero. Tap <b>New street</b> to build a brand new town.</p>
             <button class="help-ok" id="help-close" type="button">Got it</button>
         </div>
     </div>

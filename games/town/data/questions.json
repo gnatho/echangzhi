@@ -1,0 +1,72 @@
+{
+  "provider": "Inworld",
+  "model": "inworld-tts-2",
+  "voice": "Nate",
+  "language": "en-US",
+  "speakingRate": 0.9,
+  "deliveryMode": "STABLE",
+  "audioEncoding": "MP3",
+  "sampleRateHertz": 22050,
+  "questions": [
+    {
+      "id": "train-station",
+      "place": "train station",
+      "text": "Does your town have a train station?",
+      "audio": "audio/train-station.mp3"
+    },
+    {
+      "id": "hospital",
+      "place": "hospital",
+      "text": "Does your town have a hospital?",
+      "audio": "audio/hospital.mp3"
+    },
+    {
+      "id": "movie-theater",
+      "place": "movie theater",
+      "text": "Does your town have a movie theater?",
+      "audio": "audio/movie-theater.mp3"
+    },
+    {
+      "id": "playground",
+      "place": "playground",
+      "text": "Does your town have a playground?",
+      "audio": "audio/playground.mp3"
+    },
+    {
+      "id": "cafe",
+      "place": "café",
+      "text": "Does your town have a café?",
+      "audio": "audio/cafe.mp3"
+    },
+    {
+      "id": "store",
+      "place": "store",
+      "text": "Does your town have a store?",
+      "audio": "audio/store.mp3"
+    },
+    {
+      "id": "bus-stop",
+      "place": "bus stop",
+      "text": "Does your town have a bus stop?",
+      "audio": "audio/bus-stop.mp3"
+    },
+    {
+      "id": "park",
+      "place": "park",
+      "text": "Does your town have a park?",
+      "audio": "audio/park.mp3"
+    },
+    {
+      "id": "school",
+      "place": "school",
+      "text": "Does your town have a school?",
+      "audio": "audio/school.mp3"
+    },
+    {
+      "id": "swimming-pool",
+      "place": "swimming pool",
+      "text": "Does your town have a swimming pool?",
+      "audio": "audio/swimming-pool.mp3"
+    }
+  ]
+}

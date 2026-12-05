@@ -529,6 +529,81 @@ button { font-family: inherit; }
     justify-content: space-between;
     gap: 10px;
 }
+.game-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+.auto-toggle, .timer-setting {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #53657a;
+    font-size: 0.82rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.auto-toggle { cursor: pointer; }
+.auto-toggle input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+.switch {
+    position: relative;
+    width: 34px;
+    height: 20px;
+    border-radius: 999px;
+    background: #c7d0db;
+    transition: background 0.18s;
+}
+.switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(20, 35, 55, 0.25);
+    transition: transform 0.18s;
+}
+.auto-toggle input:checked + .switch { background: #42a45a; }
+.auto-toggle input:checked + .switch::after { transform: translateX(14px); }
+.auto-toggle input:focus-visible + .switch { outline: 3px solid #5ea8ee; outline-offset: 2px; }
+.timer-setting select {
+    border: 1px solid #d7e0ea;
+    border-radius: 8px;
+    padding: 4px 5px;
+    background: #f8fafc;
+    color: #24384f;
+    font: inherit;
+}
+.round-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: 0 0 auto;
+    color: #52677e;
+    font-size: 0.84rem;
+    font-weight: 800;
+}
+.round-status[hidden] { display: none; }
+.timer {
+    min-width: 42px;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: #e8f4e9;
+    color: #28743a;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.timer.urgent { background: #fff0e7; color: #c54123; }
+.auto-mode .chips { opacity: 0.55; }
+.auto-mode .chip { pointer-events: none; }
 .bank-title {
     display: inline-flex;
     align-items: center;
@@ -754,6 +829,9 @@ button { font-family: inherit; }
 
 /* ═══ Responsive ═══ */
 @media (max-width: 640px) {
+    .bank-head { flex-wrap: wrap; }
+    .game-controls { margin-left: auto; }
+    .round-status { margin-left: auto; }
     .ask-row { gap: 8px; }
     .question { flex: 1 1 100%; }
     .answers { width: 100%; }
@@ -765,6 +843,8 @@ button { font-family: inherit; }
     .brand-name { display: none; }
     .brand { padding: 5px 9px; }
     .score-pill { padding: 0 11px; }
+    .game-controls { gap: 5px; }
+    .timer-setting { gap: 3px; font-size: 0.75rem; }
 }
 
 @media (max-width: 380px) {

@@ -33,6 +33,11 @@
     var fsBtn = document.getElementById("fs-btn");
     var scoreEl = document.getElementById("score");
     var toastEl = document.getElementById("toast");
+    var autoToggle = document.getElementById("auto-toggle");
+    var timerSetting = document.getElementById("timer-setting");
+    var roundStatus = document.getElementById("round-status");
+    var roundProgress = document.getElementById("round-progress");
+    var roundTimer = document.getElementById("round-timer");
 
     var state = {
         present: [],
@@ -40,11 +45,18 @@
         answered: false,
         score: 0,
         sound: true,
-        theme: "day"
+        theme: "day",
+        auto: false,
+        autoOrder: [],
+        autoIndex: 0,
+        deadline: 0
     };
 
     var toastTimer = null;
     var actx = null;
+    var countdownTimer = null;
+    var advanceTimer = null;
+    var questionAudio = {};
 
     function randInt(n) {
         return Math.floor(Math.random() * n);
@@ -154,6 +166,7 @@
     }
 
     function resetRound() {
+        stopAutoTimers();
         state.selected = null;
         state.answered = false;
         qTextEl.classList.remove("active");
@@ -162,6 +175,13 @@
         noBtn.disabled = true;
         updateChips();
         hideToast();
+    }
+
+    function stopAutoTimers() {
+        clearInterval(countdownTimer);
+        clearTimeout(advanceTimer);
+        countdownTimer = null;
+        advanceTimer = null;
     }
 
     function newStreet(playSound) {
@@ -184,6 +204,7 @@
         requestAnimationFrame(updateScrollHint);
 
         if (playSound) sfxNew();
+        if (state.auto) beginAutoRound();
     }
 
     function renderQuestion(place) {
@@ -200,6 +221,7 @@
     }
 
     function selectPlace(id) {
+        if (state.auto) return;
         var place = byId(id);
         if (!place) return;
 
@@ -254,6 +276,10 @@
         var btn = isYes ? yesBtn : noBtn;
 
         if (isYes !== present) {
+            if (state.auto) {
+                finishAutoAnswer(false, present, place);
+                return;
+            }
             sfxWrong();
             btn.classList.remove("shake");
             void btn.offsetWidth;
@@ -263,11 +289,7 @@
         }
 
         state.answered = true;
-        state.score++;
-        scoreEl.textContent = String(state.score);
-        scoreEl.classList.remove("bump");
-        void scoreEl.offsetWidth;
-        scoreEl.classList.add("bump");
+        addPoint();
 
         yesBtn.disabled = true;
         noBtn.disabled = true;
@@ -277,6 +299,152 @@
         showToast(present ? "✅ Yes, it does." : "✅ No, it doesn’t.", "good");
 
         if (present) revealBuilding(place.id);
+        if (state.auto) {
+            stopAutoTimers();
+            advanceTimer = setTimeout(nextAutoQuestion, 1100);
+        }
+    }
+
+    function addPoint() {
+        state.score++;
+        scoreEl.textContent = String(state.score);
+        scoreEl.classList.remove("bump");
+        void scoreEl.offsetWidth;
+        scoreEl.classList.add("bump");
+    }
+
+    function startAutoMode() {
+        state.auto = true;
+        autoToggle.checked = true;
+        document.body.classList.add("auto-mode");
+        beginAutoRound();
+    }
+
+    function stopAutoMode() {
+        state.auto = false;
+        autoToggle.checked = false;
+        document.body.classList.remove("auto-mode");
+        stopAutoTimers();
+        stopQuestionAudio();
+        roundStatus.hidden = true;
+        state.selected = null;
+        state.answered = false;
+        resetRound();
+    }
+
+    function beginAutoRound() {
+        stopAutoTimers();
+        state.autoOrder = shuffle(PLACES.map(function (place) { return place.id; }));
+        state.autoIndex = 0;
+        Array.prototype.forEach.call(chipsEl.children, function (chip) { chip.classList.remove("asked"); });
+        clearFound();
+        nextAutoQuestion();
+    }
+
+    function nextAutoQuestion() {
+        if (!state.auto) return;
+        stopAutoTimers();
+        if (state.autoIndex >= state.autoOrder.length) {
+            state.selected = null;
+            state.answered = true;
+            qTextEl.textContent = "Town complete! Make a new street to play again.";
+            qTextEl.classList.add("active");
+            yesBtn.disabled = true;
+            noBtn.disabled = true;
+            roundProgress.textContent = "10 / 10";
+            roundTimer.textContent = "✓";
+            roundTimer.classList.remove("urgent");
+            showToast("🎉 All places asked!", "good");
+            return;
+        }
+        var place = byId(state.autoOrder[state.autoIndex]);
+        state.selected = place.id;
+        state.answered = false;
+        clearFound();
+        updateChips();
+        renderQuestion(place);
+        yesBtn.disabled = false;
+        noBtn.disabled = false;
+        roundStatus.hidden = false;
+        roundProgress.textContent = (state.autoIndex + 1) + " / " + state.autoOrder.length;
+        hideToast();
+        playQuestion(place);
+        startQuestionTimer();
+    }
+
+    function startQuestionTimer() {
+        var seconds = Number(timerSetting.value) || 10;
+        state.deadline = Date.now() + seconds * 1000;
+        updateQuestionTimer();
+        countdownTimer = setInterval(updateQuestionTimer, 200);
+    }
+
+    function updateQuestionTimer() {
+        var remaining = Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000));
+        roundTimer.textContent = remaining + "s";
+        roundTimer.classList.toggle("urgent", remaining <= 3);
+        if (remaining <= 0) {
+            stopAutoTimers();
+            var place = byId(state.selected);
+            if (place) finishAutoAnswer(false, state.present.indexOf(place.id) !== -1, place, true);
+        }
+    }
+
+    function finishAutoAnswer(correct, present, place, timedOut) {
+        if (!state.auto || state.answered) return;
+        state.answered = true;
+        stopAutoTimers();
+        yesBtn.disabled = true;
+        noBtn.disabled = true;
+        markAsked(place.id);
+        if (correct) {
+            addPoint();
+            sfxCorrect();
+            showToast(present ? "✅ Yes, it does. +1 point" : "✅ No, it doesn’t. +1 point", "good");
+        } else {
+            sfxWrong();
+            showToast(timedOut ? ("⏱ Time! " + (present ? "Yes, it does." : "No, it doesn’t.")) : ("No point. " + (present ? "Yes, it does." : "No, it doesn’t.")), "bad");
+        }
+        if (present) revealBuilding(place.id);
+        state.autoIndex++;
+        advanceTimer = setTimeout(nextAutoQuestion, 1400);
+    }
+
+    function playQuestion(place) {
+        if (!state.sound) return;
+        stopQuestionAudio();
+        var audio = questionAudio[place.id];
+        if (audio) {
+            audio.currentTime = 0;
+            var promise = audio.play();
+            if (promise && promise.catch) promise.catch(function () { speakQuestion(place); });
+            return;
+        }
+        speakQuestion(place);
+    }
+
+    function speakQuestion(place) {
+        if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+        window.speechSynthesis.cancel();
+        var utterance = new SpeechSynthesisUtterance("Does your town have a " + place.name + "?");
+        utterance.lang = "en-US";
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function stopQuestionAudio() {
+        Object.keys(questionAudio).forEach(function (id) {
+            questionAudio[id].pause();
+        });
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+    }
+
+    function preloadQuestions() {
+        PLACES.forEach(function (place) {
+            var audio = new Audio("data/audio/" + place.id + ".mp3");
+            audio.preload = "auto";
+            questionAudio[place.id] = audio;
+            audio.load();
+        });
     }
 
     function audioCtx() {
@@ -362,6 +530,9 @@
 
     function init() {
         buildChips();
+        preloadQuestions();
+        var savedTime = localStorage.getItem("town-answer-seconds");
+        if (savedTime && timerSetting.querySelector('option[value="' + savedTime + '"]')) timerSetting.value = savedTime;
         newStreet(false);
 
         newStreetBtn.addEventListener("click", function () {
@@ -376,9 +547,20 @@
             answer("no");
         });
 
+        autoToggle.addEventListener("change", function () {
+            if (autoToggle.checked) startAutoMode();
+            else stopAutoMode();
+        });
+
+        timerSetting.addEventListener("change", function () {
+            localStorage.setItem("town-answer-seconds", timerSetting.value);
+            if (state.auto && state.selected && !state.answered) startQuestionTimer();
+        });
+
         soundBtn.addEventListener("click", function () {
             var next = !state.sound;
             setSound(next);
+            if (!next) stopQuestionAudio();
             if (next) sfxPop();
         });
 
