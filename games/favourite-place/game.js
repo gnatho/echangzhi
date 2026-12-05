@@ -170,6 +170,18 @@
   $('back-button').addEventListener('click',()=>{if(state.stage>0){state.stage--;render()}});
   $('next-button').addEventListener('click',()=>{if(state.stage<4){state.stage++;render()}else{const sentences=getSentences();$('read-sentences').replaceChildren();sentences.forEach(sentence=>{const p=document.createElement('p');p.className='read-sentence';p.textContent=sentence;$('read-sentences').append(p)});$('builder-screen').hidden=true;$('read-screen').hidden=false}});
   $('reset-button').addEventListener('click',startNew);
+  const fullscreenButton=$('fullscreen-button');
+  function updateFullscreenButton(){
+    const active=!!document.fullscreenElement;
+    fullscreenButton.setAttribute('aria-pressed',active?'true':'false');
+    fullscreenButton.setAttribute('aria-label',active?'Exit fullscreen':'Enter fullscreen');
+    fullscreenButton.querySelector('span').textContent=active?'Exit fullscreen':'Fullscreen';
+  }
+  fullscreenButton.addEventListener('click',()=>{
+    if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});return}
+    document.documentElement.requestFullscreen?.().catch(()=>{});
+  });
+  document.addEventListener('fullscreenchange',updateFullscreenButton);
   $('edit-button').addEventListener('click',()=>{$('read-screen').hidden=true;$('builder-screen').hidden=false;state.stage=4;render()});
   $('new-student-button').addEventListener('click',startNew);
   render();
