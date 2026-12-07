@@ -300,9 +300,7 @@
 
         if (present) revealBuilding(place.id);
         if (state.auto) {
-            stopAutoTimers();
-            state.autoIndex++;
-            advanceTimer = setTimeout(nextAutoQuestion, 1100);
+            queueNextAutoQuestion(1100);
         }
     }
 
@@ -391,6 +389,13 @@
         }
     }
 
+    function queueNextAutoQuestion(delay) {
+        if (!state.auto || !state.answered) return;
+        stopAutoTimers();
+        state.autoIndex++;
+        advanceTimer = setTimeout(nextAutoQuestion, delay);
+    }
+
     function finishAutoAnswer(correct, present, place, timedOut) {
         if (!state.auto || state.answered) return;
         state.answered = true;
@@ -407,8 +412,7 @@
             showToast(timedOut ? ("⏱ Time! " + (present ? "Yes, it does." : "No, it doesn’t.")) : ("No point. " + (present ? "Yes, it does." : "No, it doesn’t.")), "bad");
         }
         if (present) revealBuilding(place.id);
-        state.autoIndex++;
-        advanceTimer = setTimeout(nextAutoQuestion, 1400);
+        queueNextAutoQuestion(1400);
     }
 
     function playQuestion(place) {

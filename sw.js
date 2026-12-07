@@ -1,5 +1,5 @@
 /* Phonics Game Service Worker — offline support */
-const VERSION = '1.3.3';
+const VERSION = '1.3.4';
 const PRECACHE = 'phonics-precache-' + VERSION;
 const RUNTIME  = 'phonics-runtime-' + VERSION;
 const AUDIO    = 'phonics-audio-' + VERSION;

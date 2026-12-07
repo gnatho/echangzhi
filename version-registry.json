@@ -234,8 +234,8 @@
   },
   "town-game": {
     "name": "Town",
-    "version": "1.0.1",
-    "date": "2026-12-05",
+    "version": "1.0.2",
+    "date": "2026-12-07",
     "files": [
       "games/town/index.html",
       "games/town/town.js",

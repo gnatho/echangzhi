@@ -24,7 +24,7 @@
     "likes-game":{"n":"Likes & Dislikes","v":"1.0.0","d":"2026-10-23"},
     "animal-food-game":{"n":"Animals & Food","v":"1.0.1","d":"2026-11-21"},
     "routines-game":{"n":"Daily Routines","v":"1.0.0","d":"2026-10-24"},
-    "town-game":{"n":"Town","v":"1.0.1","d":"2026-12-05"},
+    "town-game":{"n":"Town","v":"1.0.2","d":"2026-12-07"},
     "mystery-game":{"n":"Mystery Animal","v":"1.0.0","d":"2026-11-16"},
     "habitat-quest":{"n":"Habitat Quest","v":"1.0.0","d":"2026-11-20"},
     "wordmap-game":{"n":"Word Map","v":"1.0.0","d":"2026-11-20"},

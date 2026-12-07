@@ -115,6 +115,25 @@ button { font-family: inherit; }
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
 }
+.score-label { display: none; }
+.auto-mode .score-pill {
+    gap: 10px;
+    min-width: 132px;
+    height: 52px;
+    padding: 0 17px;
+    border: 2px solid #ffe082;
+    background: rgba(12, 24, 48, 0.84);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.26);
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+}
+.auto-mode .score-pill .star { font-size: 1.35em; }
+.auto-mode .score-label {
+    display: inline;
+    color: #ffe082;
+    font-size: 0.68em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
 .score-pill .star { font-size: 1.05rem; line-height: 1; }
 #score.bump { animation: bump 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.5); }
 
@@ -725,6 +744,14 @@ button { font-family: inherit; }
 .answer:active:not(:disabled) { transform: translateY(1px) scale(0.98); }
 .answer:disabled { opacity: 0.38; cursor: default; box-shadow: none; filter: grayscale(0.35); }
 .answer.shake { animation: shake 0.4s ease; }
+.auto-mode .answer {
+    min-width: clamp(220px, 23vw, 340px);
+    padding: 24px 32px;
+    border-radius: 22px;
+    font-size: clamp(1.25rem, 2.8vw, 1.9rem);
+    box-shadow: 0 12px 26px rgba(25, 45, 65, 0.24);
+}
+.auto-mode .answers { gap: 16px; }
 
 @keyframes shake {
     0%, 100% { transform: translateX(0); }
@@ -836,6 +863,7 @@ button { font-family: inherit; }
     .question { flex: 1 1 100%; }
     .answers { width: 100%; }
     .answer { flex: 1 1 0; min-width: 0; padding: 13px 10px; }
+    .auto-mode .answer { min-width: 0; padding: 18px 10px; font-size: clamp(1rem, 5vw, 1.5rem); }
     .console { max-height: 48dvh; }
 }
 
@@ -849,6 +877,9 @@ button { font-family: inherit; }
 
 @media (max-width: 380px) {
     .score-pill { display: none; }
+    .auto-mode .score-pill { display: flex; min-width: 90px; height: 38px; gap: 4px; padding: 0 7px; font-size: 1rem; }
+    .auto-mode .score-pill .star { font-size: 1em; }
+    .auto-mode .score-label { font-size: 0.52em; }
     .icon-btn { width: 38px; height: 38px; }
 }
 
@@ -865,6 +896,7 @@ button { font-family: inherit; }
     .brand-emoji { font-size: 1.1rem; }
     .icon-btn { width: 36px; height: 36px; border-radius: 11px; }
     .score-pill { height: 36px; border-radius: 11px; }
+    .auto-mode .score-pill { height: 44px; }
 
     .console {
         max-height: 54dvh;
