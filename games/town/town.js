@@ -301,6 +301,7 @@
         if (present) revealBuilding(place.id);
         if (state.auto) {
             stopAutoTimers();
+            state.autoIndex++;
             advanceTimer = setTimeout(nextAutoQuestion, 1100);
         }
     }
