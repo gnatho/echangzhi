@@ -1623,33 +1623,6 @@ a:focus-visible {
   line-height: 1.35;
 }
 
-.gate-note {
-  margin-top: 12px !important;
-  font-size: clamp(0.75rem, 1.9vmin, 1rem) !important;
-  color: #52796a !important;
-}
-
-.gate-note code {
-  font-family: Consolas, Monaco, monospace;
-  background: #f1f5f9;
-  padding: 2px 5px;
-  border-radius: 4px;
-  color: #0f5132;
-}
-
-.gate-link {
-  display: inline-block;
-  margin-top: clamp(14px, 2.4vmin, 22px);
-  padding: clamp(10px, 1.8vmin, 14px) clamp(20px, 3.6vmin, 30px);
-  border-radius: 999px;
-  background: #ffffff;
-  color: #0f5132;
-  font-weight: 900;
-  font-size: clamp(0.9rem, 2.3vmin, 1.2rem);
-  text-decoration: none;
-  box-shadow: 0 6px 18px rgba(20, 60, 90, 0.16);
-}
-
 /* ---------------- SVG town styles ---------------- */
 .tq-svg {
   -webkit-user-select: none;
@@ -1754,8 +1727,7 @@ a:focus-visible {
   }
 }
 
-/* Dev-friendly fallback if the game is opened in a portrait window with
-   the device override on. Real tablets get the full-screen rotate gate. */
+/* Dev-friendly portrait layout fallback when the orientation gate is bypassed. */
 @media (orientation: portrait) and (max-width: 900px) {
   .play-grid,
   .sentence-layout {

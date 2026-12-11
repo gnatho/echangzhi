@@ -28,7 +28,7 @@
     "mystery-game":{"n":"Mystery Animal","v":"1.0.0","d":"2026-11-16"},
     "habitat-quest":{"n":"Habitat Quest","v":"1.0.0","d":"2026-11-20"},
     "wordmap-game":{"n":"Word Map","v":"1.0.0","d":"2026-11-20"},
-    "town-quest":{"n":"Town Quest","v":"1.0.0","d":"2026-11-21"},
+    "town-quest":{"n":"Town Quest","v":"1.0.1","d":"2026-12-11"},
     "town-map":{"n":"Town Map","v":"1.0.0","d":"2026-12-04"},
     "the-trap":{"n":"The Trap — Story Challenge","v":"1.0.0","d":"2026-11-21"},
     "stories":{"n":"Stories","v":"1.0.0","d":"2026-11-15"},

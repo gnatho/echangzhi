@@ -169,23 +169,12 @@
   <div id="result-overlay" class="result-overlay" role="dialog" aria-modal="true"></div>
   <canvas id="confetti" aria-hidden="true"></canvas>
 
-  <!-- Portrait warning (tablets only) -->
+  <!-- Keep the game in landscape on every device. -->
   <div id="rotate-gate" class="gate" role="alertdialog" aria-modal="true" aria-live="assertive">
     <div class="gate-card">
       <div class="gate-icon rotate-icon" aria-hidden="true">📱</div>
-      <h2>Please rotate your tablet to landscape.</h2>
+      <h2>Please rotate your device to landscape.</h2>
       <p>TOWN QUEST is made for landscape screens.</p>
-    </div>
-  </div>
-
-  <!-- Device compatibility message -->
-  <div id="device-gate" class="gate" role="alertdialog" aria-modal="true">
-    <div class="gate-card">
-      <div class="gate-icon" aria-hidden="true">📱</div>
-      <h2>This game is made for Android tablets.</h2>
-      <p>Open TOWN QUEST on a tablet (10 inches or bigger) with a touch screen, in landscape, for the best experience.</p>
-      <p class="gate-note">Developer? Set <code>devOverride: true</code> in <code>data.js</code>, or add <code>?dev=1</code> to the page URL.</p>
-      <a class="gate-link" href="../index.html">← Back to all games</a>
     </div>
   </div>
 

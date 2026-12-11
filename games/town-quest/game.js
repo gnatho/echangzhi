@@ -30,8 +30,7 @@
 
   const DEVICE = {
     dev: false,
-    rotateEl: null,
-    deviceEl: null
+    rotateEl: null
   };
 
   /* ------------------------------------------------------------------
@@ -354,29 +353,12 @@
   }
 
   /* ------------------------------------------------------------------
-     Device gates
+     Landscape orientation gate
      ------------------------------------------------------------------ */
-  function isTabletDevice() {
-    const ua = navigator.userAgent || '';
-    const touch = (navigator.maxTouchPoints || 0) > 0 || 'ontouchstart' in window;
-    const android = /Android/i.test(ua);
-    const ipad = /iPad/i.test(ua) ||
-      (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
-    const shortSide = Math.min(screen.width, screen.height);
-    const tabletSize = shortSide >= (D.CONFIG.minTabletShortSide || 600);
-    return (android || ipad) && touch && tabletSize;
-  }
-
   function updateGates() {
     if (!DEVICE.rotateEl) return;
-    if (DEVICE.dev) {
-      DEVICE.rotateEl.classList.remove('show');
-      DEVICE.deviceEl.classList.remove('show');
-      return;
-    }
     const portrait = window.innerHeight > window.innerWidth;
-    DEVICE.rotateEl.classList.toggle('show', portrait);
-    DEVICE.deviceEl.classList.toggle('show', !portrait && !isTabletDevice());
+    DEVICE.rotateEl.classList.toggle('show', portrait && !DEVICE.dev);
   }
 
   function toggleFullscreen() {
@@ -1648,7 +1630,6 @@
 
   function init() {
     DEVICE.rotateEl = document.getElementById('rotate-gate');
-    DEVICE.deviceEl = document.getElementById('device-gate');
     DEVICE.dev = !!(D.CONFIG.devOverride || /(?:^|[?&])dev=1(?:&|$)/.test(window.location.search));
 
     const issues = D.validateContent();

@@ -277,8 +277,8 @@
   },
   "town-quest": {
     "name": "Town Quest",
-    "version": "1.0.0",
-    "date": "2026-11-21",
+    "version": "1.0.1",
+    "date": "2026-12-11",
     "files": [
       "games/town-quest/index.html",
       "games/town-quest/style.css",

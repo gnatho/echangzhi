@@ -20,9 +20,7 @@ const TQ_DATA = (function () {
     // (You can also add ?dev=1 to the page URL.)
     devOverride: false,
     // Text-to-speech is off. Set to true to show the Listen buttons again.
-    tts: false,
-    // Smallest side of the screen (CSS px) that counts as a tablet.
-    minTabletShortSide: 600
+    tts: false
   };
 
   const REL = {
