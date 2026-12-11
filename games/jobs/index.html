@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#fff6df">
-  <meta name="description" content="Learn six jobs and practise He's and She's with two fun games.">
-  <title>JOBS — Look, Choose and Build</title>
+  <meta name="description" content="Learn six jobs and practise He's, She's, Is he and Is she with four fun games.">
+  <title>JOBS — Look, Choose, Ask and Build</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../../static/performance.css">
 </head>
@@ -22,14 +22,17 @@
       <header class="topbar menu-topbar">
         <a class="nav-button" href="../index.html">← <span>Games</span></a>
         <span class="topbar-label">Super Minds Starter · Jobs</span>
-        <button class="nav-button fullscreen-button" type="button" data-action="fullscreen" aria-label="Go fullscreen">⛶</button>
+        <div class="topbar-right">
+          <button class="nav-button fullscreen-button" type="button" data-action="sound" aria-label="Toggle sound" aria-pressed="true">🔊</button>
+          <button class="nav-button fullscreen-button" type="button" data-action="fullscreen" aria-label="Go fullscreen">⛶</button>
+        </div>
       </header>
 
       <div class="menu-content">
         <div class="menu-heading">
           <span class="eyebrow">LOOK · LEARN · PLAY</span>
           <h1 id="menu-title">JOBS</h1>
-          <p>Six jobs. Two fun games!</p>
+          <p>Six jobs. Four fun games!</p>
         </div>
 
         <div class="activity-grid">
@@ -62,6 +65,36 @@
               <span class="play-pill">LET'S PLAY <span aria-hidden="true">→</span></span>
             </span>
           </button>
+
+          <button class="activity-card ask-card" type="button" data-action="start-ask">
+            <span class="game-number">GAME 3</span>
+            <span class="card-art" aria-hidden="true">
+              <img class="art-one" src="../../assets/jobs/firefighter-female-1.png" alt="">
+              <img class="art-two" src="../../assets/jobs/gardener-male-1.png" alt="">
+              <span class="word-sample question-sample">Is he a doctor?</span>
+            </span>
+            <span class="card-copy">
+              <strong>ASK &amp; ANSWER</strong>
+              <small>Is he a doctor?</small>
+              <span class="card-description">Answer Yes, he is. or No, he isn't.</span>
+              <span class="play-pill">LET'S PLAY <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+
+          <button class="activity-card buildq-card" type="button" data-action="start-buildq">
+            <span class="game-number">GAME 4</span>
+            <span class="card-art" aria-hidden="true">
+              <img class="art-one" src="../../assets/jobs/doctor-female-1.png" alt="">
+              <img class="art-two" src="../../assets/jobs/police-officer-male-1.png" alt="">
+              <span class="word-sample question-sample buildq-sample">Is <b>+</b> she <b>+</b> a <b>+</b> vet?</span>
+            </span>
+            <span class="card-copy">
+              <strong>BUILD A QUESTION</strong>
+              <small>Make a question!</small>
+              <span class="card-description">Put the words in order.</span>
+              <span class="play-pill">LET'S PLAY <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
         </div>
         <p class="menu-footer">Tap a game to begin</p>
       </div>
@@ -76,6 +109,7 @@
             <span class="progress-label" id="who-progress-label">1 / 12</span>
             <span class="progress-track"><span class="progress-fill" id="who-progress-fill"></span></span>
           </div>
+          <button class="nav-button fullscreen-button" type="button" data-action="sound" aria-label="Toggle sound" aria-pressed="true">🔊</button>
           <button class="nav-button fullscreen-button" type="button" data-action="fullscreen" aria-label="Go fullscreen">⛶</button>
         </div>
       </header>
@@ -103,6 +137,7 @@
             <span class="progress-label" id="build-progress-label">1 / 12</span>
             <span class="progress-track"><span class="progress-fill build-progress-fill" id="build-progress-fill"></span></span>
           </div>
+          <button class="nav-button fullscreen-button" type="button" data-action="sound" aria-label="Toggle sound" aria-pressed="true">🔊</button>
           <button class="nav-button fullscreen-button" type="button" data-action="fullscreen" aria-label="Go fullscreen">⛶</button>
         </div>
       </header>
@@ -122,6 +157,69 @@
             <button class="action-button check-button" type="button" data-action="check">CHECK <span aria-hidden="true">✓</span></button>
           </div>
           <p id="build-feedback" class="feedback" aria-live="polite">Tap three words to make a sentence.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-ask" class="screen game-screen" aria-labelledby="ask-title" hidden>
+      <header class="topbar game-topbar">
+        <button class="nav-button" type="button" data-action="menu">← <span>JOBS</span></button>
+        <div class="game-heading"><span class="game-tag ask-tag">GAME 3</span><h1 id="ask-title">ASK &amp; ANSWER</h1></div>
+        <div class="topbar-right">
+          <div class="progress-wrap" aria-label="Question progress">
+            <span class="progress-label" id="ask-progress-label">1 / 12</span>
+            <span class="progress-track"><span class="progress-fill ask-progress-fill" id="ask-progress-fill"></span></span>
+          </div>
+          <button class="nav-button fullscreen-button" type="button" data-action="sound" aria-label="Toggle sound" aria-pressed="true">🔊</button>
+          <button class="nav-button fullscreen-button" type="button" data-action="fullscreen" aria-label="Go fullscreen">⛶</button>
+        </div>
+      </header>
+      <div class="game-stage who-stage ask-stage">
+        <div class="character-panel">
+          <div class="look-badge" id="ask-look-badge">👀 Look carefully!</div>
+          <img id="ask-character" class="character-image" alt="">
+          <span class="panel-confetti confetti-a" aria-hidden="true">✦</span>
+          <span class="panel-confetti confetti-b" aria-hidden="true">✦</span>
+        </div>
+        <div class="answer-panel">
+          <div class="question-bubble" id="ask-question" role="status">Is he a doctor?</div>
+          <p class="instruction ask-instruction">Choose the correct answer.</p>
+          <div id="ask-answers" class="answer-list" aria-label="Answer choices"></div>
+          <p id="ask-feedback" class="feedback" aria-live="polite">Tap one answer!</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-buildq" class="screen game-screen" aria-labelledby="buildq-title" hidden>
+      <header class="topbar game-topbar">
+        <button class="nav-button" type="button" data-action="menu">← <span>JOBS</span></button>
+        <div class="game-heading"><span class="game-tag buildq-tag">GAME 4</span><h1 id="buildq-title">BUILD A QUESTION</h1></div>
+        <div class="topbar-right">
+          <div class="progress-wrap" aria-label="Question progress">
+            <span class="progress-label" id="buildq-progress-label">1 / 12</span>
+            <span class="progress-track"><span class="progress-fill buildq-progress-fill" id="buildq-progress-fill"></span></span>
+          </div>
+          <button class="nav-button fullscreen-button" type="button" data-action="sound" aria-label="Toggle sound" aria-pressed="true">🔊</button>
+          <button class="nav-button fullscreen-button" type="button" data-action="fullscreen" aria-label="Go fullscreen">⛶</button>
+        </div>
+      </header>
+      <div class="game-stage build-stage buildq-stage">
+        <div class="character-panel build-character-panel">
+          <div class="look-badge" id="buildq-look-badge">👀 Look carefully!</div>
+          <img id="buildq-character" class="character-image" alt="">
+          <span class="panel-confetti confetti-a" aria-hidden="true">✦</span>
+          <span class="panel-confetti confetti-b" aria-hidden="true">✦</span>
+        </div>
+        <div class="build-panel">
+          <div class="build-instruction"><p class="instruction">Ask a question about the character.</p><p class="helper-text">Tap the words in order.</p></div>
+          <div id="question-slots" class="sentence-slots question-slots" aria-label="Your question"></div>
+          <p id="buildq-answer" class="answer-bubble" hidden></p>
+          <div id="question-word-bank" class="word-bank question-word-bank" aria-label="Word blocks"></div>
+          <div class="build-actions">
+            <button class="action-button clear-button" type="button" data-action="clearq">CLEAR</button>
+            <button class="action-button check-button buildq-check" type="button" data-action="checkq">CHECK <span aria-hidden="true">✓</span></button>
+          </div>
+          <p id="buildq-feedback" class="feedback" aria-live="polite">Tap four words to ask a question.</p>
         </div>
       </div>
     </section>
