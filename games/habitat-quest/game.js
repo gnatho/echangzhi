@@ -29,7 +29,7 @@
       difficulties: [
         { id: 'easy', name: 'Easy', desc: '3 homes · easy animals' },
         { id: 'medium', name: 'Medium', desc: '4 homes · more animals' },
-        { id: 'challenge', name: 'Challenge', desc: '4 homes · tricky animals' }
+        { id: 'challenge', name: 'Challenge', desc: '4 homes · extra challenge' }
       ]
     },
     connect: {
@@ -110,11 +110,19 @@
       '</span>';
   }
 
+  function habitatSceneHTML(id, extraClass) {
+    const h = HABITATS_BY_ID[id];
+    return '<span class="habitat-scene ' + (extraClass || '') + '">' +
+      '<img src="' + h.image + '" alt="" aria-hidden="true" draggable="false" onerror="this.remove()">' +
+      '</span>';
+  }
+
   function habitatChoiceHTML(id, cls) {
     const h = HABITATS_BY_ID[id];
     return '<button class="habitat-choice ' + (cls || '') + '" data-habitat="' + id + '" style="--accent:' + h.accent + ';--soft:' + h.soft + '">' +
-      '<span class="h-emoji" aria-hidden="true">' + h.emoji + '</span>' +
-      '<span class="h-name">' + h.name + '</span>' +
+      habitatSceneHTML(id, 'choice-scene') +
+      '<span class="habitat-label"><span class="h-emoji" aria-hidden="true">' + h.emoji + '</span>' +
+      '<span class="h-name">' + h.name + '</span></span>' +
       '</button>';
   }
 
@@ -449,16 +457,7 @@
   }
 
   function buildHomeQuestions(diff) {
-    let pool;
-    if (diff === 'easy') {
-      pool = sample(SINGLE_HABITAT_ANIMALS, 10);
-    } else if (diff === 'medium') {
-      pool = sample(ANIMALS, 10);
-    } else {
-      const multi = sample(MULTI_HABITAT_ANIMALS, MULTI_HABITAT_ANIMALS.length);
-      const single = sample(SINGLE_HABITAT_ANIMALS, 10 - multi.length);
-      pool = multi.concat(single);
-    }
+    const pool = sample(HABITAT_MATCH_ANIMALS, 10);
 
     const choiceCount = diff === 'easy' ? 3 : 4;
     return pool.map(function (animal) {
@@ -499,20 +498,15 @@
     h.attempts = 0;
     const q = h.questions[h.index];
     const animal = q.animal;
-    const hint = q.valid.length > 1 && state.difficulty === 'challenge'
-      ? 'This animal can live in more than one habitat!'
-      : '';
-
     body.innerHTML = '<div class="home-wrap">' +
       '<div class="home-question">Where does the ' + animal.name.toLowerCase() + ' live?</div>' +
       '<div class="home-animal">' +
       '<div class="animal-frame">' + animalVisualHTML(animal) + '</div>' +
       '<div class="animal-name">' + animal.name + '</div>' +
       '</div>' +
-      '<div class="home-choices">' +
+      '<div class="home-choices' + (q.choices.length === 3 ? ' three-choices' : '') + '">' +
       q.choices.map(function (id) { return habitatChoiceHTML(id, 'home-choice'); }).join('') +
       '</div>' +
-      '<div class="home-hint">' + hint + '</div>' +
       '</div>';
 
     $$('.home-choice', body).forEach(function (btn) {
@@ -576,14 +570,14 @@
 
   function buildConnectPairs() {
     const byHabitat = {};
-    SINGLE_HABITAT_ANIMALS.forEach(function (a) {
+    HABITAT_MATCH_ANIMALS.forEach(function (a) {
       const hid = a.habitats[0];
       if (!byHabitat[hid]) byHabitat[hid] = [];
       byHabitat[hid].push(a);
     });
     return HABITATS.map(function (h) {
       const list = byHabitat[h.id] || [];
-      const animal = list[Math.floor(Math.random() * list.length)] || SINGLE_HABITAT_ANIMALS[0];
+      const animal = list[Math.floor(Math.random() * list.length)] || HABITAT_MATCH_ANIMALS[0];
       return { animal: animal, habitat: h.id };
     });
   }
@@ -627,6 +621,7 @@
     habitatsCol.innerHTML = habitats.map(function (hid) {
       const h = HABITATS_BY_ID[hid];
       return '<button class="connect-card habitat-card" data-habitat="' + hid + '" style="--accent:' + h.accent + ';--soft:' + h.soft + '">' +
+        habitatSceneHTML(hid, 'connect-habitat-scene') +
         '<span class="connect-emoji" aria-hidden="true">' + h.emoji + '</span>' +
         '<span class="connect-name">' + h.name + '</span>' +
         '<span class="connect-check">✓</span>' +
@@ -808,7 +803,7 @@
     state.locked = false;
     state.score = 0;
 
-    const animals = sample(SINGLE_HABITAT_ANIMALS, config.pairs);
+    const animals = sample(HABITAT_MATCH_ANIMALS, config.pairs);
     const cards = [];
     animals.forEach(function (a) {
       const hid = a.habitats[0];
@@ -854,7 +849,8 @@
       front = animalVisualHTML(card.animal) + '<span class="mem-name">' + card.animal.name + '</span>';
     } else {
       const h = HABITATS_BY_ID[card.habitatId];
-      front = '<span class="mem-emoji" aria-hidden="true">' + h.emoji + '</span><span class="mem-name">' + h.name + '</span>';
+      front = habitatSceneHTML(card.habitatId, 'memory-habitat-scene') +
+        '<span class="mem-emoji" aria-hidden="true">' + h.emoji + '</span><span class="mem-name">' + h.name + '</span>';
       style = ' style="--soft:' + h.soft + ';--accent:' + h.accent + '"';
     }
     return '<button class="mem-card" data-index="' + index + '" aria-label="Memory card ' + (index + 1) + '">' +

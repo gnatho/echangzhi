@@ -8,158 +8,130 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Habitat Quest</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="../../static/performance.css">
+  <link rel="stylesheet" href="style.css?v=20261207-6">
+  <link rel="stylesheet" href="../../static/performance.css">
 </head>
 <body>
-
-  <div class="bg-decor" aria-hidden="true">
-    <span class="sun">🌤️</span>
-    <span class="cloud c1">☁️</span>
-    <span class="cloud c2">☁️</span>
-    <span class="leaf l1">🌿</span>
-    <span class="leaf l2">🌿</span>
-    <span class="leaf l3">🌿</span>
-  </div>
-
-  <div id="app">
-
-    <section id="screen-menu" class="screen active">
+  <main id="app">
+    <section id="screen-menu" class="screen active" aria-labelledby="menu-title">
       <header class="menu-topbar">
-        <a class="menu-back" href="../index.html">← Back</a>
+        <a class="menu-back" href="../index.html"><span aria-hidden="true">←</span> All games</a>
         <div class="menu-top-actions">
-          <button class="round-btn" data-action="sound" aria-label="Toggle sound">🔊</button>
-          <button class="round-btn" data-action="fullscreen" aria-label="Fullscreen">⛶</button>
+          <button class="round-btn" data-action="sound" aria-label="Toggle sound" aria-pressed="true">🔊</button>
+          <button class="round-btn" data-action="fullscreen" aria-label="Toggle fullscreen">⛶</button>
         </div>
       </header>
 
       <div class="menu-title-wrap">
-        <h1 class="menu-title">🌍 HABITAT QUEST</h1>
-        <p class="menu-subtitle">Explore the world. Find animal homes!</p>
+        <p class="menu-eyebrow">A FIELD GUIDE FOR CURIOUS MINDS</p>
+        <h1 class="menu-title" id="menu-title">Habitat Quest</h1>
+        <p class="menu-subtitle">Every animal has a place to call home.</p>
       </div>
 
-      <div class="activity-grid">
-        <button class="activity-card" data-mode="home" style="--c1:#34d399;--c2:#059669">
-          <span class="activity-icon">🏠</span>
-          <span class="activity-text">
-            <strong>Find the Right Home</strong>
-            <small>Match an animal to its habitat.</small>
-          </span>
-        </button>
-
-        <button class="activity-card" data-mode="connect" style="--c1:#60a5fa;--c2:#2563eb">
-          <span class="activity-icon">🔗</span>
-          <span class="activity-text">
-            <strong>Connect the Animals</strong>
-            <small>Tap an animal, then tap its home.</small>
-          </span>
-        </button>
-
-        <button class="activity-card" data-mode="memory" style="--c1:#a78bfa;--c2:#7c3aed">
-          <span class="activity-icon">🧠</span>
-          <span class="activity-text">
-            <strong>Habitat Memory</strong>
-            <small>Find animal and home pairs.</small>
-          </span>
-        </button>
-
-        <button class="activity-card" data-mode="mystery" style="--c1:#fb923c;--c2:#ea580c">
-          <span class="activity-icon">❓</span>
-          <span class="activity-text">
-            <strong>Mystery Animal</strong>
-            <small>Read the clues. Who am I?</small>
-          </span>
-        </button>
+      <div class="habitat-ribbon" role="group" aria-label="Four habitats">
+        <div class="habitat-ribbon-item"><img src="../../data/images/habitats/grassland-01.png" alt=""><span>Grassland</span></div>
+        <div class="habitat-ribbon-item"><img src="../../data/images/habitats/rainforest-01.png" alt=""><span>Rainforest</span></div>
+        <div class="habitat-ribbon-item"><img src="../../data/images/habitats/polar-01.png" alt=""><span>Polar region</span></div>
+        <div class="habitat-ribbon-item"><img src="../../data/images/habitats/ocean-01.png" alt=""><span>Ocean</span></div>
       </div>
 
-      <p class="menu-footnote">Tap a game to start. Use 🏠 Menu to come back.</p>
+      <nav class="activity-grid" aria-label="Choose an activity">
+        <button class="activity-card activity-home" data-mode="home">
+          <span class="activity-art" aria-hidden="true"><img src="../../data/images/habitats/grassland-02.png" alt=""><span class="activity-icon">01</span></span>
+          <span class="activity-text"><strong>Find the Right Home</strong><small>Choose the animal's habitat.</small></span>
+          <span class="activity-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="activity-card activity-connect" data-mode="connect">
+          <span class="activity-art" aria-hidden="true"><img src="../../data/images/habitats/rainforest-02.png" alt=""><span class="activity-icon">02</span></span>
+          <span class="activity-text"><strong>Connect the Animals</strong><small>Link each animal to its home.</small></span>
+          <span class="activity-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="activity-card activity-memory" data-mode="memory">
+          <span class="activity-art" aria-hidden="true"><img src="../../data/images/habitats/ocean-02.png" alt=""><span class="activity-icon">03</span></span>
+          <span class="activity-text"><strong>Habitat Memory</strong><small>Turn cards to find matching pairs.</small></span>
+          <span class="activity-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="activity-card activity-mystery" data-mode="mystery">
+          <span class="activity-art" aria-hidden="true"><img src="../../data/images/habitats/polar-04.png" alt=""><span class="activity-icon">04</span></span>
+          <span class="activity-text"><strong>Mystery Animal</strong><small>Use clues to solve the mystery.</small></span>
+          <span class="activity-arrow" aria-hidden="true">↗</span>
+        </button>
+      </nav>
+      <p class="menu-footnote">Choose an activity to begin</p>
     </section>
 
-    <section id="screen-home" class="screen">
+    <section id="screen-home" class="screen" aria-label="Find the Right Home">
       <header class="hud">
         <div class="hud-left">
-          <button class="hud-btn" data-action="menu" aria-label="Habitat Quest menu">🏠 <span>Menu</span></button>
-          <button class="hud-btn" data-action="hub" aria-label="All games">🎮 <span>Games</span></button>
+          <button class="hud-btn" data-action="menu" aria-label="Activity menu"><span class="hud-icon" aria-hidden="true">←</span><span>Activities</span></button>
+          <button class="hud-btn" data-action="hub" aria-label="All games">▦<span>Games</span></button>
         </div>
-        <div class="hud-center">
-          <div class="hud-title">🏠 Find the Right Home</div>
-          <div class="hud-sub"><span class="hud-progress">Question 1 / 10</span><span class="hud-score">Score 0</span></div>
-        </div>
+        <div class="hud-center"><div class="hud-kicker">HABITAT QUEST</div><div class="hud-title">Find the Right Home</div><div class="hud-sub"><span class="hud-progress">Question 1 / 10</span><span class="hud-score">Score 0</span></div></div>
         <div class="hud-right">
           <button class="hud-btn" data-action="sound" aria-label="Toggle sound">🔊</button>
-          <button class="hud-btn" data-action="restart" aria-label="Restart">🔄</button>
-          <button class="hud-btn" data-action="fullscreen" aria-label="Fullscreen">⛶</button>
+          <button class="hud-btn" data-action="restart" aria-label="Restart activity">↻</button>
+          <button class="hud-btn" data-action="fullscreen" aria-label="Toggle fullscreen">⛶</button>
         </div>
       </header>
       <div class="game-body" id="home-body"></div>
     </section>
 
-    <section id="screen-connect" class="screen">
+    <section id="screen-connect" class="screen" aria-label="Connect the Animals">
       <header class="hud">
         <div class="hud-left">
-          <button class="hud-btn" data-action="menu" aria-label="Habitat Quest menu">🏠 <span>Menu</span></button>
-          <button class="hud-btn" data-action="hub" aria-label="All games">🎮 <span>Games</span></button>
+          <button class="hud-btn" data-action="menu" aria-label="Activity menu"><span class="hud-icon" aria-hidden="true">←</span><span>Activities</span></button>
+          <button class="hud-btn" data-action="hub" aria-label="All games">▦<span>Games</span></button>
         </div>
-        <div class="hud-center">
-          <div class="hud-title">🔗 Connect the Animals</div>
-          <div class="hud-sub"><span class="hud-progress">Matches 0 / 4</span><span class="hud-score">Score 0</span></div>
-        </div>
+        <div class="hud-center"><div class="hud-kicker">HABITAT QUEST</div><div class="hud-title">Connect the Animals</div><div class="hud-sub"><span class="hud-progress">Matches 0 / 4</span><span class="hud-score">Score 0</span></div></div>
         <div class="hud-right">
           <button class="hud-btn" data-action="sound" aria-label="Toggle sound">🔊</button>
-          <button class="hud-btn" data-action="restart" aria-label="Restart">🔄</button>
-          <button class="hud-btn" data-action="fullscreen" aria-label="Fullscreen">⛶</button>
+          <button class="hud-btn" data-action="restart" aria-label="Restart activity">↻</button>
+          <button class="hud-btn" data-action="fullscreen" aria-label="Toggle fullscreen">⛶</button>
         </div>
       </header>
       <div class="game-body" id="connect-body"></div>
     </section>
 
-    <section id="screen-memory" class="screen">
+    <section id="screen-memory" class="screen" aria-label="Habitat Memory">
       <header class="hud">
         <div class="hud-left">
-          <button class="hud-btn" data-action="menu" aria-label="Habitat Quest menu">🏠 <span>Menu</span></button>
-          <button class="hud-btn" data-action="hub" aria-label="All games">🎮 <span>Games</span></button>
+          <button class="hud-btn" data-action="menu" aria-label="Activity menu"><span class="hud-icon" aria-hidden="true">←</span><span>Activities</span></button>
+          <button class="hud-btn" data-action="hub" aria-label="All games">▦<span>Games</span></button>
         </div>
-        <div class="hud-center">
-          <div class="hud-title">🧠 Habitat Memory</div>
-          <div class="hud-sub"><span class="hud-progress">Pairs 0 / 6</span><span class="hud-score">Score 0</span></div>
-        </div>
+        <div class="hud-center"><div class="hud-kicker">HABITAT QUEST</div><div class="hud-title">Habitat Memory</div><div class="hud-sub"><span class="hud-progress">Pairs 0 / 6</span><span class="hud-score">Score 0</span></div></div>
         <div class="hud-right">
           <button class="hud-btn" data-action="sound" aria-label="Toggle sound">🔊</button>
-          <button class="hud-btn" data-action="restart" aria-label="Restart">🔄</button>
-          <button class="hud-btn" data-action="fullscreen" aria-label="Fullscreen">⛶</button>
+          <button class="hud-btn" data-action="restart" aria-label="Restart activity">↻</button>
+          <button class="hud-btn" data-action="fullscreen" aria-label="Toggle fullscreen">⛶</button>
         </div>
       </header>
       <div class="game-body" id="memory-body"></div>
     </section>
 
-    <section id="screen-mystery" class="screen">
+    <section id="screen-mystery" class="screen" aria-label="Mystery Animal">
       <header class="hud">
         <div class="hud-left">
-          <button class="hud-btn" data-action="menu" aria-label="Habitat Quest menu">🏠 <span>Menu</span></button>
-          <button class="hud-btn" data-action="hub" aria-label="All games">🎮 <span>Games</span></button>
+          <button class="hud-btn" data-action="menu" aria-label="Activity menu"><span class="hud-icon" aria-hidden="true">←</span><span>Activities</span></button>
+          <button class="hud-btn" data-action="hub" aria-label="All games">▦<span>Games</span></button>
         </div>
-        <div class="hud-center">
-          <div class="hud-title">❓ Mystery Animal</div>
-          <div class="hud-sub"><span class="hud-progress">Mystery 1 / 8</span><span class="hud-score">Score 0</span></div>
-        </div>
+        <div class="hud-center"><div class="hud-kicker">HABITAT QUEST</div><div class="hud-title">Mystery Animal</div><div class="hud-sub"><span class="hud-progress">Mystery 1 / 8</span><span class="hud-score">Score 0</span></div></div>
         <div class="hud-right">
           <button class="hud-btn" data-action="sound" aria-label="Toggle sound">🔊</button>
-          <button class="hud-btn" data-action="restart" aria-label="Restart">🔄</button>
-          <button class="hud-btn" data-action="fullscreen" aria-label="Fullscreen">⛶</button>
+          <button class="hud-btn" data-action="restart" aria-label="Restart activity">↻</button>
+          <button class="hud-btn" data-action="fullscreen" aria-label="Toggle fullscreen">⛶</button>
         </div>
       </header>
       <div class="game-body" id="mystery-body"></div>
     </section>
-
-  </div>
+  </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <div id="result-overlay" class="result-overlay"></div>
-  <canvas id="confetti"></canvas>
-  <div class="rotate-hint">📱↔️ Turn your tablet sideways for the best view</div>
+  <div id="result-overlay" class="result-overlay" role="dialog" aria-modal="true" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="rotate-hint" aria-hidden="true">Rotate your tablet for the best view</div>
 
-  <script src="data.js"></script>
-  <script src="game.js"></script>
+  <script src="data.js?v=20261207-6"></script>
+  <script src="game.js?v=20261207-6"></script>
   <script src="../../version-display.js"></script>
 </body>
 </html>

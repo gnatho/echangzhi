@@ -1,10 +1,11 @@
 const HABITATS = [
   {
     id: 'polar',
-    name: 'Polar Habitat',
+    name: 'Polar Region',
     short: 'Polar',
     emoji: '❄️',
-    place: 'a polar habitat',
+    image: '../../data/images/habitats/polar-01.png',
+    place: 'the polar region',
     description: 'A very cold place with ice and snow.',
     accent: '#60a5fa',
     soft: '#eff6ff'
@@ -14,6 +15,7 @@ const HABITATS = [
     name: 'Grassland',
     short: 'Grassland',
     emoji: '🌾',
+    image: '../../data/images/habitats/grassland-01.png',
     place: 'the grassland',
     description: 'A place with lots of grass.',
     accent: '#84cc16',
@@ -24,6 +26,7 @@ const HABITATS = [
     name: 'Rainforest',
     short: 'Rainforest',
     emoji: '🌴',
+    image: '../../data/images/habitats/rainforest-01.png',
     place: 'the rainforest',
     description: 'A hot, wet place with many trees.',
     accent: '#16a34a',
@@ -34,6 +37,7 @@ const HABITATS = [
     name: 'Ocean',
     short: 'Ocean',
     emoji: '🌊',
+    image: '../../data/images/habitats/ocean-01.png',
     place: 'the ocean',
     description: 'A large body of salt water.',
     accent: '#0284c7',
@@ -46,7 +50,7 @@ const ANIMALS = [
     id: 'zebra',
     name: 'Zebra',
     emoji: '🦓',
-    image: '../../static/imgs/words/fl_big/SM2_U2_W3_zebra_1.jpg',
+    image: '../../data/images/animals/zebra.png',
     habitats: ['grassland'],
     clues: [
       'I have black and white stripes.',
@@ -72,7 +76,7 @@ const ANIMALS = [
     id: 'monkey',
     name: 'Monkey',
     emoji: '🐵',
-    image: '../../static/imgs/words/fl_big/SM2_U2_W8_monkey_1.jpg',
+    image: '../../data/images/animals/monkey.png',
     habitats: ['rainforest'],
     clues: [
       'I like bananas.',
@@ -98,7 +102,7 @@ const ANIMALS = [
     id: 'polar-bear',
     name: 'Polar Bear',
     emoji: '🐻‍❄️',
-    image: '../../static/imgs/words/fl_big/SM2_U2_W1_polar_bear_1.jpg',
+    image: '../../data/images/animals/polar-bear.png',
     habitats: ['polar'],
     clues: [
       'I am big.',
@@ -137,7 +141,7 @@ const ANIMALS = [
     id: 'tuna',
     name: 'Tuna',
     emoji: '🐟',
-    image: 'img/tuna.svg',
+    image: '../../data/images/animals/tuna.png',
     habitats: ['ocean'],
     clues: [
       'I live in the ocean.',
@@ -202,7 +206,7 @@ const ANIMALS = [
     id: 'parrot',
     name: 'Parrot',
     emoji: '🦜',
-    image: '../../static/imgs/words/fl_big/SM2_U2_W7_parrot_1.jpg',
+    image: '../../data/images/animals/parrot.png',
     habitats: ['rainforest'],
     clues: [
       'I have colourful feathers.',
@@ -218,7 +222,7 @@ const EXTRA_ANIMALS = [
     id: 'lion',
     name: 'Lion',
     emoji: '🦁',
-    image: '../../static/imgs/words/fl_big/SM0_U4_W4_lion_1.jpg',
+    image: '../../data/images/animals/lion.png',
     habitats: ['grassland'],
     clues: [
       'I am a big cat.',
@@ -231,7 +235,7 @@ const EXTRA_ANIMALS = [
     id: 'tiger',
     name: 'Tiger',
     emoji: '🐯',
-    image: '../../static/imgs/words/fl_big/SM2_U2_W6_tiger_1.jpg',
+    image: '../../data/images/animals/tiger.png',
     habitats: ['rainforest'],
     clues: [
       'I am orange with black stripes.',
@@ -270,7 +274,7 @@ const EXTRA_ANIMALS = [
     id: 'dolphin',
     name: 'Dolphin',
     emoji: '🐬',
-    image: '../../static/imgs/words/fl_big/SM3_U5_W1_dolphin_1.jpg',
+    image: '../../data/images/animals/dolphin.png',
     habitats: ['ocean'],
     clues: [
       'I live in the ocean.',
@@ -296,7 +300,7 @@ const EXTRA_ANIMALS = [
     id: 'turtle',
     name: 'Turtle',
     emoji: '🐢',
-    image: '../../static/imgs/words/fl_big/SM3_U5_W3_turtle_1.jpg',
+    image: '../../data/images/animals/turtle.png',
     habitats: ['ocean'],
     clues: [
       'I have a hard shell.',
@@ -309,7 +313,7 @@ const EXTRA_ANIMALS = [
     id: 'octopus',
     name: 'Octopus',
     emoji: '🐙',
-    image: '../../static/imgs/words/fl_big/SM3_U5_W4_octopus_1.jpg',
+    image: '../../data/images/animals/octopus.png',
     habitats: ['ocean'],
     clues: [
       'I have eight arms.',
@@ -322,7 +326,7 @@ const EXTRA_ANIMALS = [
     id: 'starfish',
     name: 'Starfish',
     emoji: '⭐',
-    image: '../../static/imgs/words/fl_big/SM3_U5_W6_starfish_1.jpg',
+    image: '../../data/images/animals/starfish.png',
     habitats: ['ocean'],
     clues: [
       'I am shaped like a star.',
@@ -335,7 +339,7 @@ const EXTRA_ANIMALS = [
     id: 'seahorse',
     name: 'Seahorse',
     emoji: '🐠',
-    image: '../../static/imgs/words/fl_big/SM3_U5_W8_seahorse_1.jpg',
+    image: '../../data/images/animals/seahorse.png',
     habitats: ['ocean'],
     clues: [
       'I am a small fish.',
@@ -348,7 +352,7 @@ const EXTRA_ANIMALS = [
     id: 'toucan',
     name: 'Toucan',
     emoji: '🐦',
-    image: '../../static/imgs/words/fl_big/SM5_U2_W2_toucan_1.jpg',
+    image: '../../data/images/animals/toucan.png',
     habitats: ['rainforest'],
     clues: [
       'I have a big, colourful beak.',
@@ -361,7 +365,7 @@ const EXTRA_ANIMALS = [
     id: 'sloth',
     name: 'Sloth',
     emoji: '🦥',
-    image: '../../static/imgs/words/fl_big/SM5_U2_W4_sloth_1.jpg',
+    image: '../../data/images/animals/sloth.png',
     habitats: ['rainforest'],
     clues: [
       'I move very slowly.',
@@ -374,7 +378,7 @@ const EXTRA_ANIMALS = [
     id: 'anaconda',
     name: 'Anaconda',
     emoji: '🐍',
-    image: '../../static/imgs/words/fl_big/SM5_U2_W5_anaconda_1.jpg',
+    image: '../../data/images/animals/anaconda.png',
     habitats: ['rainforest'],
     clues: [
       'I am a giant snake.',
@@ -387,7 +391,7 @@ const EXTRA_ANIMALS = [
     id: 'jaguar',
     name: 'Jaguar',
     emoji: '🐆',
-    image: '../../static/imgs/words/fl_big/SM5_U2_W7_jaguar_1.jpg',
+    image: '../../data/images/animals/jaguar.png',
     habitats: ['rainforest'],
     clues: [
       'I am a big cat.',
@@ -508,3 +512,15 @@ const HABITATS_BY_ID = Object.fromEntries(HABITATS.map(h => [h.id, h]));
 const ANIMALS_BY_ID = Object.fromEntries(MYSTERY_ANIMALS.map(a => [a.id, a]));
 const SINGLE_HABITAT_ANIMALS = ANIMALS.filter(a => a.habitats.length === 1);
 const MULTI_HABITAT_ANIMALS = ANIMALS.filter(a => a.habitats.length > 1);
+
+// Keep the three habitat-matching activities focused on clear, single-habitat
+// examples. Broader animals such as frogs and crocodiles remain available in
+// Mystery Animal, where clues can provide more context.
+const HABITAT_MATCH_ANIMAL_IDS = [
+  'zebra', 'monkey', 'polar-bear', 'tuna', 'parrot', 'lion',
+  'dolphin', 'turtle', 'octopus', 'starfish', 'seahorse',
+  'toucan', 'sloth', 'anaconda', 'jaguar'
+];
+const HABITAT_MATCH_ANIMALS = HABITAT_MATCH_ANIMAL_IDS
+  .map(id => ANIMALS_BY_ID[id])
+  .filter(a => a && a.habitats.length === 1);

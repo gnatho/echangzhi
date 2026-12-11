@@ -102,7 +102,7 @@
     const adjectiveArticle=/^[aeiou]/i.test(state.descriptions[0]?.label||'lovely')?'an':'a';
     if(place.kind==='city') return `It's ${adjectives ? adjectiveArticle+' '+adjectives : 'a lovely'} city.`;
     if(place.kind==='mountains') return `They're ${adjectives || 'beautiful'} mountains.`;
-    return `It's ${adjectives ? adjectiveArticle+' '+adjectives : 'a lovely'} place.`;
+    return `It's ${adjectives ? adjectiveArticle+' '+adjectives : 'a lovely'} spot.`;
   }
   function getSentences(){
     if(!state.place)return [];
@@ -167,10 +167,10 @@
     $('back-button').disabled=state.stage===0;$('next-button').disabled=!valid;$('next-button').textContent=state.stage===4?'FINISH ✨':'NEXT →';
     renderProgress();renderPreview();
   }
-  function startNew(){state.stage=0;state.category='town';state.place=null;state.descriptions=[];state.activities=[];state.companion=null;state.reason=null;$('read-screen').hidden=true;$('builder-screen').hidden=false;render()}
+  function startNew(){document.body.classList.remove('is-reading');state.stage=0;state.category='town';state.place=null;state.descriptions=[];state.activities=[];state.companion=null;state.reason=null;$('read-screen').hidden=true;$('builder-screen').hidden=false;render()}
 
   $('back-button').addEventListener('click',()=>{if(state.stage>0){state.stage--;render()}});
-  $('next-button').addEventListener('click',()=>{if(state.stage<4){state.stage++;render()}else{const sentences=getSentences();$('read-sentences').replaceChildren();sentences.forEach(sentence=>{const p=document.createElement('p');p.className='read-sentence';p.textContent=sentence;$('read-sentences').append(p)});$('builder-screen').hidden=true;$('read-screen').hidden=false}});
+  $('next-button').addEventListener('click',()=>{if(state.stage<4){state.stage++;render()}else{const sentences=getSentences();const paragraph=$('read-sentences');paragraph.replaceChildren();sentences.forEach((sentence,index)=>{if(index)paragraph.append(document.createTextNode(' '));const span=document.createElement('span');span.className=`paragraph-sentence sentence-color-${index%5+1}`;span.textContent=sentence;paragraph.append(span)});$('builder-screen').hidden=true;$('read-screen').hidden=false;document.body.classList.add('is-reading')}});
   $('reset-button').addEventListener('click',startNew);
   const fullscreenButton=$('fullscreen-button');
   function updateFullscreenButton(){
@@ -184,7 +184,7 @@
     document.documentElement.requestFullscreen?.().catch(()=>{});
   });
   document.addEventListener('fullscreenchange',updateFullscreenButton);
-  $('edit-button').addEventListener('click',()=>{$('read-screen').hidden=true;$('builder-screen').hidden=false;state.stage=4;render()});
+  $('edit-button').addEventListener('click',()=>{document.body.classList.remove('is-reading');$('read-screen').hidden=true;$('builder-screen').hidden=false;state.stage=4;render()});
   $('new-student-button').addEventListener('click',startNew);
   render();
 })();

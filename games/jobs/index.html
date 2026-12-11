@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-component="jobs-games">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#fff6df">
+  <meta name="description" content="Learn six jobs and practise He's and She's with two fun games.">
+  <title>JOBS — Look, Choose and Build</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../static/performance.css">
+</head>
+<body>
+  <div class="rotate-message" role="status">
+    <span class="rotate-icon" aria-hidden="true">↻</span>
+    <strong>Turn your tablet sideways</strong>
+    <span>This game is made for landscape.</span>
+  </div>
+
+  <main id="app">
+    <section id="screen-menu" class="screen menu-screen active" aria-labelledby="menu-title">
+      <header class="topbar menu-topbar">
+        <a class="nav-button" href="../index.html">← <span>Games</span></a>
+        <span class="topbar-label">Super Minds Starter · Jobs</span>
+        <button class="nav-button fullscreen-button" type="button" data-action="fullscreen" aria-label="Go fullscreen">⛶</button>
+      </header>
+
+      <div class="menu-content">
+        <div class="menu-heading">
+          <span class="eyebrow">LOOK · LEARN · PLAY</span>
+          <h1 id="menu-title">JOBS</h1>
+          <p>Six jobs. Two fun games!</p>
+        </div>
+
+        <div class="activity-grid">
+          <button class="activity-card who-card" type="button" data-action="start-who">
+            <span class="game-number">GAME 1</span>
+            <span class="card-art" aria-hidden="true">
+              <img class="art-one" src="../../assets/jobs/police-officer-female-1.png" alt="">
+              <img class="art-two" src="../../assets/jobs/doctor-male-1.png" alt="">
+              <span class="art-sparkle sparkle-one">✦</span><span class="art-sparkle sparkle-two">✦</span>
+            </span>
+            <span class="card-copy">
+              <strong>WHO IS IT?</strong>
+              <small>Look and choose!</small>
+              <span class="card-description">Choose the correct sentence.</span>
+              <span class="play-pill">LET'S PLAY <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+
+          <button class="activity-card build-card" type="button" data-action="start-build">
+            <span class="game-number">GAME 2</span>
+            <span class="card-art" aria-hidden="true">
+              <img class="art-one" src="../../assets/jobs/teacher-female-1.png" alt="">
+              <img class="art-two" src="../../assets/jobs/vet-male-1.png" alt="">
+              <span class="word-sample">She's <b>+</b> a <b>+</b> vet</span>
+            </span>
+            <span class="card-copy">
+              <strong>BUILD A SENTENCE</strong>
+              <small>Make a sentence!</small>
+              <span class="card-description">Put the words in order.</span>
+              <span class="play-pill">LET'S PLAY <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+        </div>
+        <p class="menu-footer">Tap a game to begin</p>
+      </div>
+    </section>
+
+    <section id="screen-who" class="screen game-screen" aria-labelledby="who-title" hidden>
+      <header class="topbar game-topbar">
+        <button class="nav-button" type="button" data-action="menu">← <span>JOBS</span></button>
+        <div class="game-heading"><span class="game-tag">GAME 1</span><h1 id="who-title">WHO IS IT?</h1></div>
+        <div class="topbar-right">
+          <div class="progress-wrap" aria-label="Question progress">
+            <span class="progress-label" id="who-progress-label">1 / 12</span>
+            <span class="progress-track"><span class="progress-fill" id="who-progress-fill"></span></span>
+          </div>
+          <button class="nav-button fullscreen-button" type="button" data-action="fullscreen" aria-label="Go fullscreen">⛶</button>
+        </div>
+      </header>
+      <div class="game-stage who-stage">
+        <div class="character-panel">
+          <div class="look-badge">👀 Look carefully!</div>
+          <img id="who-character" class="character-image" alt="">
+          <span class="panel-confetti confetti-a" aria-hidden="true">✦</span>
+          <span class="panel-confetti confetti-b" aria-hidden="true">✦</span>
+        </div>
+        <div class="answer-panel">
+          <p class="instruction">Choose the correct sentence.</p>
+          <div id="who-answers" class="answer-list" aria-label="Answer choices"></div>
+          <p id="who-feedback" class="feedback" aria-live="polite">Tap one answer!</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-build" class="screen game-screen" aria-labelledby="build-title" hidden>
+      <header class="topbar game-topbar">
+        <button class="nav-button" type="button" data-action="menu">← <span>JOBS</span></button>
+        <div class="game-heading"><span class="game-tag">GAME 2</span><h1 id="build-title">BUILD A SENTENCE</h1></div>
+        <div class="topbar-right">
+          <div class="progress-wrap" aria-label="Question progress">
+            <span class="progress-label" id="build-progress-label">1 / 12</span>
+            <span class="progress-track"><span class="progress-fill build-progress-fill" id="build-progress-fill"></span></span>
+          </div>
+          <button class="nav-button fullscreen-button" type="button" data-action="fullscreen" aria-label="Go fullscreen">⛶</button>
+        </div>
+      </header>
+      <div class="game-stage build-stage">
+        <div class="character-panel build-character-panel">
+          <div class="look-badge">👀 Look carefully!</div>
+          <img id="build-character" class="character-image" alt="">
+          <span class="panel-confetti confetti-a" aria-hidden="true">✦</span>
+          <span class="panel-confetti confetti-b" aria-hidden="true">✦</span>
+        </div>
+        <div class="build-panel">
+          <div class="build-instruction"><p class="instruction">Make a sentence about the character.</p><p class="helper-text">Tap the words in order.</p></div>
+          <div id="sentence-slots" class="sentence-slots" aria-label="Your sentence"></div>
+          <div id="word-bank" class="word-bank" aria-label="Word blocks"></div>
+          <div class="build-actions">
+            <button class="action-button clear-button" type="button" data-action="clear">CLEAR</button>
+            <button class="action-button check-button" type="button" data-action="check">CHECK <span aria-hidden="true">✓</span></button>
+          </div>
+          <p id="build-feedback" class="feedback" aria-live="polite">Tap three words to make a sentence.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register('../../sw.js').catch(() => {});
+    }
+  </script>
+  <script src="characters.js"></script>
+  <script src="jobs.js"></script>
+</body>
+</html>
