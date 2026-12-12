@@ -1,5 +1,5 @@
 /* Phonics Game Service Worker — offline support */
-const VERSION = '1.3.7';
+const VERSION = '1.3.8';
 const PRECACHE = 'phonics-precache-' + VERSION;
 const RUNTIME  = 'phonics-runtime-' + VERSION;
 const AUDIO    = 'phonics-audio-' + VERSION;
@@ -59,6 +59,9 @@ const PRECACHE_URLS = [
   'games/favourite-place/index.html',
   'games/favourite-place/style.css',
   'games/favourite-place/game.js',
+  'games/predictions/index.html',
+  'games/predictions/style.css',
+  'games/predictions/game.js',
   'games/town/index.html',
   'games/town/town.js',
   'games/town/town.css',

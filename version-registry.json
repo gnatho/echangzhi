@@ -354,5 +354,15 @@
     "files": [
       "data/students.js"
     ]
+  },
+  "predictions-game": {
+    "name": "Predictions",
+    "version": "1.0.0",
+    "date": "2026-12-12",
+    "files": [
+      "games/predictions/index.html",
+      "games/predictions/style.css",
+      "games/predictions/game.js"
+    ]
   }
 }

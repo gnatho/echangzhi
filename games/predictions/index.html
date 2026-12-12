@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-component="predictions-game">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#25a3d8">
+  <title>Predictions</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../static/performance.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="back-link" href="../index.html" aria-label="Back to games">← <span>Games</span></a>
+      <div class="brand"><span aria-hidden="true">🔮</span><div><strong>PREDICTIONS</strong><small>Where were the children? Make a prediction!</small></div></div>
+      <button class="fullscreen-btn" id="fullscreen-button" type="button" aria-label="Enter fullscreen" aria-pressed="false">⛶ <span>Fullscreen</span></button>
+    </header>
+
+    <main class="stage">
+      <section class="table-card" aria-label="Number of children at each place">
+        <table class="tally-table">
+          <colgroup>
+            <col class="col-place">
+            <col class="col-tally">
+            <col class="col-total">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Place</th>
+              <th scope="col">Number of Children</th>
+              <th scope="col" class="total-head">Total</th>
+            </tr>
+          </thead>
+          <tbody id="tally-body"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">All children</th>
+              <td class="grand-tally" id="grand-tally">—</td>
+              <td class="grand-total" id="grand-total">—</td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <section class="controls">
+        <button class="random-btn" id="random-button" type="button">🎲 <span>RANDOM</span></button>
+        <p class="hint">👆 Tap a row to hear the sentence 🔊</p>
+      </section>
+
+      <section class="prompts" aria-label="Prediction sentences">
+        <button class="prompt-card" id="prompt-most" type="button">
+          <span class="prompt-label">🏆 Most children</span>
+          <span class="prompt-text" id="most-text" aria-live="polite"></span>
+        </button>
+        <button class="prompt-card" id="prompt-fewest" type="button">
+          <span class="prompt-label">🌱 Fewest children</span>
+          <span class="prompt-text" id="fewest-text" aria-live="polite"></span>
+        </button>
+        <button class="prompt-card" id="prompt-total" type="button">
+          <span class="prompt-label">👥 Altogether</span>
+          <span class="prompt-text" id="total-text" aria-live="polite"></span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+  <script src="../../version-display.js"></script>
+</body>
+</html>
