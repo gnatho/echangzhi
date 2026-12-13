@@ -87,8 +87,8 @@
   },
   "games-hub": {
     "name": "Games Hub",
-    "version": "1.0.0",
-    "date": "2026-05-07",
+    "version": "1.0.1",
+    "date": "2026-12-13",
     "files": [
       "games/index.html"
     ]
@@ -383,21 +383,21 @@
   },
   "do-that-story": {
     "name": "Do That! Story Games",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "date": "2026-12-13",
     "files": [
-      "games/do-that-story/index.html",
-      "games/do-that-story/images/panel-1.jpg",
-      "games/do-that-story/images/panel-2.jpg",
-      "games/do-that-story/images/panel-3.jpg",
-      "games/do-that-story/images/panel-4.jpg",
-      "games/do-that-story/images/panel-5.jpg",
-      "games/do-that-story/images/panel-6.jpg"
+      "books/sm2-p32/index.html",
+      "books/sm2-p32/images/panel-1.jpg",
+      "books/sm2-p32/images/panel-2.jpg",
+      "books/sm2-p32/images/panel-3.jpg",
+      "books/sm2-p32/images/panel-4.jpg",
+      "books/sm2-p32/images/panel-5.jpg",
+      "books/sm2-p32/images/panel-6.jpg"
     ]
   },
   "books": {
     "name": "Books — Super Minds",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "date": "2026-12-13",
     "files": [
       "books/index.html"
