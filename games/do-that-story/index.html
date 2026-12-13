@@ -988,6 +988,9 @@
         <button id="btn-sound-toggle" class="icon-btn" type="button" title="Sound Effects On/Off" aria-label="Toggle Sound">
           🔊
         </button>
+        <button id="btn-fullscreen" class="icon-btn" type="button" title="Fullscreen" aria-label="Toggle fullscreen" aria-pressed="false">
+          ⛶
+        </button>
       </div>
     </header>
 
@@ -1293,6 +1296,24 @@
         btnSoundToggle.textContent = isMuted ? '🔇' : '🔊';
         btnSoundToggle.classList.toggle('muted', isMuted);
         if (!isMuted) sfxTap();
+      });
+
+      const btnFullscreen = document.getElementById('btn-fullscreen');
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen();
+        }
+      }
+      btnFullscreen.addEventListener('click', () => {
+        sfxTap();
+        toggleFullscreen();
+      });
+      document.addEventListener('fullscreenchange', () => {
+        const isFullscreen = Boolean(document.fullscreenElement);
+        btnFullscreen.setAttribute('aria-pressed', String(isFullscreen));
+        btnFullscreen.title = isFullscreen ? 'Exit fullscreen' : 'Fullscreen';
       });
 
       // ==================== GAME 1 DATA & LOGIC ====================

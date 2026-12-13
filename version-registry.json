@@ -383,7 +383,7 @@
   },
   "do-that-story": {
     "name": "Do That! Story Games",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "date": "2026-12-13",
     "files": [
       "games/do-that-story/index.html",
