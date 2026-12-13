@@ -1,7 +1,7 @@
 {
   "hub": {
     "name": "Hub Page",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "date": "2026-12-13",
     "files": [
       "index.html"
@@ -383,7 +383,7 @@
   },
   "do-that-story": {
     "name": "Do That! Story Games",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "date": "2026-12-13",
     "files": [
       "games/do-that-story/index.html",
@@ -393,6 +393,14 @@
       "games/do-that-story/images/panel-4.jpg",
       "games/do-that-story/images/panel-5.jpg",
       "games/do-that-story/images/panel-6.jpg"
+    ]
+  },
+  "books": {
+    "name": "Books — Super Minds",
+    "version": "1.0.0",
+    "date": "2026-12-13",
+    "files": [
+      "books/index.html"
     ]
   }
 }
