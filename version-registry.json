@@ -367,7 +367,7 @@
   },
   "reading-explorer": {
     "name": "Reading Explorer",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "date": "2026-12-13",
     "files": [
       "reading_explorer/index.html",
