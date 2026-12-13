@@ -1,5 +1,5 @@
 /* Phonics Game Service Worker — offline support */
-const VERSION = '1.3.8';
+const VERSION = '1.3.9';
 const PRECACHE = 'phonics-precache-' + VERSION;
 const RUNTIME  = 'phonics-runtime-' + VERSION;
 const AUDIO    = 'phonics-audio-' + VERSION;
@@ -79,7 +79,15 @@ const PRECACHE_URLS = [
   'games/town-quest/style.css',
   'games/town-quest/data.js',
   'games/town-quest/town.js',
-  'games/town-quest/game.js'
+  'games/town-quest/game.js',
+  'reading_explorer/index.html',
+  'reading_explorer/reading-explorer.css',
+  'reading_explorer/level-1/index.html',
+  'reading_explorer/level-2/index.html',
+  'reading_explorer/level-3/index.html',
+  'reading_explorer/level-4/index.html',
+  'reading_explorer/level-5/index.html',
+  'reading_explorer/level-3/unit-12a/index.html'
 ];
 
 self.addEventListener('install', (event) => {

@@ -364,5 +364,20 @@
       "games/predictions/style.css",
       "games/predictions/game.js"
     ]
+  },
+  "reading-explorer": {
+    "name": "Reading Explorer",
+    "version": "1.0.0",
+    "date": "2026-12-13",
+    "files": [
+      "reading_explorer/index.html",
+      "reading_explorer/reading-explorer.css",
+      "reading_explorer/level-1/index.html",
+      "reading_explorer/level-2/index.html",
+      "reading_explorer/level-3/index.html",
+      "reading_explorer/level-4/index.html",
+      "reading_explorer/level-5/index.html",
+      "reading_explorer/level-3/unit-12a/index.html"
+    ]
   }
 }

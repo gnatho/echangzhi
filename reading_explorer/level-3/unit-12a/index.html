@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="Reading Explorer Level 3, Unit 12A: Defying Gravity — interactive reading passage, comprehension, reading skill and vocabulary exercises (pages 189-193)." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="icon" type="image/svg+xml" href="../../../static/imgs/icon.svg" />
+  <link rel="apple-touch-icon" href="../../../static/imgs/icon.svg" />
+  <title>Level 3 · Unit 12A: Defying Gravity | Reading Explorer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather for warm editorial readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FAF9F6',
+            space: '#0F172A',
+            natgeo: '#FBBF24',
+            natgeoDark: '#D97706',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Mobile-First Reset & Smooth Scrolling */
+    html, body {
+      background-color: #FAF9F6;
+      color: #1E293B;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+
+    /* Hide scrollbars cleanly for horizontal tab bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Discreet Dotted Underline for Intermediate & Advanced Words */
+    .vocab-word {
+      border-bottom: 1.5px dotted #64748B;
+      cursor: pointer;
+      border-radius: 3px;
+      padding: 0 1px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .vocab-word:hover,
+    .vocab-word:focus {
+      background-color: rgba(251, 191, 36, 0.22);
+      border-bottom-color: #B45309;
+    }
+
+    .vocab-word.active-word {
+      background-color: #FDE68A;
+      border-bottom: 2px solid #D97706;
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    /* Toggle state when Vocab Underlines are turned OFF */
+    body.hide-vocab-hints .vocab-word {
+      border-bottom-color: transparent;
+    }
+    body.hide-vocab-hints .vocab-word.active-word {
+      background-color: #FDE68A;
+      border-bottom: 2px solid #D97706;
+    }
+
+    /* Reading Serif Typography */
+    .reading-prose p {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: #1E293B;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Floating / Bottom-Anchored Vocab Popover Animation */
+    #vocab-popover {
+      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #vocab-popover.hidden-popover {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.98);
+    }
+    #vocab-popover.visible-popover {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Inline Choice Pills for Reading Skill Part B */
+    .inline-pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      background: #F1F5F9;
+      padding: 2px 6px;
+      border-radius: 9999px;
+      border: 1px solid #CBD5E1;
+      vertical-align: baseline;
+      margin: 2px 1px;
+    }
+    .inline-pill {
+      padding: 2px 9px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .inline-pill.selected {
+      background-color: #0F172A;
+      color: #FFFFFF;
+    }
+    .inline-pill.correct {
+      background-color: #16A34A !important;
+      color: #FFFFFF !important;
+    }
+    .inline-pill.incorrect {
+      background-color: #DC2626 !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Custom subtle card shadow */
+    .editorial-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.05);
+    }
+  </style>
+  <link rel="stylesheet" href="../../../static/performance.css" />
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- =====================================================================
+       STICKY TOP HEADER & SEGMENTED TAB BAR
+  ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-space text-white shadow-md">
+    <div class="max-w-2xl mx-auto px-4 pt-3 pb-2.5">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 mb-2">
+        <a href="../../" class="text-amber-300 hover:text-amber-200">Reading Explorer</a>
+        <span aria-hidden="true">/</span>
+        <a href="../" class="text-amber-300 hover:text-amber-200">Level 3</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" class="text-slate-200">Unit 12A: Defying Gravity</span>
+      </nav>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2.5 h-6 bg-natgeo rounded-sm shrink-0"></span>
+          <div class="truncate">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-amber-400 leading-none">Reading Explorer · Level 3 · Unit 12A</p>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate mt-0.5">Defying Gravity</h1>
+          </div>
+        </div>
+        <span class="text-[11px] font-medium bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 rounded-full shrink-0">
+          Pages 189–193
+        </span>
+      </div>
+
+      <!-- Horizontally Scrollable Tab Bar -->
+      <nav aria-label="Lesson Sections" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-3 pb-0.5">
+        <button type="button" data-tab="reading" class="tab-btn active-tab flex-1 min-w-[84px] py-2 px-3 rounded-xl text-xs font-bold tracking-wide transition-all bg-natgeo text-space shadow-sm">
+          1. Reading
+        </button>
+        <button type="button" data-tab="comprehension" class="tab-btn flex-1 min-w-[112px] py-2 px-3 rounded-xl text-xs font-bold tracking-wide transition-all bg-slate-800/90 text-slate-300 hover:bg-slate-700">
+          2. Comprehension
+        </button>
+        <button type="button" data-tab="skill" class="tab-btn flex-1 min-w-[104px] py-2 px-3 rounded-xl text-xs font-bold tracking-wide transition-all bg-slate-800/90 text-slate-300 hover:bg-slate-700">
+          3. Reading Skill
+        </button>
+        <button type="button" data-tab="vocabulary" class="tab-btn flex-1 min-w-[96px] py-2 px-3 rounded-xl text-xs font-bold tracking-wide transition-all bg-slate-800/90 text-slate-300 hover:bg-slate-700">
+          4. Vocabulary
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+  ===================================================================== -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-4">
+
+    <!-- ===================================================================
+         TAB 1: READING PASSAGE & INTERVIEW
+    =================================================================== -->
+    <section id="tab-reading" class="tab-panel space-y-5">
+
+      <!-- Vocabulary Hints Control Banner -->
+      <div class="editorial-card rounded-2xl p-3.5 flex items-center justify-between gap-3 bg-gradient-to-r from-amber-50/90 to-white border-amber-200/80">
+        <div class="flex items-start gap-2.5">
+          <span class="mt-0.5 flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold shrink-0">Aa</span>
+          <div>
+            <p class="text-xs font-bold text-slate-800">Interactive Vocabulary Helper</p>
+            <p class="text-[11px] text-slate-600 leading-snug mt-0.5">
+              Tap any <span class="border-b border-dotted border-slate-500 font-medium text-slate-800">dotted-underlined</span> word for simple English &amp; Chinese context meanings.
+            </p>
+          </div>
+        </div>
+        <button id="toggle-hints-btn" type="button" aria-pressed="true" class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-space text-white text-xs font-bold shadow-sm active:scale-95 transition">
+          <span id="toggle-hints-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="toggle-hints-label">Hints: ON</span>
+        </button>
+      </div>
+
+      <!-- Article Part 1: DEFYING GRAVITY -->
+      <article class="editorial-card rounded-2xl p-5 sm:p-6">
+        <div class="mb-4 pb-3 border-b border-slate-100">
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-amber-700 bg-amber-100/80 px-2.5 py-0.5 rounded-md mb-2">
+            Reading Passage • Page 189
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-sky-800 leading-tight">
+            <span class="vocab-word" data-vocab="defying">DEFYING</span>
+            <span class="block text-amber-800/90">GRAVITY</span>
+          </h2>
+        </div>
+
+        <div class="reading-prose" id="reading-content-1">
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">A</span>
+            Italian astronaut Luca Parmitano had a <span class="vocab-word" data-vocab="terrifying">terrifying</span> experience during a <span class="vocab-word" data-vocab="spacewalk">spacewalk</span>. While working on the International Space Station (ISS), his <span class="vocab-word" data-vocab="helmet">helmet</span><sup class="text-xs font-sans font-bold text-amber-700 ml-0.5">1</sup> began filling with water.
+          </p>
+
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">B</span>
+            At first, Parmitano wasn’t sure what it was. “My head is really wet,” he told NASA flight controllers back on Earth. As the water began to <span class="vocab-word" data-vocab="accumulate">accumulate</span>, Parmitano <span class="vocab-word" data-vocab="realized">realized</span> there was a problem. “It’s too much . . . Now it’s in my eyes,” he <span class="vocab-word" data-vocab="recalls">recalls</span> saying. <span class="vocab-word" data-vocab="concerned">Concerned</span> that he might <span class="vocab-word" data-vocab="choke">choke</span><sup class="text-xs font-sans font-bold text-amber-700 ml-0.5">2</sup> on the water, <span class="vocab-word" data-vocab="ground control">ground control</span> stopped the spacewalk. Back inside the ISS, Parmitano <span class="vocab-word" data-vocab="took off">took off</span> his helmet and discovered that it contained almost half a liter of water. Where had this water come from?
+          </p>
+
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">C</span>
+            NASA <span class="vocab-word" data-vocab="found out">found out</span> that a <span class="vocab-word" data-vocab="malfunction">malfunction</span><sup class="text-xs font-sans font-bold text-amber-700 ml-0.5">3</sup> in the suit’s <span class="vocab-word" data-vocab="liquid">liquid</span> cooling system had caused water to <span class="vocab-word" data-vocab="leak">leak</span>. Some of the water got into Parmitano’s helmet. Though NASA has taken steps to <span class="vocab-word" data-vocab="correct">correct</span> the problem, the experience <span class="vocab-word" data-vocab="underscores">underscores</span> the dangers that astronauts face each time they <span class="vocab-word" data-vocab="venture">venture</span> outside a <span class="vocab-word" data-vocab="spacecraft">spacecraft</span>.
+          </p>
+
+          <h3 class="font-sans text-lg font-extrabold text-slate-900 mt-6 mb-3 tracking-tight">
+            Training for a Spacewalk
+          </h3>
+
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">D</span>
+            Spacewalks are safer now than they were over 50 years ago, when—in 1965—Russian Alexei Leonov <span class="vocab-word" data-vocab="carried out">carried out</span> the first one. However, as Parmitano’s experience <span class="vocab-word" data-vocab="illustrates">illustrates</span>, there are still risks involved. To <span class="vocab-word" data-vocab="ensure">ensure</span> that <span class="vocab-word" data-vocab="missions">missions</span> are successful, astronauts train on Earth for hundreds of hours. They learn to <span class="vocab-word" data-vocab="deal with">deal with</span> the lack of <span class="vocab-word" data-vocab="gravity">gravity</span> in space, for example, by <span class="vocab-word" data-vocab="floating">floating</span> in a large <span class="vocab-word" data-vocab="tank">tank</span><sup class="text-xs font-sans font-bold text-amber-700 ml-0.5">4</sup> of water, where they experience a feeling very close to the <span class="vocab-word" data-vocab="weightlessness">weightlessness</span> of space. For every hour they will walk in space, astronauts practice for 10 hours in the water. They also <span class="vocab-word" data-vocab="familiarize">familiarize</span> themselves with the exact <span class="vocab-word" data-vocab="route">route</span> they will take once they leave a spacecraft. They <span class="vocab-word" data-vocab="go over">go over</span> this path <span class="vocab-word" data-vocab="repeatedly">repeatedly</span>, so they know exactly what to do on a spacewalk.
+          </p>
+
+          <p class="!mb-0">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">E</span>
+            Astronauts also train for <span class="vocab-word" data-vocab="emergencies">emergencies</span> that may <span class="vocab-word" data-vocab="come about">come about</span> during a walk. One of the most common is losing <span class="vocab-word" data-vocab="consciousness">consciousness</span>. Although spacesuits have an <span class="vocab-word" data-vocab="internal">internal</span> heating and cooling system, they can still get very hot, especially when astronauts are doing <span class="vocab-word" data-vocab="physically">physically</span> <span class="vocab-word" data-vocab="demanding">demanding</span> work outside the spacecraft for hours. Astronauts are trained to <span class="vocab-word" data-vocab="monitor">monitor</span> their breathing and to make sure their bodies aren’t <span class="vocab-word" data-vocab="overheating">overheating</span>, which could cause them to <span class="vocab-word" data-vocab="pass out">pass out</span>. Another <span class="vocab-word" data-vocab="potential">potential</span> challenge that astronauts are trained to deal with is being <span class="vocab-word" data-vocab="separated">separated</span> from a spacecraft. During a walk, astronauts work in pairs and are <span class="vocab-word" data-vocab="attached">attached</span> to the ISS for safety reasons. Every NASA spacesuit has a mini <span class="vocab-word" data-vocab="jetpack">jetpack</span>, and astronauts are trained to use it to float back to the station if they somehow become <span class="vocab-word" data-vocab="detached">detached</span> from the craft.
+          </p>
+        </div>
+
+        <!-- Footnotes 1-4 -->
+        <div class="mt-5 pt-4 border-t border-slate-200 space-y-1.5 text-xs text-slate-600 bg-slate-50/80 p-3.5 rounded-xl">
+          <p><strong class="text-amber-700">1</strong> A <strong>helmet</strong> is a protective hat made of strong material that often covers the face.</p>
+          <p><strong class="text-amber-700">2</strong> If you <strong>choke</strong> on something, you cannot breathe because something is stuck in your throat.</p>
+          <p><strong class="text-amber-700">3</strong> A <strong>malfunction</strong> is a failure to work normally.</p>
+          <p><strong class="text-amber-700">4</strong> A <strong>tank</strong> is a large container that holds liquid (like water) or gas.</p>
+        </div>
+      </article>
+
+      <!-- Article Part 2: SUNITA WILLIAMS: SPACEWALKER -->
+      <article class="editorial-card rounded-2xl p-5 sm:p-6">
+        <div class="mb-4 pb-3 border-b border-slate-100">
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-sky-700 bg-sky-100/80 px-2.5 py-0.5 rounded-md mb-2">
+            Interview • Page 190
+          </span>
+          <h2 class="text-2xl font-extrabold tracking-tight text-sky-900 leading-tight">
+            SUNITA WILLIAMS:
+            <span class="block text-sky-700">SPACEWALKER</span>
+          </h2>
+        </div>
+
+        <div class="reading-prose" id="reading-content-2">
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">F</span>
+            As a child, Sunita Williams believed that space travel would be <span class="vocab-word" data-vocab="routine">routine</span> when she <span class="vocab-word" data-vocab="grew up">grew up</span>—something everyone did. She never thought she’d be one of the <span class="vocab-word" data-vocab="pioneers">pioneers</span>. The <span class="vocab-word" data-vocab="former">former</span> pilot has now visited the International Space Station several times, and has spent <span class="vocab-word" data-vocab="dozens">dozens</span> of hours walking in space.
+          </p>
+
+          <div class="bg-slate-50 rounded-xl p-4 my-4 border-l-4 border-natgeo space-y-3">
+            <p class="!mb-2 !text-[0.98rem]">
+              <strong class="font-sans text-slate-900">National Geographic:</strong> What’s the most <span class="vocab-word" data-vocab="impressive">impressive</span> thing about a spacewalk?
+            </p>
+            <p class="!mb-0 !text-[0.98rem]">
+              <strong class="font-sans text-sky-900">Sunita Williams:</strong> The view—being up very high looking down and seeing the northern lights below.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 my-4 border-l-4 border-sky-600 space-y-3">
+            <p class="!mb-2 !text-[0.98rem]">
+              <strong class="font-sans text-slate-900">NG:</strong> Is it scary?
+            </p>
+            <p class="!mb-0 !text-[0.98rem]">
+              <strong class="font-sans text-sky-900">SW:</strong> On my first walk in 2006, there was a problem with a <span class="vocab-word" data-vocab="solar array">solar array</span> (a solar panel) on the station, and we needed to fix it. A long arm connects the space station to the array. As I started going up this arm to the array, I felt like I was climbing a <span class="vocab-word" data-vocab="skyscraper">skyscraper</span>. I had to tell myself, “It’s okay. You’re not going to fall.” In space, you can get really <span class="vocab-word" data-vocab="confused">confused</span> sometimes. You don’t know if you are going up or down, left or right. During that first walk outside the ISS, I had to <span class="vocab-word" data-vocab="remind">remind</span> myself how we trained in the water tank. That helped me stay calm.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 my-4 border-l-4 border-amber-500 space-y-3">
+            <p class="!mb-2 !text-[0.98rem]">
+              <strong class="font-sans text-slate-900">NG:</strong> Are there things you do to keep yourself <span class="vocab-word" data-vocab="grounded">grounded</span><sup class="text-xs font-sans font-bold text-amber-700 ml-0.5">5</sup> while living in space?
+            </p>
+            <p class="!mb-0 !text-[0.98rem]">
+              <strong class="font-sans text-sky-900">SW:</strong> On my first flight, I would go down to the Russian end of the space station because there was only one bathroom at the time. Astronaut Misha Tyurin would always say, “Would you like some tea?” We would sit or float in the air for five or ten minutes drinking tea and just talk about life.
+            </p>
+          </div>
+        </div>
+
+        <!-- Footnote 5 & Photo Captions -->
+        <div class="mt-4 pt-3.5 border-t border-slate-200 space-y-2 text-xs text-slate-600 bg-slate-50/80 p-3.5 rounded-xl">
+          <p><strong class="text-amber-700">5</strong> If you are <strong>grounded</strong>, you behave in a calm, <span class="vocab-word" data-vocab="sensible">sensible</span> way, like a normal person.</p>
+          <div class="pt-2 border-t border-slate-200/70 flex items-start gap-2 text-slate-500">
+            <span class="text-amber-500 font-bold">▲</span>
+            <p><em>Photo Notes (p. 190):</em> Sunita Williams inside the ISS; NASA astronauts experience weightless training at the Johnson Space Center in Houston, Texas, USA.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Quick Next Button -->
+      <div class="flex justify-end pt-1">
+        <button type="button" onclick="switchTab('comprehension')" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-space text-white font-bold text-sm shadow-md hover:bg-slate-800 active:scale-[0.99] transition flex items-center justify-center gap-2">
+          <span>Continue to Reading Comprehension</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: READING COMPREHENSION (PAGE 191)
+    =================================================================== -->
+    <section id="tab-comprehension" class="tab-panel hidden space-y-6">
+
+      <!-- Part A: Multiple Choice -->
+      <div class="editorial-card rounded-2xl p-5">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="px-2.5 py-0.5 rounded-md bg-natgeo text-space text-[11px] font-extrabold uppercase tracking-wider">Reading Comprehension</span>
+          <span class="text-xs text-slate-400 font-medium">Page 191</span>
+        </div>
+        <h2 class="text-lg font-extrabold text-slate-900 mb-1">A. Choose the best answer for each question.</h2>
+        <p class="text-xs text-slate-500 mb-4">Tap an option to select your answer, then check your score below.</p>
+
+        <div id="mc-questions-container" class="space-y-5">
+          <!-- Injected via JS -->
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" onclick="checkComprehensionMC()" class="flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+            Check Answers (Part A)
+          </button>
+          <span id="mc-score-badge" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
+        </div>
+      </div>
+
+      <!-- Part B: Scanning Chart -->
+      <div class="editorial-card rounded-2xl p-5">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-md">Scanning</span>
+          <span class="text-xs text-slate-400 font-medium">1 word per item</span>
+        </div>
+        <h2 class="text-lg font-extrabold text-slate-900 mb-1">B. Complete the chart with words from the reading.</h2>
+        <p class="text-xs text-slate-500 mb-4">Use <strong>one word</strong> from the passage for each item (1–6).</p>
+
+        <!-- Helpful Tap-to-Fill Word Bank for Mobile -->
+        <div class="mb-4 p-3 rounded-xl bg-amber-50/70 border border-amber-200/80">
+          <p class="text-[11px] font-bold text-amber-900 uppercase tracking-wider mb-2">Mobile Quick-Fill Helper (Optional — tap a blank, then tap a word):</p>
+          <div id="scan-word-bank" class="flex flex-wrap gap-1.5">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div class="space-y-3.5" id="scanning-cards-container">
+          <!-- Row 1 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 inline-block px-2 py-0.5 rounded">
+              Challenge: Coping without gravity
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">
+              Astronauts practice
+              <span class="inline-flex items-center">
+                <strong class="text-xs text-slate-400 mr-1">1</strong>
+                <input type="text" data-scan-id="1" placeholder="word 1" autocomplete="off" autocapitalize="none" class="scan-input w-28 sm:w-32 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
+              </span>
+              in water on Earth. This gives them a similar feeling of
+              <span class="inline-flex items-center">
+                <strong class="text-xs text-slate-400 mr-1">2</strong>
+                <input type="text" data-scan-id="2" placeholder="word 2" autocomplete="off" autocapitalize="none" class="scan-input w-32 sm:w-36 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
+              </span>
+              that they will have in space.
+            </p>
+            <div id="scan-feedback-1-2" class="text-xs font-semibold hidden"></div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 inline-block px-2 py-0.5 rounded">
+              Challenge: Moving in space
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">
+              Astronauts practice the
+              <span class="inline-flex items-center">
+                <strong class="text-xs text-slate-400 mr-1">3</strong>
+                <input type="text" data-scan-id="3" placeholder="word 3" autocomplete="off" autocapitalize="none" class="scan-input w-28 sm:w-32 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
+              </span>
+              on Earth many times.
+            </p>
+            <div id="scan-feedback-3" class="text-xs font-semibold hidden"></div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 inline-block px-2 py-0.5 rounded">
+              Challenge: Overheating in spacesuit
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">
+              Astronauts are taught to
+              <span class="inline-flex items-center">
+                <strong class="text-xs text-slate-400 mr-1">4</strong>
+                <input type="text" data-scan-id="4" placeholder="word 4" autocomplete="off" autocapitalize="none" class="scan-input w-28 sm:w-32 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
+              </span>
+              their breathing and check they don’t
+              <span class="inline-flex items-center">
+                <strong class="text-xs text-slate-400 mr-1">5</strong>
+                <input type="text" data-scan-id="5" placeholder="word 5" autocomplete="off" autocapitalize="none" class="scan-input w-28 sm:w-32 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
+              </span>.
+            </p>
+            <div id="scan-feedback-4-5" class="text-xs font-semibold hidden"></div>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 inline-block px-2 py-0.5 rounded">
+              Challenge: Becoming detached from spacecraft
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">
+              Astronauts are taught to use a small
+              <span class="inline-flex items-center">
+                <strong class="text-xs text-slate-400 mr-1">6</strong>
+                <input type="text" data-scan-id="6" placeholder="word 6" autocomplete="off" autocapitalize="none" class="scan-input w-28 sm:w-32 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
+              </span>
+              to steer back to spacecraft.
+            </p>
+            <div id="scan-feedback-6" class="text-xs font-semibold hidden"></div>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" onclick="checkScanningChart()" class="flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+            Check Answers (Part B)
+          </button>
+          <span id="scan-score-badge" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: READING SKILL — PHRASAL VERBS (PAGE 192)
+    =================================================================== -->
+    <section id="tab-skill" class="tab-panel hidden space-y-6">
+
+      <!-- Skill Explanation Box -->
+      <div class="editorial-card rounded-2xl p-5 bg-emerald-50/60 border-emerald-200">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-natgeo text-space text-[11px] font-extrabold uppercase tracking-wider">Reading Skill</span>
+          <span class="text-xs text-slate-500 font-medium">Page 192</span>
+        </div>
+        <h2 class="text-lg font-extrabold text-slate-900 mb-2">Understanding Vocabulary: Phrasal Verbs</h2>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Phrasal verbs are two-word (sometimes three-word) verbs. They consist of a <strong>verb + preposition or adverb</strong>, and have a different meaning from the original verb. With many phrasal verbs, such as <em>turn around</em>, you can easily figure out the meaning from the words. The meanings of other phrasal verbs are not so clear because they are idiomatic. For example, it’s not obvious that <em>give up</em> means “stop trying.” Look carefully at the parts of the phrasal verb and its context to see if you can guess its meaning before you check a dictionary.
+        </p>
+      </div>
+
+      <!-- Part A: Phrasal Verb Definitions -->
+      <div class="editorial-card rounded-2xl p-5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-md">Definitions</span>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5 mb-1">A. Find and write the phrasal verbs from the reading passage that match these definitions.</h3>
+        <p class="text-xs text-slate-500 mb-4">Use the exact verb form as it appears in the passage (two words each).</p>
+
+        <div id="pv-def-container" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" onclick="checkPhrasalDefinitions()" class="flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+            Check Answers (Part A)
+          </button>
+          <span id="pv-def-score" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
+        </div>
+      </div>
+
+      <!-- Part B: Completion (Circle / Tap the correct word) -->
+      <div class="editorial-card rounded-2xl p-5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-md">Completion</span>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5 mb-1">B. Tap the correct word to complete each phrasal verb.</h3>
+        <p class="text-xs text-slate-500 mb-4">Select one option inside each pill group.</p>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 text-sm sm:text-[15px] leading-[2.15] text-slate-800">
+          Sunita Williams is not only a spacewalker, she is also a space runner. While on the ISS in 2007, Williams
+          <strong class="text-xs text-slate-400">1</strong> <strong>took part</strong>
+          <span class="inline-pill-group" data-pv-group="1">
+            <button type="button" class="inline-pill" data-val="at">at</button>
+            <button type="button" class="inline-pill" data-val="in">in</button>
+            <button type="button" class="inline-pill" data-val="with">with</button>
+          </span>
+          the Boston Marathon. Unlike runners on Earth, who had to
+          <strong class="text-xs text-slate-400">2</strong> <strong>deal</strong>
+          <span class="inline-pill-group" data-pv-group="2">
+            <button type="button" class="inline-pill" data-val="of">of</button>
+            <button type="button" class="inline-pill" data-val="with">with</button>
+            <button type="button" class="inline-pill" data-val="forward">forward</button>
+          </span>
+          strong winds and rain during the 42-kilometer race, Williams stayed dry. She started running on a treadmill as the race
+          <strong class="text-xs text-slate-400">3</strong> <strong>kicked</strong>
+          <span class="inline-pill-group" data-pv-group="3">
+            <button type="button" class="inline-pill" data-val="off">off</button>
+            <button type="button" class="inline-pill" data-val="to">to</button>
+            <button type="button" class="inline-pill" data-val="on">on</button>
+          </span>
+          in Boston and the ISS circled Earth at about 28,000 kilometers an hour. Her fellow astronauts
+          <strong class="text-xs text-slate-400">4</strong> <strong>cheered</strong> her
+          <span class="inline-pill-group" data-pv-group="4">
+            <button type="button" class="inline-pill" data-val="with">with</button>
+            <button type="button" class="inline-pill" data-val="on">on</button>
+            <button type="button" class="inline-pill" data-val="over">over</button>
+          </span>.
+          She
+          <strong class="text-xs text-slate-400">5</strong> <strong>ended</strong>
+          <span class="inline-pill-group" data-pv-group="5">
+            <button type="button" class="inline-pill" data-val="off">off</button>
+            <button type="button" class="inline-pill" data-val="down">down</button>
+            <button type="button" class="inline-pill" data-val="up">up</button>
+          </span>
+          with a race time of 4 hours, 23 minutes, and 10 seconds. “I think the idea
+          <strong class="text-xs text-slate-400">6</strong> <strong>came</strong>
+          <span class="inline-pill-group" data-pv-group="6">
+            <button type="button" class="inline-pill" data-val="out">out</button>
+            <button type="button" class="inline-pill" data-val="up">up</button>
+            <button type="button" class="inline-pill" data-val="away">away</button>
+          </span>
+          because I’m a big <span class="vocab-word" data-vocab="proponent">proponent</span><sup class="text-xs font-bold text-amber-700">1</sup> of physical fitness,” Williams told reporters during an interview.
+        </div>
+
+        <p class="mt-2.5 text-[11px] text-slate-500">
+          <strong class="text-amber-700">1</strong> If you are a <strong>proponent</strong> of something, you argue in favor of it.
+        </p>
+
+        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" onclick="checkPhrasalCompletion()" class="flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+            Check Answers (Part B)
+          </button>
+          <span id="pv-comp-score" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
+        </div>
+      </div>
+
+      <!-- Critical Thinking Box -->
+      <div class="editorial-card rounded-2xl p-5 border-t-4 border-t-rose-600">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded bg-rose-600 text-white text-[11px] font-extrabold uppercase tracking-wider">Critical Thinking</span>
+          <span class="text-xs font-bold text-rose-700">Evaluating Challenges</span>
+        </div>
+        <p class="text-sm font-semibold text-slate-800 mb-3">
+          Which aspect of space travel would be the most difficult for you to deal with? Select one or more, or add your own idea:
+        </p>
+
+        <div id="ct-chips" class="flex flex-wrap gap-2 mb-3">
+          <button type="button" class="ct-chip px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 transition">living in an enclosed space</button>
+          <button type="button" class="ct-chip px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 transition">coping with weightlessness</button>
+          <button type="button" class="ct-chip px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 transition">risk of technical problems</button>
+          <button type="button" class="ct-chip px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 transition">distance from Earth</button>
+          <button type="button" class="ct-chip px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 transition">communication challenges</button>
+        </div>
+
+        <textarea id="ct-notes" rows="2" placeholder="Other idea or personal reason to share with your partner..." class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-space focus:bg-white"></textarea>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 4: VOCABULARY PRACTICE (PAGE 193)
+    =================================================================== -->
+    <section id="tab-vocabulary" class="tab-panel hidden space-y-6">
+
+      <!-- Part A: Completion -->
+      <div class="editorial-card rounded-2xl p-5">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="px-2.5 py-0.5 rounded-md bg-natgeo text-space text-[11px] font-extrabold uppercase tracking-wider">Vocabulary Practice</span>
+          <span class="text-xs text-slate-400 font-medium">Page 193</span>
+        </div>
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">A. Complete the information below with words from the box. One word is extra.</h2>
+        <p class="text-xs text-slate-500 mb-3">Tap a blank below, then tap a word from the box (or type directly).</p>
+
+        <!-- Word Box A -->
+        <div id="vocab-a-box" class="flex flex-wrap gap-2 p-3 rounded-xl bg-sky-50 border border-sky-200 mb-4">
+          <button type="button" class="vb-a-word px-3 py-1.5 rounded-lg bg-white border border-sky-300 text-xs sm:text-sm font-bold text-rose-700 shadow-xs active:scale-95 transition" data-word="accumulated">accumulated</button>
+          <button type="button" class="vb-a-word px-3 py-1.5 rounded-lg bg-white border border-sky-300 text-xs sm:text-sm font-bold text-rose-700 shadow-xs active:scale-95 transition" data-word="demanding">demanding</button>
+          <button type="button" class="vb-a-word px-3 py-1.5 rounded-lg bg-white border border-sky-300 text-xs sm:text-sm font-bold text-rose-700 shadow-xs active:scale-95 transition" data-word="familiarize">familiarize</button>
+          <button type="button" class="vb-a-word px-3 py-1.5 rounded-lg bg-white border border-sky-300 text-xs sm:text-sm font-bold text-rose-700 shadow-xs active:scale-95 transition" data-word="impressive">impressive</button>
+          <button type="button" class="vb-a-word px-3 py-1.5 rounded-lg bg-white border border-sky-300 text-xs sm:text-sm font-bold text-rose-700 shadow-xs active:scale-95 transition" data-word="internal">internal</button>
+          <button type="button" class="vb-a-word px-3 py-1.5 rounded-lg bg-white border border-sky-300 text-xs sm:text-sm font-bold text-rose-700 shadow-xs active:scale-95 transition" data-word="venture">venture</button>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm sm:text-[15px] leading-[2.25] text-slate-800">
+          Before they can
+          <strong class="text-xs text-slate-400">1</strong>
+          <input type="text" data-va-id="1" placeholder="1" autocomplete="off" autocapitalize="none" class="va-input w-28 px-2 py-0.5 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
+          into space, astronauts on the ISS have to undergo a very
+          <strong class="text-xs text-slate-400">2</strong>
+          <input type="text" data-va-id="2" placeholder="2" autocomplete="off" autocapitalize="none" class="va-input w-28 px-2 py-0.5 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
+          training process. First, they have to pass a one-year course of basic training in which they learn about space technology, medical procedures, and the
+          <strong class="text-xs text-slate-400">3</strong>
+          <input type="text" data-va-id="3" placeholder="3" autocomplete="off" autocapitalize="none" class="va-input w-28 px-2 py-0.5 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
+          workings of the ISS. They also
+          <strong class="text-xs text-slate-400">4</strong>
+          <input type="text" data-va-id="4" placeholder="4" autocomplete="off" autocapitalize="none" class="va-input w-28 px-2 py-0.5 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
+          themselves with scuba diving to get used to the feeling of floating in space. After they have
+          <strong class="text-xs text-slate-400">5</strong>
+          <input type="text" data-va-id="5" placeholder="5" autocomplete="off" autocapitalize="none" class="va-input w-32 px-2 py-0.5 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
+          the required number of training hours, they can be assigned to a mission.
+        </div>
+
+        <div id="va-feedback" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-700"></div>
+
+        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" onclick="checkVocabA()" class="flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+            Check Answers (Part A)
+          </button>
+          <span id="va-score" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
+        </div>
+      </div>
+
+      <!-- Part B: Definitions -->
+      <div class="editorial-card rounded-2xl p-5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-md">Definitions</span>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5 mb-1">B. Use the correct form of words in the box to complete the definitions. One word is extra.</h3>
+        <p class="text-xs text-slate-500 mb-3">Note: You may need to change the word ending (e.g., <em>-ed</em>, <em>-s</em>).</p>
+
+        <!-- Word Box B -->
+        <div class="flex flex-wrap gap-2 p-3 rounded-xl bg-sky-50 border border-sky-200 mb-4">
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold text-rose-700">consciousness</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold text-rose-700">concern</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold text-rose-700">detach</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold text-rose-700">impressive</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold text-rose-700">pioneer</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold text-rose-700">venture</span>
+        </div>
+
+        <div id="vocab-b-container" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" onclick="checkVocabB()" class="flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+            Check Answers (Part B)
+          </button>
+          <span id="vb-score" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
+        </div>
+      </div>
+
+      <!-- Part C: Word Parts (-ize) -->
+      <div class="editorial-card rounded-2xl p-5 bg-slate-100/70">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-md">Word Parts</span>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5 mb-1">
+          C. The word <span class="text-rose-700">familiarize</span> is formed using the suffix <em>-ize</em>.
+        </h3>
+        <p class="text-xs text-slate-600 mb-3">
+          The suffix, meaning “cause” or “become,” can be added to other words. Complete the sentences with the correct form of the words in the box.
+        </p>
+
+        <!-- Word Box C -->
+        <div class="flex flex-wrap gap-2 p-3 rounded-xl bg-white border border-slate-200 mb-4">
+          <span class="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-800">hospital</span>
+          <span class="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-800">modern</span>
+          <span class="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-800">popular</span>
+          <span class="px-3 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-800">social</span>
+        </div>
+
+        <div id="vocab-c-container" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+          <button type="button" onclick="checkVocabC()" class="flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+            Check Answers (Part C)
+          </button>
+          <span id="vc-score" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-white text-slate-800"></span>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FLOATING / BOTTOM-ANCHORED VOCABULARY BUBBLE POPOVER
+  ===================================================================== -->
+  <div id="vocab-backdrop" class="fixed inset-0 z-40 bg-slate-900/20 backdrop-blur-[1px] hidden" onclick="closeVocabPopover()"></div>
+
+  <aside id="vocab-popover" role="dialog" aria-live="polite" aria-label="Vocabulary Definition"
+         class="hidden-popover fixed z-50 left-3 right-3 bottom-20 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-full sm:max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-4">
+    <!-- Top Bar: Word, POS, Level Badge & Close Button -->
+    <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-100">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h4 id="vp-word" class="text-lg font-extrabold text-slate-900 tracking-tight">accumulate</h4>
+          <span id="vp-pos" class="text-[11px] font-bold italic text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">verb</span>
+          <span id="vp-level" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">B2</span>
+        </div>
+        <p id="vp-chinese" class="text-base font-bold text-sky-800 mt-1">积累；积聚（水等逐渐增多）</p>
+      </div>
+      <button type="button" onclick="closeVocabPopover()" aria-label="Close definition"
+              class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg shrink-0 transition">
+        ×
+      </button>
+    </div>
+
+    <!-- Simple English Definition -->
+    <div class="mt-2.5 space-y-2">
+      <div>
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">Simple English Meaning</span>
+        <p id="vp-definition" class="text-sm text-slate-800 font-medium leading-snug mt-0.5">
+          To slowly gather or build up in amount over time.
+        </p>
+      </div>
+
+      <!-- Context Note -->
+      <div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/70">
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 block">In This Context</span>
+        <p id="vp-context" class="text-xs text-slate-700 leading-relaxed mt-0.5">
+          Water slowly built up inside Luca Parmitano’s helmet during his spacewalk.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       STICKY BOTTOM PROGRESS & RESET BAR
+  ===================================================================== -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-2.5 shadow-lg">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+          <span>Exercise Progress</span>
+          <span id="global-score-text" class="text-sky-800">0 / 28 Checked</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="global-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+      <button type="button" onclick="confirmResetAll()" class="shrink-0 px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 active:scale-95 transition">
+        Reset All
+      </button>
+    </div>
+  </footer>
+
+  <!-- Custom Non-Native Confirmation Modal (No alert/confirm used) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl border border-slate-200 text-center space-y-4">
+      <h3 class="text-base font-extrabold text-slate-900">Reset All Exercises?</h3>
+      <p class="text-xs text-slate-600">This will clear all your answers and scores across every section.</p>
+      <div class="flex gap-2">
+        <button type="button" onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+        <button type="button" onclick="executeResetAll()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: DATA & INTERACTIVE LOGIC
+  ===================================================================== -->
+  <script>
+    /* -----------------------------------------------------------------------
+       1. CONTEXTUAL VOCABULARY DICTIONARY (B1–C1 + Key Phrasal Verbs)
+       Every entry is tailored specifically to its exact meaning in Unit 12A.
+    ----------------------------------------------------------------------- */
+    const VOCAB_DB = {
+      "defying": {
+        word: "defying (defy)",
+        pos: "verb",
+        level: "B2",
+        chinese: "反抗；挑战；违抗（地心引力）",
+        definition: "To resist or go against a powerful force or rule.",
+        context: "In 'Defying Gravity,' astronauts float in space as if they are resisting Earth's pull."
+      },
+      "terrifying": {
+        word: "terrifying",
+        pos: "adjective",
+        level: "B1",
+        chinese: "极其可怕的；骇人的",
+        definition: "Making someone feel extreme fear.",
+        context: "Having water fill up inside your helmet in outer space is extremely frightening."
+      },
+      "spacewalk": {
+        word: "spacewalk",
+        pos: "noun",
+        level: "B1",
+        chinese: "太空行走；舱外活动",
+        definition: "A period of work or movement by an astronaut outside a spacecraft in space.",
+        context: "Astronauts leave the ISS wearing spacesuits to repair equipment outside."
+      },
+      "helmet": {
+        word: "helmet",
+        pos: "noun",
+        level: "B1",
+        chinese: "头盔；防护帽",
+        definition: "A hard, protective covering worn over the head and face.",
+        context: "An astronaut's helmet supplies oxygen and protects their head and eyes in space."
+      },
+      "accumulate": {
+        word: "accumulate",
+        pos: "verb",
+        level: "B2",
+        chinese: "积累；积聚（液体逐渐增多）",
+        definition: "To gradually collect or increase in amount over time.",
+        context: "Water slowly built up inside Luca Parmitano’s helmet until it covered his eyes."
+      },
+      "realized": {
+        word: "realized (realize)",
+        pos: "verb",
+        level: "B1",
+        chinese: "意识到；明白",
+        definition: "To suddenly understand or become aware of a fact or situation.",
+        context: "As more water entered his helmet, Parmitano understood that something was wrong."
+      },
+      "recalls": {
+        word: "recalls (recall)",
+        pos: "verb",
+        level: "B2",
+        chinese: "回忆起；回想",
+        definition: "To remember an event from the past and describe it.",
+        context: "Parmitano remembers the exact words he spoke to mission control during the emergency."
+      },
+      "concerned": {
+        word: "concerned",
+        pos: "adjective",
+        level: "B1",
+        chinese: "担心的；忧虑的",
+        definition: "Worried or anxious that something bad might happen.",
+        context: "NASA engineers on Earth were worried that Parmitano could drown or choke."
+      },
+      "choke": {
+        word: "choke",
+        pos: "verb",
+        level: "B2",
+        chinese: "窒息；呛住",
+        definition: "To be unable to breathe because water or an object blocks your throat or nose.",
+        context: "Without gravity, floating water can cover an astronaut's nose and mouth and block breathing."
+      },
+      "ground control": {
+        word: "ground control",
+        pos: "noun phrase",
+        level: "B2",
+        chinese: "地面控制中心",
+        definition: "The team of engineers and flight directors on Earth who monitor and guide a space mission.",
+        context: "Ground control ordered Parmitano to return inside the ISS immediately."
+      },
+      "took off": {
+        word: "took off (take off)",
+        pos: "phrasal verb",
+        level: "B1",
+        chinese: "脱下；摘下（头盔等）",
+        definition: "To remove a piece of clothing or gear from your body.",
+        context: "Once safely back inside the station, Parmitano removed his wet helmet."
+      },
+      "found out": {
+        word: "found out (find out)",
+        pos: "phrasal verb",
+        level: "B1",
+        chinese: "查明；发现（真相/原因）",
+        definition: "To discover a fact or piece of information after investigating.",
+        context: "NASA investigated the spacesuit and discovered why the water leaked."
+      },
+      "malfunction": {
+        word: "malfunction",
+        pos: "noun",
+        level: "B2",
+        chinese: "故障；失灵",
+        definition: "A failure of a machine or system to work properly.",
+        context: "A mechanical failure inside the spacesuit's cooling system caused water to escape."
+      },
+      "liquid": {
+        word: "liquid",
+        pos: "noun / adj.",
+        level: "B1",
+        chinese: "液体（的）",
+        definition: "A substance like water that flows freely and is not a solid or gas.",
+        context: "Spacesuits circulate cool water through tubes to keep astronauts from overheating."
+      },
+      "leak": {
+        word: "leak",
+        pos: "verb",
+        level: "B1",
+        chinese: "漏出；渗漏",
+        definition: "To escape accidentally through a hole or crack in a container or pipe.",
+        context: "Water escaped from the cooling tubes and entered Parmitano's helmet."
+      },
+      "correct": {
+        word: "correct",
+        pos: "verb",
+        level: "B2",
+        chinese: "纠正；修复（问题）",
+        definition: "To fix a mistake, fault, or technical problem so it works properly.",
+        context: "Here 'correct' is a verb meaning NASA fixed the spacesuit design flaw."
+      },
+      "underscores": {
+        word: "underscores (underscore)",
+        pos: "verb",
+        level: "C1",
+        chinese: "强调；凸显",
+        definition: "To clearly show or emphasize how important or serious something is.",
+        context: "This scary incident highlights how dangerous every single spacewalk can be."
+      },
+      "venture": {
+        word: "venture",
+        pos: "verb",
+        level: "B2",
+        chinese: "冒险前往；敢于进入",
+        definition: "To go somewhere dangerous, unknown, or risky.",
+        context: "Stepping outside a spacecraft into empty space is a risky journey."
+      },
+      "spacecraft": {
+        word: "spacecraft",
+        pos: "noun",
+        level: "B1",
+        chinese: "航天器；宇宙飞船",
+        definition: "A vehicle designed to travel and operate in outer space.",
+        context: "The International Space Station and space capsules are examples of spacecraft."
+      },
+      "carried out": {
+        word: "carried out (carry out)",
+        pos: "phrasal verb",
+        level: "B2",
+        chinese: "执行；完成（任务/首次太空行走）",
+        definition: "To perform or complete a specific task, mission, or action.",
+        context: "In 1965, Alexei Leonov performed the world's very first spacewalk."
+      },
+      "illustrates": {
+        word: "illustrates (illustrate)",
+        pos: "verb",
+        level: "B2",
+        chinese: "说明；表明（用事例证明）",
+        definition: "To show the truth or reality of something by giving a clear example.",
+        context: "Parmitano's scary experience serves as a clear example that spacewalks still carry risks."
+      },
+      "ensure": {
+        word: "ensure",
+        pos: "verb",
+        level: "B2",
+        chinese: "确保；保证",
+        definition: "To make certain that something happens or is safe.",
+        context: "Hundreds of hours of practice make sure astronauts succeed safely."
+      },
+      "missions": {
+        word: "missions (mission)",
+        pos: "noun",
+        level: "B1",
+        chinese: "任务；太空飞行任务",
+        definition: "An important official assignment or spaceflight with a specific goal.",
+        context: "Each spacewalk has specific repair or construction goals to complete."
+      },
+      "deal with": {
+        word: "deal with",
+        pos: "phrasal verb",
+        level: "B1",
+        chinese: "应对；处理（困难或挑战）",
+        definition: "To handle or manage a difficult situation or problem.",
+        context: "Astronauts practice how to manage life without gravity."
+      },
+      "gravity": {
+        word: "gravity",
+        pos: "noun",
+        level: "B1",
+        chinese: "重力；地心引力",
+        definition: "The natural force that pulls objects toward Earth and gives them weight.",
+        context: "In orbit on the ISS, astronauts experience almost zero gravity."
+      },
+      "floating": {
+        word: "floating (float)",
+        pos: "verb",
+        level: "B1",
+        chinese: "漂浮；悬浮",
+        definition: "Resting or moving gently in water or air without sinking or falling.",
+        context: "Training underwater lets astronauts suspend in water just like floating in space."
+      },
+      "tank": {
+        word: "tank",
+        pos: "noun",
+        level: "B1",
+        chinese: "大水箱；大型储水池",
+        definition: "A very large container that holds liquid, such as a giant training pool.",
+        context: "NASA uses a giant deep-water pool (the Neutral Buoyancy Lab) for spacewalk practice."
+      },
+      "weightlessness": {
+        word: "weightlessness",
+        pos: "noun",
+        level: "B2",
+        chinese: "失重状态",
+        definition: "The condition of having no apparent weight because there is no gravity pulling you down.",
+        context: "Floating in water imitates the zero-gravity feeling of outer space."
+      },
+      "familiarize": {
+        word: "familiarize",
+        pos: "verb",
+        level: "B2",
+        chinese: "使熟悉；使通晓",
+        definition: "To learn about something thoroughly so you know it well.",
+        context: "Astronauts study and practice their exact path outside the ISS before the mission."
+      },
+      "route": {
+        word: "route",
+        pos: "noun",
+        level: "B1",
+        chinese: "路线；路径",
+        definition: "A specific path or way taken to get from one place to another.",
+        context: "Every handhold and step along the outside of the space station is planned in advance."
+      },
+      "go over": {
+        word: "go over",
+        pos: "phrasal verb",
+        level: "B1",
+        chinese: "复习；反复演练；仔细检查",
+        definition: "To practice, review, or check something carefully step by step.",
+        context: "Astronauts rehearse their exact movement path again and again."
+      },
+      "repeatedly": {
+        word: "repeatedly",
+        pos: "adverb",
+        level: "B1",
+        chinese: "反复地；多次地",
+        definition: "Happening many times over and over again.",
+        context: "Doing the same drill many times builds muscle memory for space."
+      },
+      "emergencies": {
+        word: "emergencies (emergency)",
+        pos: "noun",
+        level: "B1",
+        chinese: "紧急情况；突发事件",
+        definition: "Sudden, serious, and dangerous situations requiring immediate action.",
+        context: "Suit leaks, overheating, or floating away are critical spacewalk emergencies."
+      },
+      "come about": {
+        word: "come about",
+        pos: "phrasal verb",
+        level: "B2",
+        chinese: "发生；产生",
+        definition: "To happen or occur, especially unexpectedly.",
+        context: "Astronauts prepare for sudden problems that might happen during a walk."
+      },
+      "consciousness": {
+        word: "consciousness",
+        pos: "noun",
+        level: "B2",
+        chinese: "意识；清醒状态",
+        definition: "The normal state of being awake and aware of what is happening around you.",
+        context: "'Losing consciousness' means fainting or passing out from heat or exhaustion."
+      },
+      "internal": {
+        word: "internal",
+        pos: "adjective",
+        level: "B2",
+        chinese: "内部的；体内的",
+        definition: "Located or operating inside something.",
+        context: "The heating and cooling tubes are built inside the spacesuit."
+      },
+      "physically": {
+        word: "physically",
+        pos: "adverb",
+        level: "B1",
+        chinese: "体力上；身体上",
+        definition: "In a way that involves the body and physical strength.",
+        context: "Moving in a heavy, pressurized spacesuit requires intense physical effort."
+      },
+      "demanding": {
+        word: "demanding",
+        pos: "adjective",
+        level: "B2",
+        chinese: "费力的；要求高的；吃力的",
+        definition: "Requiring a lot of effort, strength, time, or skill.",
+        context: "Working outside the ISS for hours is exhausting and physically hard."
+      },
+      "monitor": {
+        word: "monitor",
+        pos: "verb",
+        level: "B2",
+        chinese: "监测；密切注意",
+        definition: "To carefully watch and check something over a period of time.",
+        context: "Astronauts must constantly pay attention to their breathing rate and body temperature."
+      },
+      "overheating": {
+        word: "overheating (overheat)",
+        pos: "verb",
+        level: "B2",
+        chinese: "过热；变得太热",
+        definition: "To become too hot, to a dangerous level.",
+        context: "Hard physical work inside an insulated spacesuit can cause body heat to rise dangerously."
+      },
+      "pass out": {
+        word: "pass out",
+        pos: "phrasal verb",
+        level: "B2",
+        chinese: "昏倒；失去知觉",
+        definition: "To faint or suddenly lose consciousness.",
+        context: "If an astronaut gets too hot or breathes too fast, they could faint."
+      },
+      "potential": {
+        word: "potential",
+        pos: "adjective",
+        level: "B2",
+        chinese: "潜在的；可能的",
+        definition: "Possible in the future, though not happening right now.",
+        context: "Drifting away from the station is a possible danger astronauts prepare for."
+      },
+      "separated": {
+        word: "separated (separate)",
+        pos: "adjective / verb",
+        level: "B1",
+        chinese: "分离的；分开的",
+        definition: "Disconnected or moved apart from something.",
+        context: "Being disconnected from the ISS in open space would be life-threatening."
+      },
+      "attached": {
+        word: "attached (attach)",
+        pos: "adjective / verb",
+        level: "B1",
+        chinese: "系住的；连接的",
+        definition: "Fastened, joined, or connected to something.",
+        context: "Astronauts clip safety tethers (cables) to the ISS so they don't float away."
+      },
+      "jetpack": {
+        word: "jetpack",
+        pos: "noun",
+        level: "B1",
+        chinese: "喷气背包（太空救生推进器）",
+        definition: "A device worn on the back that shoots gas to push a person through air or space.",
+        context: "NASA's SAFER mini jetpack lets a detached astronaut fly back to the ISS."
+      },
+      "detached": {
+        word: "detached",
+        pos: "adjective",
+        level: "B2",
+        chinese: "脱离的；分开的",
+        definition: "Not connected or fastened; separated from something.",
+        context: "If an astronaut's safety cable comes loose, they become detached from the spacecraft."
+      },
+      "routine": {
+        word: "routine",
+        pos: "adjective",
+        level: "B2",
+        chinese: "常规的；日常普通的",
+        definition: "Normal, everyday, and done regularly as part of normal life.",
+        context: "Young Sunita Williams imagined space travel would be as ordinary as taking a bus."
+      },
+      "grew up": {
+        word: "grew up (grow up)",
+        pos: "phrasal verb",
+        level: "B1",
+        chinese: "长大；成年",
+        definition: "To gradually change from a child into an adult.",
+        context: "She imagined what life would be like when she became an adult."
+      },
+      "pioneers": {
+        word: "pioneers (pioneer)",
+        pos: "noun",
+        level: "B2",
+        chinese: "先驱；开拓者",
+        definition: "One of the first people to explore or do something new.",
+        context: "Astronauts who walk in space are early explorers paving the way for future generations."
+      },
+      "former": {
+        word: "former",
+        pos: "adjective",
+        level: "B1",
+        chinese: "以前的；前任的",
+        definition: "Having held a particular job or role in the past, before now.",
+        context: "Before becoming a NASA astronaut, Sunita Williams worked as a U.S. Navy pilot."
+      },
+      "dozens": {
+        word: "dozens (dozen)",
+        pos: "noun",
+        level: "B1",
+        chinese: "几十；许多（十二个为一打）",
+        definition: "Groups of twelve; used to mean many (often 30 to 80+).",
+        context: "Sunita Williams has spent more than 50 hours walking outside the space station."
+      },
+      "impressive": {
+        word: "impressive",
+        pos: "adjective",
+        level: "B1",
+        chinese: "令人赞叹的；令人印象深刻的",
+        definition: "Causing a feeling of admiration and respect because it is grand or amazing.",
+        context: "Looking down at Earth and seeing the glowing northern lights from space is awe-inspiring."
+      },
+      "solar array": {
+        word: "solar array",
+        pos: "noun",
+        level: "B2",
+        chinese: "太阳能电池板阵列",
+        definition: "A large group of connected solar panels that collect sunlight to make electricity.",
+        context: "Giant wing-like solar arrays power the International Space Station."
+      },
+      "skyscraper": {
+        word: "skyscraper",
+        pos: "noun",
+        level: "B1",
+        chinese: "摩天大楼",
+        definition: "A very tall modern building with many floors.",
+        context: "Climbing along the long metal truss of the ISS felt like climbing the outside of a tall tower."
+      },
+      "confused": {
+        word: "confused",
+        pos: "adjective",
+        level: "B1",
+        chinese: "困惑的；迷失方向的",
+        definition: "Unable to think clearly or understand your position/direction.",
+        context: "Without gravity, your brain cannot tell which way is 'up' or 'down'."
+      },
+      "remind": {
+        word: "remind",
+        pos: "verb",
+        level: "B1",
+        chinese: "提醒；使想起",
+        definition: "To make yourself or someone else remember something important.",
+        context: "Williams consciously recalled her water-tank training to stay calm."
+      },
+      "grounded": {
+        word: "grounded",
+        pos: "adjective",
+        level: "B2",
+        chinese: "脚踏实地的；冷静理智的",
+        definition: "Calm, balanced, and sensible like an ordinary person on Earth.",
+        context: "A clever pun: 'grounded' means on the ground (Earth), and also mentally calm and normal."
+      },
+      "sensible": {
+        word: "sensible",
+        pos: "adjective",
+        level: "B1",
+        chinese: "明智的；理智的",
+        definition: "Having good judgment; practical and reasonable.",
+        context: "Used in footnote 5 to explain what 'grounded' means."
+      },
+      "proponent": {
+        word: "proponent",
+        pos: "noun",
+        level: "C1",
+        chinese: "支持者；倡导者",
+        definition: "A person who strongly supports or argues in favor of an idea or activity.",
+        context: "Sunita Williams strongly believes in staying physically fit even while living in space."
+      }
+    };
+
+    /* -----------------------------------------------------------------------
+       2. EXERCISE DATA DEFINITIONS
+    ----------------------------------------------------------------------- */
+    const MC_QUESTIONS = [
+      {
+        id: 1,
+        skill: "CAUSE AND EFFECT",
+        question: "What caused Luca Parmitano’s helmet to fill with water?",
+        options: [
+          { key: "a", text: "There was a crack in his helmet, which caused a leak." },
+          { key: "b", text: "A bag with drinking water inside his suit began to leak." },
+          { key: "c", text: "No one knows why it filled with water." },
+          { key: "d", text: "There was a problem with his suit’s liquid cooling system." }
+        ],
+        answer: "d",
+        explanation: "Paragraph C states: 'NASA found out that a malfunction in the suit’s liquid cooling system had caused water to leak.'"
+      },
+      {
+        id: 2,
+        skill: "DETAIL",
+        question: "Who was the first person to go on a spacewalk?",
+        options: [
+          { key: "a", text: "Luca Parmitano" },
+          { key: "b", text: "Sunita Williams" },
+          { key: "c", text: "Alexei Leonov" },
+          { key: "d", text: "Misha Tyurin" }
+        ],
+        answer: "c",
+        explanation: "Paragraph D mentions that 'in 1965—Russian Alexei Leonov carried out the first one.'"
+      },
+      {
+        id: 3,
+        skill: "DETAIL",
+        question: "How long does an astronaut need to practice in the water to prepare for a two-hour spacewalk?",
+        options: [
+          { key: "a", text: "10 hours" },
+          { key: "b", text: "30 hours" },
+          { key: "c", text: "20 hours" },
+          { key: "d", text: "hundreds of hours" }
+        ],
+        answer: "c",
+        explanation: "Paragraph D says: 'For every hour they will walk in space, astronauts practice for 10 hours in the water.' (2 hours × 10 = 20 hours)."
+      },
+      {
+        id: 4,
+        skill: "REFERENCE",
+        question: "What does <em>it</em> refer to in the last sentence of paragraph E?",
+        options: [
+          { key: "a", text: "the walk" },
+          { key: "b", text: "the jetpack" },
+          { key: "c", text: "the spacecraft" },
+          { key: "d", text: "the spacesuit" }
+        ],
+        answer: "b",
+        explanation: "'Every NASA spacesuit has a mini jetpack, and astronauts are trained to use it [the jetpack] to float back to the station...'"
+      },
+      {
+        id: 5,
+        skill: "INFERENCE",
+        question: "What would Sunita Williams say was the most challenging aspect of her first spacewalk?",
+        options: [
+          { key: "a", text: "the fear of falling from the solar array" },
+          { key: "b", text: "the poor visibility through her helmet" },
+          { key: "c", text: "the confusion caused by the northern lights" },
+          { key: "d", text: "the difficulty of fixing the solar panels" }
+        ],
+        answer: "a",
+        explanation: "Williams describes feeling like she was climbing a skyscraper and having to tell herself, 'It’s okay. You’re not going to fall.'"
+      }
+    ];
+
+    const SCAN_ANSWERS = {
+      1: ["floating"],
+      2: ["weightlessness"],
+      3: ["route", "path"],
+      4: ["monitor"],
+      5: ["overheat", "overheating"],
+      6: ["jetpack"]
+    };
+
+    const PV_DEFINITIONS = [
+      { id: 1, clue: "removed (paragraph B)", answer: ["took off", "take off"], displayAnswer: "took off" },
+      { id: 2, clue: "discovered (paragraph C)", answer: ["found out", "find out"], displayAnswer: "found out" },
+      { id: 3, clue: "performed (paragraph D)", answer: ["carried out", "carry out"], displayAnswer: "carried out" },
+      { id: 4, clue: "handle; manage (paragraph D)", answer: ["deal with"], displayAnswer: "deal with" },
+      { id: 5, clue: "review (paragraph D)", answer: ["go over"], displayAnswer: "go over" },
+      { id: 6, clue: "faint (paragraph E)", answer: ["pass out"], displayAnswer: "pass out" },
+      { id: 7, clue: "became an adult (paragraph F)", answer: ["grew up", "grow up"], displayAnswer: "grew up" }
+    ];
+
+    const PV_COMPLETION_ANSWERS = {
+      1: "in",     // took part in
+      2: "with",   // deal with
+      3: "off",    // kicked off
+      4: "on",     // cheered her on
+      5: "up",     // ended up
+      6: "up"      // came up
+    };
+
+    const VOCAB_A_ANSWERS = {
+      1: "venture",
+      2: "demanding",
+      3: "internal",
+      4: "familiarize",
+      5: "accumulated"
+    };
+
+    const VOCAB_B_ITEMS = [
+      { id: 1, promptBefore: "You admire or respect something that is", promptAfter: ".", answer: ["impressive"], displayAnswer: "impressive" },
+      { id: 2, promptBefore: "A(n)", promptAfter: "is the first person to do something.", answer: ["pioneer"], displayAnswer: "pioneer" },
+      { id: 3, promptBefore: "If something becomes", promptAfter: "from something else, it separates from it.", answer: ["detached"], displayAnswer: "detached" },
+      { id: 4, promptBefore: "If something", promptAfter: "you, you feel anxious about it.", answer: ["concerns"], displayAnswer: "concerns" },
+      { id: 5, promptBefore: "", promptAfter: "is the normal state of being awake and aware.", answer: ["consciousness"], displayAnswer: "Consciousness" }
+    ];
+
+    const VOCAB_C_ITEMS = [
+      { id: 1, promptBefore: "Astronauts have few people to", promptAfter: "with in space.", answer: ["socialize", "socialise"], displayAnswer: "socialize" },
+      { id: 2, promptBefore: "Returning astronauts are", promptAfter: "for a short time: Being on the ISS can be physically and mentally exhausting.", answer: ["hospitalized", "hospitalised"], displayAnswer: "hospitalized" },
+      { id: 3, promptBefore: "There is a constant need to improve and", promptAfter: "the ISS.", answer: ["modernize", "modernise"], displayAnswer: "modernize" },
+      { id: 4, promptBefore: "Astronomer Carl Sagan helped", promptAfter: "astronomy with his 1980 TV show <em>Cosmos</em>.", answer: ["popularize", "popularise"], displayAnswer: "popularize" }
+    ];
+
+    /* -----------------------------------------------------------------------
+       3. STATE MANAGEMENT
+    ----------------------------------------------------------------------- */
+    const state = {
+      activeTab: 'reading',
+      hintsEnabled: true,
+      activeVocabEl: null,
+      focusedScanInput: null,
+      focusedVaInput: null,
+      mcSelected: {},
+      pvSelected: {},
+      scores: {
+        mc: 0,      // out of 5
+        scan: 0,    // out of 6
+        pvDef: 0,   // out of 7
+        pvComp: 0,  // out of 6
+        vocabA: 0,  // out of 5
+        vocabB: 0,  // out of 5
+        vocabC: 0   // out of 4  -> Total = 38 items? Wait: 5+6+7+6+5+5+4 = 38 items!
+      }
+    };
+    const TOTAL_ITEMS = 38;
+
+    /* -----------------------------------------------------------------------
+       4. INITIALIZATION & DOM RENDERING
+    ----------------------------------------------------------------------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMCQuestions();
+      renderScanningWordBank();
+      renderPVDefinitions();
+      renderVocabB();
+      renderVocabC();
+      setupTabs();
+      setupVocabListeners();
+      setupInlinePills();
+      setupQuickFillHelpers();
+      setupCriticalThinking();
+      updateGlobalScore();
+    });
+
+    /* Tab Switching */
+    function setupTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.dataset.tab);
+        });
+      });
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      closeVocabPopover();
+
+      // Update Tab Buttons
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        if (isActive) {
+          btn.classList.remove('bg-slate-800/90', 'text-slate-300', 'hover:bg-slate-700');
+          btn.classList.add('bg-natgeo', 'text-space', 'shadow-sm');
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+          btn.classList.remove('bg-natgeo', 'text-space', 'shadow-sm');
+          btn.classList.add('bg-slate-800/90', 'text-slate-300', 'hover:bg-slate-700');
+        }
+      });
+
+      // Toggle Panels
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -----------------------------------------------------------------------
+       5. INTERACTIVE VOCABULARY POPOVER BUBBLE
+    ----------------------------------------------------------------------- */
+    function setupVocabListeners() {
+      // Toggle Hints ON/OFF
+      const toggleBtn = document.getElementById('toggle-hints-btn');
+      const toggleDot = document.getElementById('toggle-hints-dot');
+      const toggleLabel = document.getElementById('toggle-hints-label');
+
+      toggleBtn.addEventListener('click', () => {
+        state.hintsEnabled = !state.hintsEnabled;
+        document.body.classList.toggle('hide-vocab-hints', !state.hintsEnabled);
+        toggleBtn.setAttribute('aria-pressed', String(state.hintsEnabled));
+        toggleLabel.textContent = state.hintsEnabled ? 'Hints: ON' : 'Hints: OFF';
+        toggleDot.className = state.hintsEnabled
+          ? 'w-2 h-2 rounded-full bg-emerald-400'
+          : 'w-2 h-2 rounded-full bg-slate-500';
+      });
+
+      // Delegate clicks on any .vocab-word across the entire app
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('.vocab-word');
+        if (target) {
+          e.stopPropagation();
+          const key = target.dataset.vocab;
+          openVocabPopover(target, key);
+        }
+      });
+    }
+
+    function openVocabPopover(el, key) {
+      const entry = VOCAB_DB[key];
+      if (!entry) return;
+
+      // Clear previous active highlight
+      if (state.activeVocabEl) {
+        state.activeVocabEl.classList.remove('active-word');
+      }
+      state.activeVocabEl = el;
+      el.classList.add('active-word');
+
+      // Populate Bubble Data
+      document.getElementById('vp-word').textContent = entry.word;
+      document.getElementById('vp-pos').textContent = entry.pos;
+      document.getElementById('vp-level').textContent = entry.level;
+      document.getElementById('vp-chinese').textContent = entry.chinese;
+      document.getElementById('vp-definition').textContent = entry.definition;
+      document.getElementById('vp-context').textContent = entry.context;
+
+      // Show Popover & Subtle Backdrop
+      const popover = document.getElementById('vocab-popover');
+      const backdrop = document.getElementById('vocab-backdrop');
+      backdrop.classList.remove('hidden');
+      popover.classList.remove('hidden-popover');
+      popover.classList.add('visible-popover');
+    }
+
+    function closeVocabPopover() {
+      if (state.activeVocabEl) {
+        state.activeVocabEl.classList.remove('active-word');
+        state.activeVocabEl = null;
+      }
+      const popover = document.getElementById('vocab-popover');
+      const backdrop = document.getElementById('vocab-backdrop');
+      popover.classList.remove('visible-popover');
+      popover.classList.add('hidden-popover');
+      backdrop.classList.add('hidden');
+    }
+
+    /* -----------------------------------------------------------------------
+       6. TAB 2: READING COMPREHENSION RENDER & CHECK
+    ----------------------------------------------------------------------- */
+    function renderMCQuestions() {
+      const container = document.getElementById('mc-questions-container');
+      container.innerHTML = MC_QUESTIONS.map(q => `
+        <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/90" id="mc-card-${q.id}">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-2 py-0.5 rounded">${q.skill}</span>
+            <span class="text-xs font-bold text-slate-400">Question ${q.id}</span>
+          </div>
+          <p class="text-sm font-bold text-slate-900 mb-3 leading-snug">${q.id}. ${q.question}</p>
+          <div class="space-y-2">
+            ${q.options.map(opt => `
+              <button type="button"
+                      onclick="selectMCOption(${q.id}, '${opt.key}')"
+                      data-mc-q="${q.id}"
+                      data-mc-opt="${opt.key}"
+                      class="mc-opt-btn w-full text-left p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm text-slate-800 flex items-start gap-2.5 transition active:scale-[0.99]">
+                <span class="w-6 h-6 rounded-full border border-slate-300 flex items-center justify-center text-xs font-extrabold uppercase shrink-0 mt-0.5 mc-letter">${opt.key}</span>
+                <span class="leading-snug">${opt.text}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="mc-exp-${q.id}" class="hidden mt-3 p-3 rounded-xl text-xs leading-relaxed"></div>
+        </div>
+      `).join('');
+    }
+
+    function selectMCOption(qId, optKey) {
+      state.mcSelected[qId] = optKey;
+      // Reset visual styles on this question
+      document.querySelectorAll(`[data-mc-q="${qId}"]`).forEach(btn => {
+        const isSelected = btn.dataset.mcOpt === optKey;
+        btn.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        btn.classList.toggle('border-space', isSelected);
+        btn.classList.toggle('bg-slate-100', isSelected);
+        btn.classList.toggle('border-slate-200', !isSelected);
+        const badge = btn.querySelector('.mc-letter');
+        badge.classList.toggle('bg-space', isSelected);
+        badge.classList.toggle('text-white', isSelected);
+        badge.classList.toggle('border-space', isSelected);
+      });
+      document.getElementById(`mc-exp-${qId}`).classList.add('hidden');
+    }
+
+    function checkComprehensionMC() {
+      let correctCount = 0;
+      MC_QUESTIONS.forEach(q => {
+        const chosen = state.mcSelected[q.id];
+        const expEl = document.getElementById(`mc-exp-${q.id}`);
+        expEl.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200', 'border');
+
+        document.querySelectorAll(`[data-mc-q="${q.id}"]`).forEach(btn => {
+          const opt = btn.dataset.mcOpt;
+          btn.classList.remove('border-space', 'bg-slate-100');
+          if (opt === q.answer) {
+            btn.classList.add('border-emerald-500', 'bg-emerald-50');
+          } else if (opt === chosen && chosen !== q.answer) {
+            btn.classList.add('border-rose-500', 'bg-rose-50');
+          }
+        });
+
+        if (chosen === q.answer) {
+          correctCount++;
+          expEl.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+          expEl.innerHTML = `<strong>✓ Correct!</strong> ${q.explanation}`;
+        } else {
+          expEl.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
+          expEl.innerHTML = `<strong>✗ Answer: (${q.answer})</strong> — ${q.explanation}`;
+        }
+      });
+
+      state.scores.mc = correctCount;
+      const badge = document.getElementById('mc-score-badge');
+      badge.textContent = `${correctCount} / 5`;
+      badge.classList.remove('hidden');
+      updateGlobalScore();
+    }
+
+    /* Part B: Scanning Chart */
+    function renderScanningWordBank() {
+      const words = ["floating", "jetpack", "monitor", "overheat", "route", "weightlessness"];
+      const bank = document.getElementById('scan-word-bank');
+      bank.innerHTML = words.map(w => `
+        <button type="button" onclick="fillScanWord('${w}')" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-xs font-bold text-slate-800 hover:bg-amber-100 active:scale-95 transition">
+          ${w}
+        </button>
+      `).join('');
+    }
+
+    function setupQuickFillHelpers() {
+      // Track focused scanning input
+      document.querySelectorAll('.scan-input').forEach(inp => {
+        inp.addEventListener('focus', () => { state.focusedScanInput = inp; });
+      });
+
+      // Track focused Vocab A input & word box clicks
+      document.querySelectorAll('.va-input').forEach(inp => {
+        inp.addEventListener('focus', () => { state.focusedVaInput = inp; });
+      });
+
+      document.querySelectorAll('.vb-a-word').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const word = btn.dataset.word;
+          let target = state.focusedVaInput;
+          if (!target) {
+            target = Array.from(document.querySelectorAll('.va-input')).find(i => !i.value.trim()) || document.querySelector('.va-input');
+          }
+          if (target) {
+            target.value = word;
+            // Advance focus to next empty input
+            const all = Array.from(document.querySelectorAll('.va-input'));
+            const next = all.find(i => !i.value.trim());
+            state.focusedVaInput = next || null;
+          }
+        });
+      });
+    }
+
+    function fillScanWord(word) {
+      let target = state.focusedScanInput;
+      if (!target) {
+        target = Array.from(document.querySelectorAll('.scan-input')).find(i => !i.value.trim()) || document.querySelector('.scan-input');
+      }
+      if (target) {
+        target.value = word;
+        const all = Array.from(document.querySelectorAll('.scan-input'));
+        state.focusedScanInput = all.find(i => !i.value.trim()) || null;
+      }
+    }
+
+    function checkScanningChart() {
+      let score = 0;
+      document.querySelectorAll('.scan-input').forEach(inp => {
+        const id = Number(inp.dataset.scanId);
+        const val = inp.value.trim().toLowerCase();
+        const valid = SCAN_ANSWERS[id];
+        const isCorrect = valid.includes(val);
+        inp.classList.remove('border-slate-400', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        if (isCorrect) {
+          score++;
+          inp.classList.add('border-emerald-500', 'bg-emerald-50');
+        } else {
+          inp.classList.add('border-rose-500', 'bg-rose-50');
+        }
+      });
+
+      // Row feedback
+      const showRowFb = (elId, text) => {
+        const el = document.getElementById(elId);
+        el.textContent = text;
+        el.classList.remove('hidden');
+        el.classList.add('text-slate-600');
+      };
+      showRowFb('scan-feedback-1-2', 'Answers: 1. floating  |  2. weightlessness');
+      showRowFb('scan-feedback-3', 'Answer: 3. route (or path)');
+      showRowFb('scan-feedback-4-5', 'Answers: 4. monitor  |  5. overheat');
+      showRowFb('scan-feedback-6', 'Answer: 6. jetpack');
+
+      state.scores.scan = score;
+      const badge = document.getElementById('scan-score-badge');
+      badge.textContent = `${score} / 6`;
+      badge.classList.remove('hidden');
+      updateGlobalScore();
+    }
+
+    /* -----------------------------------------------------------------------
+       7. TAB 3: READING SKILL (PHRASAL VERBS) RENDER & CHECK
+    ----------------------------------------------------------------------- */
+    function renderPVDefinitions() {
+      const container = document.getElementById('pv-def-container');
+      container.innerHTML = PV_DEFINITIONS.map(item => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <label for="pv-def-input-${item.id}" class="text-xs sm:text-sm font-semibold text-slate-800">
+            <span class="text-slate-400 font-bold mr-1">${item.id}.</span> ${item.clue}
+          </label>
+          <div class="flex items-center gap-2">
+            <input id="pv-def-input-${item.id}" type="text" data-pv-id="${item.id}" placeholder="two-word verb" autocomplete="off" autocapitalize="none"
+                   class="pv-def-input w-full sm:w-40 px-3 py-1.5 text-sm font-bold bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-space" />
+            <span id="pv-def-ans-${item.id}" class="hidden text-xs font-extrabold text-emerald-700 shrink-0"></span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkPhrasalDefinitions() {
+      let score = 0;
+      PV_DEFINITIONS.forEach(item => {
+        const inp = document.getElementById(`pv-def-input-${item.id}`);
+        const ansSpan = document.getElementById(`pv-def-ans-${item.id}`);
+        const val = inp.value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const isCorrect = item.answer.includes(val);
+
+        inp.classList.remove('border-slate-300', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        ansSpan.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+
+        if (isCorrect) {
+          score++;
+          inp.classList.add('border-emerald-500', 'bg-emerald-50');
+          ansSpan.classList.add('text-emerald-700');
+          ansSpan.textContent = '✓';
+        } else {
+          inp.classList.add('border-rose-500', 'bg-rose-50');
+          ansSpan.classList.add('text-rose-700');
+          ansSpan.textContent = `→ ${item.displayAnswer}`;
+        }
+      });
+
+      state.scores.pvDef = score;
+      const badge = document.getElementById('pv-def-score');
+      badge.textContent = `${score} / 7`;
+      badge.classList.remove('hidden');
+      updateGlobalScore();
+    }
+
+    /* Part B: Inline Pill Selection */
+    function setupInlinePills() {
+      document.querySelectorAll('.inline-pill-group').forEach(group => {
+        const groupId = group.dataset.pvGroup;
+        group.querySelectorAll('.inline-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            state.pvSelected[groupId] = pill.dataset.val;
+            group.querySelectorAll('.inline-pill').forEach(p => {
+              p.classList.remove('selected', 'correct', 'incorrect');
+            });
+            pill.classList.add('selected');
+          });
+        });
+      });
+    }
+
+    function checkPhrasalCompletion() {
+      let score = 0;
+      Object.entries(PV_COMPLETION_ANSWERS).forEach(([groupId, correctVal]) => {
+        const group = document.querySelector(`.inline-pill-group[data-pv-group="${groupId}"]`);
+        const chosen = state.pvSelected[groupId];
+        if (chosen === correctVal) score++;
+
+        group.querySelectorAll('.inline-pill').forEach(pill => {
+          pill.classList.remove('selected', 'correct', 'incorrect');
+          if (pill.dataset.val === correctVal) {
+            pill.classList.add('correct');
+          } else if (pill.dataset.val === chosen && chosen !== correctVal) {
+            pill.classList.add('incorrect');
+          }
+        });
+      });
+
+      state.scores.pvComp = score;
+      const badge = document.getElementById('pv-comp-score');
+      badge.textContent = `${score} / 6`;
+      badge.classList.remove('hidden');
+      updateGlobalScore();
+    }
+
+    /* Critical Thinking Chips */
+    function setupCriticalThinking() {
+      document.querySelectorAll('.ct-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          chip.classList.toggle('bg-rose-600');
+          chip.classList.toggle('text-white');
+          chip.classList.toggle('border-rose-600');
+          chip.classList.toggle('bg-white');
+          chip.classList.toggle('text-slate-700');
+        });
+      });
+    }
+
+    /* -----------------------------------------------------------------------
+       8. TAB 4: VOCABULARY PRACTICE RENDER & CHECK
+    ----------------------------------------------------------------------- */
+    function checkVocabA() {
+      let score = 0;
+      document.querySelectorAll('.va-input').forEach(inp => {
+        const id = Number(inp.dataset.vaId);
+        const val = inp.value.trim().toLowerCase();
+        const isCorrect = val === VOCAB_A_ANSWERS[id];
+
+        inp.classList.remove('border-slate-400', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        if (isCorrect) {
+          score++;
+          inp.classList.add('border-emerald-500', 'bg-emerald-50');
+        } else {
+          inp.classList.add('border-rose-500', 'bg-rose-50');
+        }
+      });
+
+      const fb = document.getElementById('va-feedback');
+      fb.classList.remove('hidden');
+      fb.innerHTML = `<strong>Answers:</strong> 1. venture &nbsp;|&nbsp; 2. demanding &nbsp;|&nbsp; 3. internal &nbsp;|&nbsp; 4. familiarize &nbsp;|&nbsp; 5. accumulated <em>(Extra word: impressive)</em>`;
+
+      state.scores.vocabA = score;
+      const badge = document.getElementById('va-score');
+      badge.textContent = `${score} / 5`;
+      badge.classList.remove('hidden');
+      updateGlobalScore();
+    }
+
+    function renderVocabB() {
+      const container = document.getElementById('vocab-b-container');
+      container.innerHTML = VOCAB_B_ITEMS.map(item => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 text-xs sm:text-sm text-slate-800 leading-relaxed">
+          <span class="text-slate-400 font-bold mr-1">${item.id}.</span>
+          ${item.promptBefore ? item.promptBefore + ' ' : ''}
+          <input id="vb-input-${item.id}" type="text" placeholder="word form" autocomplete="off" autocapitalize="none"
+                 class="vb-input w-32 px-2.5 py-1 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
+          ${item.promptAfter}
+          <span id="vb-ans-${item.id}" class="hidden ml-1.5 text-xs font-extrabold"></span>
+        </div>
+      `).join('');
+    }
+
+    function checkVocabB() {
+      let score = 0;
+      VOCAB_B_ITEMS.forEach(item => {
+        const inp = document.getElementById(`vb-input-${item.id}`);
+        const ansSpan = document.getElementById(`vb-ans-${item.id}`);
+        const val = inp.value.trim().toLowerCase();
+        const isCorrect = item.answer.includes(val);
+
+        inp.classList.remove('border-slate-400', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        ansSpan.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+
+        if (isCorrect) {
+          score++;
+          inp.classList.add('border-emerald-500', 'bg-emerald-50');
+          ansSpan.classList.add('text-emerald-700');
+          ansSpan.textContent = '✓';
+        } else {
+          inp.classList.add('border-rose-500', 'bg-rose-50');
+          ansSpan.classList.add('text-rose-700');
+          ansSpan.textContent = `(${item.displayAnswer})`;
+        }
+      });
+
+      state.scores.vocabB = score;
+      const badge = document.getElementById('vb-score');
+      badge.textContent = `${score} / 5`;
+      badge.classList.remove('hidden');
+      updateGlobalScore();
+    }
+
+    function renderVocabC() {
+      const container = document.getElementById('vocab-c-container');
+      container.innerHTML = VOCAB_C_ITEMS.map(item => `
+        <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+          <span class="text-slate-400 font-bold mr-1">${item.id}.</span>
+          ${item.promptBefore}
+          <input id="vc-input-${item.id}" type="text" placeholder="-ize form" autocomplete="off" autocapitalize="none"
+                 class="vc-input w-32 px-2.5 py-1 text-sm font-bold text-center bg-slate-50 border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space focus:bg-white" />
+          ${item.promptAfter}
+          <span id="vc-ans-${item.id}" class="hidden ml-1.5 text-xs font-extrabold"></span>
+        </div>
+      `).join('');
+    }
+
+    function checkVocabC() {
+      let score = 0;
+      VOCAB_C_ITEMS.forEach(item => {
+        const inp = document.getElementById(`vc-input-${item.id}`);
+        const ansSpan = document.getElementById(`vc-ans-${item.id}`);
+        const val = inp.value.trim().toLowerCase();
+        const isCorrect = item.answer.includes(val);
+
+        inp.classList.remove('border-slate-400', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        ansSpan.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+
+        if (isCorrect) {
+          score++;
+          inp.classList.add('border-emerald-500', 'bg-emerald-50');
+          ansSpan.classList.add('text-emerald-700');
+          ansSpan.textContent = '✓';
+        } else {
+          inp.classList.add('border-rose-500', 'bg-rose-50');
+          ansSpan.classList.add('text-rose-700');
+          ansSpan.textContent = `(${item.displayAnswer})`;
+        }
+      });
+
+      state.scores.vocabC = score;
+      const badge = document.getElementById('vc-score');
+      badge.textContent = `${score} / 4`;
+      badge.classList.remove('hidden');
+      updateGlobalScore();
+    }
+
+    /* -----------------------------------------------------------------------
+       9. GLOBAL SCORE BAR & RESET FLOW
+    ----------------------------------------------------------------------- */
+    function updateGlobalScore() {
+      const totalCorrect = Object.values(state.scores).reduce((sum, n) => sum + n, 0);
+      const pct = Math.round((totalCorrect / TOTAL_ITEMS) * 100);
+      document.getElementById('global-score-text').textContent = `${totalCorrect} / ${TOTAL_ITEMS} Correct (${pct}%)`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+    }
+
+    function confirmResetAll() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function executeResetAll() {
+      closeResetModal();
+      closeVocabPopover();
+
+      // Reset State
+      state.mcSelected = {};
+      state.pvSelected = {};
+      state.focusedScanInput = null;
+      state.focusedVaInput = null;
+      Object.keys(state.scores).forEach(k => state.scores[k] = 0);
+
+      // Re-render dynamic blocks
+      renderMCQuestions();
+      renderPVDefinitions();
+      renderVocabB();
+      renderVocabC();
+
+      // Clear static inputs
+      document.querySelectorAll('.scan-input, .va-input').forEach(inp => {
+        inp.value = '';
+        inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        inp.classList.add('border-slate-400');
+      });
+
+      // Reset inline pills
+      document.querySelectorAll('.inline-pill').forEach(p => {
+        p.classList.remove('selected', 'correct', 'incorrect');
+      });
+
+      // Hide score badges & feedbacks
+      ['mc-score-badge', 'scan-score-badge', 'pv-def-score', 'pv-comp-score', 'va-score', 'vb-score', 'vc-score',
+       'scan-feedback-1-2', 'scan-feedback-3', 'scan-feedback-4-5', 'scan-feedback-6', 'va-feedback'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      // Reset Critical Thinking
+      document.getElementById('ct-notes').value = '';
+      document.querySelectorAll('.ct-chip').forEach(chip => {
+        chip.classList.remove('bg-rose-600', 'text-white', 'border-rose-600');
+        chip.classList.add('bg-white', 'text-slate-700');
+      });
+
+      updateGlobalScore();
+    }
+  </script>
+</body>
+</html>

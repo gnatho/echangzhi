@@ -135,6 +135,14 @@ PHONICS GAME/
 - Question MP3s are preloaded from `games/town/data/audio/{place-id}.mp3`. Browser speech synthesis is the fallback when a clip is unavailable.
 - To generate or refresh the ten clips, set `INWORLD_API_KEY` to the Basic credential from the Inworld portal and run `python games/town/data/generate_questions.py`. The generator uses Inworld TTS-2 with Nate, English (`en-US`), speed `0.9`, stable delivery, and MP3 audio at 22.05 kHz. It writes the MP3s and `games/town/data/questions.json`; pass `--force` to regenerate existing clips. Keep API keys out of the repository.
 
+### Reading Explorer (`reading_explorer/`)
+
+- Standalone section, deliberately **not linked from the main hub** (`index.html`). Live URL: `https://gnatho.github.io/echangzhi/reading_explorer/`
+- `reading_explorer/index.html` is the bookshelf hub (five level cards, Levels 1–5) and `reading_explorer/reading-explorer.css` is the one shared stylesheet for the hub and every level page. Each level page sets an accent class (`lv1`…`lv5`) on `<body>`; `static/performance.css` is linked last on all of them.
+- Level template pages: `reading_explorer/level-{1..5}/index.html` — identical template per level (breadcrumb, level hero, units list, prev/next level nav). Levels with no units yet show a "No units yet" empty state.
+- Current content: **Level 3 → Unit 12A "Defying Gravity"** at `reading_explorer/level-3/unit-12a/index.html` (interactive reader: Reading / Comprehension / Reading Skill / Vocabulary tabs, tap-a-word vocab popovers, scoring). This page keeps its provided Tailwind-CDN + Google Fonts setup because its markup and JS toggle Tailwind classes at runtime; treat it as a self-contained unit template.
+- To add a unit: copy an existing unit folder under its level (e.g. `reading_explorer/level-3/unit-12b/index.html`), add a unit card to that level page following the Unit 12A card markup, update the hub card text/counts if the level becomes available, and register the new files in `sw.js` (precache list) and `version-registry.json` / `version-display.js` (`reading-explorer` component).
+
 ## Entry Points
 
 ### Run the Main App

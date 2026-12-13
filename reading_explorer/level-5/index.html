@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-component="reading-explorer">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="Reading Explorer Level 5 — units coming soon.">
+    <title>Level 5 | Reading Explorer</title>
+    <link rel="icon" type="image/svg+xml" href="../../static/imgs/icon.svg">
+    <link rel="apple-touch-icon" href="../../static/imgs/icon.svg">
+    <link rel="stylesheet" href="../reading-explorer.css">
+    <link rel="stylesheet" href="../../static/performance.css">
+</head>
+<body class="lv5">
+<div class="page">
+
+    <header class="topbar">
+        <a class="brand" href="../index.html">
+            <span class="brand-bar" aria-hidden="true"></span>
+            <div class="brand-text">
+                <p class="brand-eyebrow">Interactive Reading Books</p>
+                <p class="brand-name">Reading Explorer</p>
+            </div>
+        </a>
+        <div class="top-actions">
+            <a class="home-link" href="../../index.html">⌂ <span class="home-label">Phonics Hub</span></a>
+            <button class="icon-btn" type="button" onclick="toggleFullscreen()" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+        </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Reading Explorer</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">Level 5</span>
+    </nav>
+
+    <main>
+        <section class="level-hero">
+            <span class="hero-ghost-num" aria-hidden="true">5</span>
+            <p class="eyebrow">Reading Explorer · Book 5 of 5</p>
+            <h1>Level 5</h1>
+            <p class="hero-status">Coming soon. Interactive units for this level will be added here as they become ready.</p>
+            <ul class="hero-chips"><li>📚 No units yet</li><li>✨ Coming soon</li></ul>
+        </section>
+
+        <section aria-labelledby="units-heading">
+            <div class="units-head">
+                <h2 id="units-heading">Units</h2>
+                <span class="units-count">No units yet</span>
+            </div>
+                        <div class="empty-state">
+                <div class="empty-icon" aria-hidden="true">📚</div>
+                <h3>No units yet</h3>
+                <p>Interactive units for Level 5 will appear here as they are added. Try Level 3 in the meantime — Unit 12A: Defying Gravity is ready to read.</p>
+            </div>
+        </section>
+
+        <nav class="level-nav" aria-label="Browse levels">
+            <a href="../level-4/">← Level 4</a>
+            <a class="nav-all" href="../index.html">All levels</a>
+            <span class="is-disabled" aria-disabled="true">Level 5 →</span>
+        </nav>
+    </main>
+
+    <footer class="page-foot">Reading Explorer · Level 5 of 5</footer>
+</div>
+
+<script>
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(function () {});
+        } else {
+            document.exitFullscreen();
+        }
+    }
+</script>
+<script src="../../version-display.js"></script>
+</body>
+</html>

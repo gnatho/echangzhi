@@ -36,7 +36,8 @@
     "data-level-words":{"n":"Level Words Data","v":"1.0.0","d":"2026-05-07"},
     "data-grammar-ex":{"n":"Grammar Exercises Data","v":"1.0.0","d":"2026-05-07"},
     "data-students":{"n":"Student Roster","v":"1.0.1","d":"2026-05-07"},
-    "predictions-game":{"n":"Predictions","v":"1.0.0","d":"2026-12-12"}
+    "predictions-game":{"n":"Predictions","v":"1.0.0","d":"2026-12-12"},
+    "reading-explorer":{"n":"Reading Explorer","v":"1.0.0","d":"2026-12-13"}
   };
 
   function init() {
