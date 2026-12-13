@@ -1,5 +1,5 @@
 /* Phonics Game Service Worker — offline support */
-const VERSION = '1.3.11';
+const VERSION = '1.3.12';
 const PRECACHE = 'phonics-precache-' + VERSION;
 const RUNTIME  = 'phonics-runtime-' + VERSION;
 const AUDIO    = 'phonics-audio-' + VERSION;
@@ -62,6 +62,13 @@ const PRECACHE_URLS = [
   'games/predictions/index.html',
   'games/predictions/style.css',
   'games/predictions/game.js',
+  'games/do-that-story/index.html',
+  'games/do-that-story/images/panel-1.jpg',
+  'games/do-that-story/images/panel-2.jpg',
+  'games/do-that-story/images/panel-3.jpg',
+  'games/do-that-story/images/panel-4.jpg',
+  'games/do-that-story/images/panel-5.jpg',
+  'games/do-that-story/images/panel-6.jpg',
   'games/town/index.html',
   'games/town/town.js',
   'games/town/town.css',

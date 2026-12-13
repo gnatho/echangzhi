@@ -1,0 +1,2816 @@
+<!DOCTYPE html>
+<html lang="en" data-component="do-that-story">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Do That! Story Games</title>
+  <style>
+    @font-face {
+      font-family: 'CastleDown';
+      src: url('../../static/fonts/castledown.woff2') format('woff2');
+      font-display: swap;
+    }
+    :root {
+      --bg-sky: #eef8ff;
+      --bg-cream: #fffdf6;
+      --green-main: #2e9e44;
+      --green-dark: #1f7a31;
+      --green-light: #dcfce7;
+      --orange-main: #f97316;
+      --orange-dark: #c2410c;
+      --orange-light: #ffedd5;
+      --blue-main: #0ea5e9;
+      --blue-dark: #0369a1;
+      --blue-light: #e0f2fe;
+      --purple-main: #8b5cf6;
+      --purple-dark: #6d28d9;
+      --purple-light: #ede9fe;
+      --yellow-main: #facc15;
+      --yellow-dark: #ca8a04;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: 'CastleDown', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, #e0f2fe 0%, #fef9c3 55%, #dcfce7 100%);
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100dvh;
+      max-width: 1366px;
+      margin: 0 auto;
+      padding: 10px 16px 12px;
+      gap: 10px;
+    }
+
+    /* Top Header Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 3px solid #bae6fd;
+      border-bottom-width: 6px;
+      border-radius: var(--radius-lg);
+      padding: 8px 14px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--green-main);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.2rem;
+      padding: 6px 14px;
+      border-radius: 14px;
+      border-bottom: 4px solid var(--green-dark);
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid var(--border);
+      border-bottom: 5px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 9px 18px;
+      border-radius: 16px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:active {
+      transform: translateY(2px);
+    }
+
+    .tab-btn.active {
+      background: var(--orange-main);
+      border-color: var(--orange-dark);
+      color: #fff;
+    }
+
+    .tab-btn.active-blue {
+      background: var(--blue-main);
+      border-color: var(--blue-dark);
+      color: #fff;
+    }
+
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef9c3;
+      border: 2px solid #facc15;
+      border-bottom: 4px solid #eab308;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #854d0e;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border);
+      background: #fff;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease;
+    }
+
+    .icon-btn:active {
+      transform: translateY(2px);
+    }
+
+    .icon-btn.muted {
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+
+    /* Main Stage */
+    .stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-panel {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      gap: 14px;
+    }
+
+    .game-panel.active {
+      display: flex;
+    }
+
+    /* ==================== GAME 1: SENTENCE SCRAMBLE ==================== */
+    .scramble-layout {
+      display: grid;
+      grid-template-columns: 42% 1fr;
+      gap: 16px;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .card-box {
+      background: var(--card);
+      border: 3px solid #cbd5e1;
+      border-bottom-width: 6px;
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .picture-col {
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border-color: #86efac;
+    }
+
+    .level-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .level-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      background: var(--green-light);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .dots-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .level-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: #f1f5f9;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+
+    .level-dot.current {
+      border-color: var(--orange-dark);
+      background: var(--orange-main);
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    .level-dot.solved {
+      border-color: var(--green-dark);
+      background: var(--green-main);
+      color: #fff;
+    }
+
+    .picture-frame {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0;
+      background: #fefce8;
+      border: 3px dashed #fde047;
+      border-radius: var(--radius-md);
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .picture-frame img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.12));
+    }
+
+    .solved-stamp {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--green-main);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+      display: none;
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .solved-stamp.visible {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .picture-footer {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Right column of Game 1 */
+    .work-col {
+      justify-content: space-between;
+      gap: 12px;
+      border-color: #93c5fd;
+    }
+
+    .instruction-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .instruction-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .tray-box {
+      flex: 1;
+      min-height: 110px;
+      background: #f8fafc;
+      border: 3px dashed #94a3b8;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .tray-box.has-items {
+      border-style: solid;
+      border-color: var(--blue-main);
+      background: #f0f9ff;
+    }
+
+    .tray-box.correct {
+      border-color: var(--green-main);
+      background: var(--green-light);
+    }
+
+    .tray-box.wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+      animation: shake 0.4s ease;
+    }
+
+    .tray-placeholder {
+      color: var(--muted);
+      font-size: 1.15rem;
+      font-weight: 700;
+      width: 100%;
+      text-align: center;
+      margin: auto 0;
+    }
+
+    .bank-box {
+      min-height: 110px;
+      background: #fffbeb;
+      border: 3px solid #fde68a;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .word-tile {
+      font-family: inherit;
+      font-size: 1.35rem;
+      font-weight: 800;
+      padding: 10px 18px;
+      min-height: 52px;
+      border-radius: 14px;
+      border: 2px solid #f59e0b;
+      border-bottom: 5px solid #d97706;
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, background 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .word-tile:active {
+      transform: translateY(2px);
+    }
+
+    .word-tile.in-tray {
+      border-color: var(--blue-dark);
+      border-bottom-color: var(--blue-dark);
+      background: #ffffff;
+      color: var(--blue-dark);
+      animation: popIn 0.18s ease;
+    }
+
+    .word-tile.hinted {
+      background: #fef08a;
+      border-color: #ca8a04;
+    }
+
+    .feedback-bar {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border-radius: 12px;
+      padding: 4px 12px;
+      text-align: center;
+    }
+
+    .feedback-bar.ok {
+      background: var(--green-light);
+      color: var(--green-dark);
+    }
+
+    .feedback-bar.err {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 11px 18px;
+      min-height: 50px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      border-bottom-width: 5px;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      color: var(--ink);
+    }
+
+    .btn-hint {
+      background: #fef9c3;
+      border-color: #eab308;
+      color: #854d0e;
+    }
+
+    .btn-check {
+      background: var(--green-main);
+      border-color: var(--green-dark);
+      color: #fff;
+      font-size: 1.15rem;
+      padding: 11px 26px;
+    }
+
+    .btn-next {
+      background: var(--orange-main);
+      border-color: var(--orange-dark);
+      color: #fff;
+      font-size: 1.15rem;
+      padding: 11px 24px;
+    }
+
+    .btn-speak {
+      background: var(--purple-light);
+      border-color: var(--purple-main);
+      color: var(--purple-dark);
+    }
+
+    /* ==================== GAME 2: STORY MAKER ==================== */
+    .story-layout {
+      display: grid;
+      grid-template-columns: 45% 1fr;
+      gap: 16px;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .picker-col {
+      border-color: #fdba74;
+      gap: 10px;
+    }
+
+    .tts-btn {
+      height: 46px;
+      padding: 0 12px;
+      border-radius: 14px;
+      border: 2px solid var(--purple-main);
+      border-bottom: 4px solid var(--purple-dark);
+      background: var(--purple-light);
+      color: var(--purple-dark);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      transition: transform 0.1s ease;
+    }
+
+    .tts-btn:active {
+      transform: translateY(2px);
+    }
+
+    .tts-btn.off {
+      background: #f1f5f9;
+      border-color: var(--border);
+      border-bottom-color: #94a3b8;
+      color: var(--muted);
+    }
+
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .step-tab {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 8px 4px;
+      min-height: 48px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .step-tab.active {
+      background: var(--blue-main);
+      border-color: var(--blue-dark);
+      color: #fff;
+    }
+
+    .step-tab.done:not(.active) {
+      background: var(--green-light);
+      border-color: var(--green-main);
+      color: var(--green-dark);
+    }
+
+    .picker-prompt {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .choices-grid {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      align-content: start;
+      padding: 2px;
+    }
+
+    .choice-card {
+      font-family: inherit;
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-bottom-width: 6px;
+      border-radius: 18px;
+      padding: 8px 10px;
+      min-height: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .choice-card:active {
+      transform: translateY(2px);
+    }
+
+    .choice-card.selected {
+      background: #ffedd5;
+      border-color: var(--orange-main);
+      border-bottom-color: var(--orange-dark);
+    }
+
+    .choice-emoji {
+      font-size: 2.3rem;
+      line-height: 1.1;
+    }
+
+    .choice-label {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .choice-sub {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Right column of Game 2 */
+    .story-stage-col {
+      border-color: #a7f3d0;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .scene-banner {
+      position: relative;
+      height: 132px;
+      flex-shrink: 0;
+      border-radius: var(--radius-md);
+      border: 3px solid #bae6fd;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 10px 20px;
+      background: linear-gradient(180deg, #bae6fd 0%, #dcfce7 100%);
+      transition: background 0.4s ease;
+    }
+
+    .scene-banner.theme-beach {
+      background: linear-gradient(180deg, #7dd3fc 0%, #fef08a 75%, #fde047 100%);
+    }
+
+    .scene-banner.theme-zoo {
+      background: linear-gradient(180deg, #bae6fd 0%, #bbf7d0 100%);
+    }
+
+    .scene-banner.theme-park {
+      background: linear-gradient(180deg, #bae6fd 0%, #86efac 100%);
+    }
+
+    .scene-banner.theme-farm {
+      background: linear-gradient(180deg, #e0f2fe 0%, #fde68a 60%, #bef264 100%);
+    }
+
+    .scene-banner.theme-forest {
+      background: linear-gradient(180deg, #a7f3d0 0%, #6ee7b7 100%);
+    }
+
+    .scene-banner.theme-mountain {
+      background: linear-gradient(180deg, #bae6fd 0%, #e2e8f0 65%, #cbd5e1 100%);
+    }
+
+    .scene-banner.theme-lake {
+      background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 65%, #86efac 100%);
+    }
+
+    .scene-banner.theme-garden {
+      background: linear-gradient(180deg, #fef9c3 0%, #bbf7d0 65%, #86efac 100%);
+    }
+
+    .scene-banner.theme-desert {
+      background: linear-gradient(180deg, #fef08a 0%, #fdba74 70%, #f59e0b 100%);
+    }
+
+    .scene-banner.theme-jungle {
+      background: linear-gradient(180deg, #86efac 0%, #4ade80 60%, #22c55e 100%);
+    }
+
+    .scene-prop {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .scene-prop .prop-icon {
+      font-size: 3.1rem;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+    }
+
+    .scene-prop .prop-tag {
+      background: rgba(255,255,255,0.88);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .scene-prop.steal-anim {
+      transform: translateX(70px) scale(1.18) rotate(-8deg);
+    }
+
+    .scene-prop.food-taken {
+      transform: translateX(-60px) scale(0.85) rotate(15deg);
+    }
+
+    .speech-bubble {
+      flex: 1;
+      min-height: 0;
+      background: #fffdf6;
+      border: 3px solid var(--orange-main);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .story-line {
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.45;
+      padding: 6px 10px;
+      border-radius: 12px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .story-line.speaking {
+      background: #fef08a;
+      transform: scale(1.01);
+    }
+
+    .slot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-weight: 800;
+      border: 2px solid transparent;
+    }
+
+    .slot-place {
+      background: #dcfce7;
+      border-color: #4ade80;
+      color: #166534;
+    }
+
+    .slot-animal {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+      color: #075985;
+    }
+
+    .slot-where {
+      background: #f3e8ff;
+      border-color: #c084fc;
+      color: #6b21a8;
+    }
+
+    .slot-food {
+      background: #ffedd5;
+      border-color: #fb923c;
+      color: #9a3412;
+    }
+
+    .story-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Modal Overlay */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border: 4px solid var(--yellow-main);
+      border-radius: 28px;
+      padding: 26px 32px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-emoji {
+      font-size: 4rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin: 0 0 8px;
+    }
+
+    .modal-desc {
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin: 0 0 20px;
+      line-height: 1.4;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    /* Responsive fallback for smaller screens / portrait */
+    @media (max-width: 860px) {
+      .app-shell {
+        height: auto;
+        min-height: 100dvh;
+      }
+      .scramble-layout,
+      .story-layout {
+        grid-template-columns: 1fr;
+      }
+      .top-bar {
+        flex-wrap: wrap;
+      }
+      .brand-sub {
+        display: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../../static/performance.css">
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-badge">🚀 Do That!</div>
+        <div class="brand-sub">Super Minds 2 · Page 32</div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Games">
+        <button id="tab-scramble" class="tab-btn active" type="button">
+          🧩 Game 1: Unscramble
+        </button>
+        <button id="tab-story" class="tab-btn" type="button">
+          📖 Game 2: Story Maker
+        </button>
+      </nav>
+
+      <div class="status-group">
+        <a class="icon-btn" href="../index.html" title="Back to Games" aria-label="Back to Games" style="text-decoration:none">←</a>
+        <div class="score-pill" title="Total Points">
+          ⭐ <span id="total-score">0</span> pts
+        </div>
+        <button id="btn-tts-toggle" class="tts-btn" type="button" title="Read-Aloud TTS On/Off" aria-label="Toggle Text-to-Speech">
+          🗣️ TTS: ON
+        </button>
+        <button id="btn-sound-toggle" class="icon-btn" type="button" title="Sound Effects On/Off" aria-label="Toggle Sound">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="stage">
+      <!-- GAME 1: SENTENCE SCRAMBLE -->
+      <section id="panel-scramble" class="game-panel active">
+        <div class="scramble-layout">
+          <!-- Left: Picture & Progress -->
+          <div class="card-box picture-col">
+            <div class="level-header">
+              <span id="level-badge" class="level-title">Picture 1 of 6</span>
+              <div id="level-dots" class="dots-row"></div>
+            </div>
+
+            <div class="picture-frame">
+              <img id="scramble-img" src="" alt="Story picture" />
+              <div id="solved-stamp" class="solved-stamp">✅ Great!</div>
+            </div>
+
+            <div class="picture-footer">
+              <button id="btn-prev-pic" class="btn btn-secondary" type="button">⬅️ Prev</button>
+              <button id="btn-listen-sentence" class="btn btn-speak" type="button">🔊 Hear Sentence</button>
+              <button id="btn-next-pic" class="btn btn-secondary" type="button">Next ➡️</button>
+            </div>
+          </div>
+
+          <!-- Right: Word Tray & Word Bank -->
+          <div class="card-box work-col">
+            <div class="instruction-row">
+              <div class="instruction-text">Tap the words in order!</div>
+              <button id="btn-hint" class="btn btn-hint" type="button">💡 Hint</button>
+            </div>
+
+            <div id="answer-tray" class="tray-box" aria-label="Your sentence">
+              <div class="tray-placeholder">Tap words below to build the sentence here...</div>
+            </div>
+
+            <div id="word-bank" class="bank-box" aria-label="Word bank"></div>
+
+            <div id="scramble-feedback" class="feedback-bar"></div>
+
+            <div class="actions-row">
+              <button id="btn-clear-tray" class="btn btn-secondary" type="button">🔄 Clear</button>
+              <div style="display:flex; gap:10px;">
+                <button id="btn-check-sentence" class="btn btn-check" type="button" disabled>✅ Check!</button>
+                <button id="btn-next-round" class="btn btn-next" type="button" style="display:none;">Next Picture ➡️</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME 2: STORY MAKER -->
+      <section id="panel-story" class="game-panel">
+        <div class="story-layout">
+          <!-- Left: Tap Picker -->
+          <div class="card-box picker-col">
+            <div class="step-tabs">
+              <button id="step-btn-place" class="step-tab active" type="button">1. 🌍 Place</button>
+              <button id="step-btn-animal" class="step-tab" type="button">2. 🐾 Animal</button>
+              <button id="step-btn-where" class="step-tab" type="button">3. 📍 Where</button>
+              <button id="step-btn-food" class="step-tab" type="button">4. 🍔 Food</button>
+            </div>
+
+            <div class="picker-prompt">
+              <span id="picker-title">Choose a place!</span>
+              <button id="btn-random-story" class="btn btn-hint" type="button" style="min-height:42px; padding:6px 12px; font-size:0.95rem;">
+                🎲 Surprise Me!
+              </button>
+            </div>
+
+            <div id="choices-grid" class="choices-grid"></div>
+          </div>
+
+          <!-- Right: Illustrated Scene & Story -->
+          <div class="card-box story-stage-col">
+            <div id="scene-banner" class="scene-banner theme-park">
+              <div class="scene-prop">
+                <div id="scene-place-icon" class="prop-icon">🌳</div>
+                <div id="scene-place-name" class="prop-tag">the park</div>
+              </div>
+              <div id="scene-animal-prop" class="scene-prop">
+                <div id="scene-animal-icon" class="prop-icon">🦆</div>
+                <div id="scene-animal-name" class="prop-tag">duck</div>
+              </div>
+              <div id="scene-food-prop" class="scene-prop">
+                <div id="scene-food-icon" class="prop-icon">🍞</div>
+                <div id="scene-food-name" class="prop-tag">bread</div>
+              </div>
+            </div>
+
+            <div class="speech-bubble" id="story-bubble">
+              <div class="story-line" id="line-1"></div>
+              <div class="story-line" id="line-2"></div>
+              <div class="story-line" id="line-3"></div>
+              <div class="story-line" id="line-4"></div>
+            </div>
+
+            <div class="story-actions">
+              <button id="btn-read-story" class="btn btn-speak" type="button">🔊 Read Story</button>
+              <button id="btn-act-out" class="btn btn-next" type="button">🎬 Act It Out! (+5 pts)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Completion Modal -->
+  <div id="win-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-emoji">🏆</div>
+      <h2 class="modal-title">Awesome Job!</h2>
+      <p id="win-modal-text" class="modal-desc">You unscrambled all 6 story pictures!</p>
+      <div class="modal-btns">
+        <button id="btn-modal-replay" class="btn btn-secondary" type="button">🔄 Play Again</button>
+        <button id="btn-modal-story" class="btn btn-next" type="button">📖 Go to Story Maker!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== SOUND ENGINE (Web Audio API) ====================
+      let audioCtx = null;
+      let isMuted = false;
+
+      function ensureAudio() {
+        if (isMuted) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration, type = 'sine', delay = 0, vol = 0.16) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function sfxTap() {
+        playTone(540, 0.08, 'triangle', 0, 0.14);
+      }
+
+      function sfxRemove() {
+        playTone(360, 0.08, 'triangle', 0, 0.12);
+      }
+
+      function sfxSuccess() {
+        playTone(523.25, 0.14, 'triangle', 0, 0.18);
+        playTone(659.25, 0.14, 'triangle', 0.1, 0.18);
+        playTone(783.99, 0.16, 'triangle', 0.2, 0.18);
+        playTone(1046.5, 0.32, 'triangle', 0.3, 0.2);
+      }
+
+      function sfxWrong() {
+        playTone(260, 0.16, 'sawtooth', 0, 0.1);
+        playTone(210, 0.22, 'sawtooth', 0.13, 0.1);
+      }
+
+      function sfxFunny() {
+        playTone(440, 0.1, 'sine', 0, 0.15);
+        playTone(392, 0.1, 'sine', 0.1, 0.15);
+        playTone(587, 0.22, 'triangle', 0.2, 0.18);
+      }
+
+      // ==================== CONFETTI ====================
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const cCtx = confettiCanvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiAnimId = null;
+
+      function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeConfetti);
+      resizeConfetti();
+
+      function launchConfetti(count = 75) {
+        const colors = ['#2e9e44', '#f97316', '#0ea5e9', '#facc15', '#ec4899', '#8b5cf6'];
+        for (let i = 0; i < count; i++) {
+          confettiPieces.push({
+            x: Math.random() * confettiCanvas.width,
+            y: -20 - Math.random() * 80,
+            w: 8 + Math.random() * 8,
+            h: 8 + Math.random() * 8,
+            vx: (Math.random() - 0.5) * 6,
+            vy: 3 + Math.random() * 5,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.25,
+            color: colors[i % colors.length]
+          });
+        }
+        if (!confettiAnimId) {
+          animateConfetti();
+        }
+      }
+
+      function animateConfetti() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiPieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.12;
+          p.rot += p.vRot;
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.rot);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cCtx.restore();
+        });
+        confettiPieces = confettiPieces.filter((p) => p.y < confettiCanvas.height + 30);
+        if (confettiPieces.length > 0) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiAnimId = null;
+        }
+      }
+
+      // ==================== SPEECH SYNTHESIS ====================
+      let isTtsEnabled = true;
+
+      function speakText(text, onLineCallback) {
+        if (!isTtsEnabled || !('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.88;
+        utter.pitch = 1.05;
+        if (onLineCallback) utter.onend = onLineCallback;
+        window.speechSynthesis.speak(utter);
+      }
+
+      // ==================== SCORE STATE ====================
+      let totalScore = 0;
+      const totalScoreEl = document.getElementById('total-score');
+      function addScore(pts) {
+        totalScore += pts;
+        totalScoreEl.textContent = totalScore;
+      }
+
+      // ==================== NAVIGATION ====================
+      const tabScramble = document.getElementById('tab-scramble');
+      const tabStory = document.getElementById('tab-story');
+      const panelScramble = document.getElementById('panel-scramble');
+      const panelStory = document.getElementById('panel-story');
+      const btnSoundToggle = document.getElementById('btn-sound-toggle');
+
+      function switchGame(game) {
+        sfxTap();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (game === 'scramble') {
+          tabScramble.classList.add('active');
+          tabStory.classList.remove('active-blue');
+          panelScramble.classList.add('active');
+          panelStory.classList.remove('active');
+        } else {
+          tabScramble.classList.remove('active');
+          tabStory.classList.add('active-blue');
+          panelScramble.classList.remove('active');
+          panelStory.classList.add('active');
+        }
+      }
+
+      tabScramble.addEventListener('click', () => switchGame('scramble'));
+      tabStory.addEventListener('click', () => switchGame('story'));
+
+      const btnTtsToggle = document.getElementById('btn-tts-toggle');
+      btnTtsToggle.addEventListener('click', () => {
+        sfxTap();
+        isTtsEnabled = !isTtsEnabled;
+        btnTtsToggle.textContent = isTtsEnabled ? '🗣️ TTS: ON' : '🗣️ TTS: OFF';
+        btnTtsToggle.classList.toggle('off', !isTtsEnabled);
+        if (!isTtsEnabled && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          document.querySelectorAll('.story-line.speaking').forEach((el) => el.classList.remove('speaking'));
+        }
+      });
+
+      btnSoundToggle.addEventListener('click', () => {
+        isMuted = !isMuted;
+        btnSoundToggle.textContent = isMuted ? '🔇' : '🔊';
+        btnSoundToggle.classList.toggle('muted', isMuted);
+        if (!isMuted) sfxTap();
+      });
+
+      // ==================== GAME 1 DATA & LOGIC ====================
+      const SCRAMBLE_LEVELS = [
+        {
+          id: 'e',
+          img: 'images/panel-2.jpg',
+          words: ['You', 'are', 'at', 'the', 'zoo.', 'Look', 'around.']
+        },
+        {
+          id: 'd',
+          img: 'images/panel-4.jpg',
+          words: ['Watch', 'the', 'monkey', 'in', 'the', 'tree.']
+        },
+        {
+          id: 'c',
+          img: 'images/panel-1.jpg',
+          words: ["You're", 'hungry.', 'Peel', 'a', 'banana.']
+        },
+        {
+          id: 'f',
+          img: 'images/panel-6.jpg',
+          words: ['Eat', 'your', 'banana.']
+        },
+        {
+          id: 'b',
+          img: 'images/panel-3.jpg',
+          words: ['Hey,', "where's", 'the', 'banana?']
+        },
+        {
+          id: 'a',
+          img: 'images/panel-5.jpg',
+          words: ['Oh,', 'no!', 'The', 'monkey', 'has', 'it!']
+        }
+      ];
+
+      let currentIdx = 0;
+      const solvedSet = new Set();
+      let bankTiles = []; // { id, text, used }
+      let trayTiles = []; // array of tile ids
+      let roundCheckedCorrect = false;
+      let attemptsThisRound = 0;
+
+      const levelBadge = document.getElementById('level-badge');
+      const levelDots = document.getElementById('level-dots');
+      const scrambleImg = document.getElementById('scramble-img');
+      const solvedStamp = document.getElementById('solved-stamp');
+      const answerTray = document.getElementById('answer-tray');
+      const wordBank = document.getElementById('word-bank');
+      const scrambleFeedback = document.getElementById('scramble-feedback');
+      const btnCheck = document.getElementById('btn-check-sentence');
+      const btnNextRound = document.getElementById('btn-next-round');
+      const btnClearTray = document.getElementById('btn-clear-tray');
+      const btnHint = document.getElementById('btn-hint');
+      const btnPrevPic = document.getElementById('btn-prev-pic');
+      const btnNextPic = document.getElementById('btn-next-pic');
+      const btnListenSentence = document.getElementById('btn-listen-sentence');
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function loadScrambleLevel(idx) {
+        currentIdx = idx;
+        roundCheckedCorrect = false;
+        attemptsThisRound = 0;
+        const level = SCRAMBLE_LEVELS[idx];
+
+        let shuffled = shuffleArray(level.words.map((w, i) => ({ id: i, text: w, used: false })));
+        // Ensure it's actually scrambled if > 1 word
+        if (level.words.length > 1) {
+          let tries = 0;
+          while (shuffled.map((t) => t.text).join(' ') === level.words.join(' ') && tries < 10) {
+            shuffled = shuffleArray(shuffled);
+            tries++;
+          }
+        }
+        bankTiles = shuffled;
+        trayTiles = [];
+
+        scrambleImg.src = level.img;
+        scrambleFeedback.textContent = '';
+        scrambleFeedback.className = 'feedback-bar';
+        btnNextRound.style.display = 'none';
+        btnCheck.style.display = 'inline-flex';
+
+        renderScrambleUI();
+      }
+
+      function renderScrambleUI() {
+        const level = SCRAMBLE_LEVELS[currentIdx];
+        levelBadge.textContent = `Picture ${currentIdx + 1} of ${SCRAMBLE_LEVELS.length}`;
+        solvedStamp.classList.toggle('visible', solvedSet.has(currentIdx));
+
+        // Dots
+        levelDots.innerHTML = '';
+        SCRAMBLE_LEVELS.forEach((_, i) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'level-dot';
+          if (i === currentIdx) dot.classList.add('current');
+          if (solvedSet.has(i)) dot.classList.add('solved');
+          dot.textContent = solvedSet.has(i) ? '★' : String(i + 1);
+          dot.addEventListener('click', () => {
+            sfxTap();
+            loadScrambleLevel(i);
+          });
+          levelDots.appendChild(dot);
+        });
+
+        // Answer Tray
+        answerTray.innerHTML = '';
+        answerTray.classList.toggle('has-items', trayTiles.length > 0);
+        answerTray.classList.toggle('correct', roundCheckedCorrect);
+        if (trayTiles.length === 0) {
+          const ph = document.createElement('div');
+          ph.className = 'tray-placeholder';
+          ph.textContent = 'Tap words below to build the sentence here...';
+          answerTray.appendChild(ph);
+        } else {
+          trayTiles.forEach((tileId) => {
+            const tileObj = bankTiles.find((t) => t.id === tileId);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'word-tile in-tray';
+            btn.textContent = tileObj.text;
+            btn.disabled = roundCheckedCorrect;
+            btn.addEventListener('click', () => {
+              if (roundCheckedCorrect) return;
+              sfxRemove();
+              tileObj.used = false;
+              trayTiles = trayTiles.filter((id) => id !== tileId);
+              answerTray.classList.remove('wrong');
+              scrambleFeedback.textContent = '';
+              scrambleFeedback.className = 'feedback-bar';
+              renderScrambleUI();
+            });
+            answerTray.appendChild(btn);
+          });
+        }
+
+        // Word Bank
+        wordBank.innerHTML = '';
+        bankTiles.forEach((tileObj) => {
+          if (tileObj.used) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'word-tile';
+          btn.textContent = tileObj.text;
+          btn.addEventListener('click', () => {
+            if (roundCheckedCorrect) return;
+            sfxTap();
+            tileObj.used = true;
+            trayTiles.push(tileObj.id);
+            answerTray.classList.remove('wrong');
+            scrambleFeedback.textContent = '';
+            scrambleFeedback.className = 'feedback-bar';
+            renderScrambleUI();
+          });
+          wordBank.appendChild(btn);
+        });
+
+        btnCheck.disabled = trayTiles.length !== level.words.length || roundCheckedCorrect;
+        btnClearTray.disabled = trayTiles.length === 0 || roundCheckedCorrect;
+        btnHint.disabled = roundCheckedCorrect || trayTiles.length === level.words.length;
+      }
+
+      btnClearTray.addEventListener('click', () => {
+        if (roundCheckedCorrect) return;
+        sfxRemove();
+        bankTiles.forEach((t) => (t.used = false));
+        trayTiles = [];
+        answerTray.classList.remove('wrong');
+        scrambleFeedback.textContent = '';
+        scrambleFeedback.className = 'feedback-bar';
+        renderScrambleUI();
+      });
+
+      btnHint.addEventListener('click', () => {
+        if (roundCheckedCorrect) return;
+        const targetWords = SCRAMBLE_LEVELS[currentIdx].words;
+        // Find first position that doesn't match or is empty
+        let mismatchIdx = 0;
+        while (mismatchIdx < trayTiles.length) {
+          const placed = bankTiles.find((t) => t.id === trayTiles[mismatchIdx]);
+          if (placed.text !== targetWords[mismatchIdx]) break;
+          mismatchIdx++;
+        }
+        // Return mismatched tail back to bank
+        const toReturn = trayTiles.slice(mismatchIdx);
+        toReturn.forEach((id) => {
+          const obj = bankTiles.find((t) => t.id === id);
+          if (obj) obj.used = false;
+        });
+        trayTiles = trayTiles.slice(0, mismatchIdx);
+
+        // Place next correct word
+        if (mismatchIdx < targetWords.length) {
+          const neededWord = targetWords[mismatchIdx];
+          const matchObj = bankTiles.find((t) => !t.used && t.text === neededWord);
+          if (matchObj) {
+            sfxTap();
+            matchObj.used = true;
+            trayTiles.push(matchObj.id);
+          }
+        }
+        renderScrambleUI();
+      });
+
+      btnCheck.addEventListener('click', () => {
+        const targetSentence = SCRAMBLE_LEVELS[currentIdx].words.join(' ');
+        const userSentence = trayTiles
+          .map((id) => bankTiles.find((t) => t.id === id).text)
+          .join(' ');
+
+        if (userSentence === targetSentence) {
+          roundCheckedCorrect = true;
+          sfxSuccess();
+          launchConfetti(70);
+
+          let pts = 0;
+          if (!solvedSet.has(currentIdx)) {
+            pts = attemptsThisRound === 0 ? 10 : 5;
+            addScore(pts);
+            solvedSet.add(currentIdx);
+          }
+
+          scrambleFeedback.textContent = pts > 0
+            ? `🎉 Perfect! +${pts} points!`
+            : '🎉 Perfect! Well done!';
+          scrambleFeedback.className = 'feedback-bar ok';
+          btnCheck.style.display = 'none';
+          btnNextRound.style.display = 'inline-flex';
+          btnNextRound.textContent =
+            solvedSet.size === SCRAMBLE_LEVELS.length ? '🏆 Finish!' : 'Next Picture ➡️';
+
+          renderScrambleUI();
+          speakText(targetSentence);
+        } else {
+          attemptsThisRound++;
+          sfxWrong();
+          answerTray.classList.remove('wrong');
+          void answerTray.offsetWidth;
+          answerTray.classList.add('wrong');
+          scrambleFeedback.textContent = 'Almost! Tap a word to move it back and try again!';
+          scrambleFeedback.className = 'feedback-bar err';
+        }
+      });
+
+      function goToNextOrFinish() {
+        sfxTap();
+        if (solvedSet.size === SCRAMBLE_LEVELS.length) {
+          document.getElementById('win-modal-text').textContent =
+            `You unscrambled all 6 pictures! Your score is ${totalScore} points!`;
+          document.getElementById('win-modal').classList.add('open');
+          launchConfetti(100);
+          sfxSuccess();
+        } else {
+          const nextIdx = (currentIdx + 1) % SCRAMBLE_LEVELS.length;
+          loadScrambleLevel(nextIdx);
+        }
+      }
+
+      btnNextRound.addEventListener('click', goToNextOrFinish);
+      btnPrevPic.addEventListener('click', () => {
+        sfxTap();
+        loadScrambleLevel((currentIdx - 1 + SCRAMBLE_LEVELS.length) % SCRAMBLE_LEVELS.length);
+      });
+      btnNextPic.addEventListener('click', () => {
+        sfxTap();
+        loadScrambleLevel((currentIdx + 1) % SCRAMBLE_LEVELS.length);
+      });
+      btnListenSentence.addEventListener('click', () => {
+        sfxTap();
+        speakText(SCRAMBLE_LEVELS[currentIdx].words.join(' '));
+      });
+
+      // Modal Buttons
+      document.getElementById('btn-modal-replay').addEventListener('click', () => {
+        sfxTap();
+        document.getElementById('win-modal').classList.remove('open');
+        solvedSet.clear();
+        loadScrambleLevel(0);
+      });
+
+      document.getElementById('btn-modal-story').addEventListener('click', () => {
+        document.getElementById('win-modal').classList.remove('open');
+        switchGame('story');
+      });
+
+      // ==================== GAME 2 DATA & LOGIC ====================
+      const PLACES = [
+        {
+          id: 'park',
+          emoji: '🌳',
+          label: 'the park',
+          prep: 'in',
+          theme: 'theme-park',
+          animals: [
+            {
+              id: 'duck', emoji: '🦆', label: 'duck',
+              wheres: [
+                { label: 'in the pond', emoji: '💧' },
+                { label: 'by the pond', emoji: '🌿' },
+                { label: 'on the grass', emoji: '🌱' },
+                { label: 'under a tree', emoji: '🌳' }
+              ]
+            },
+            {
+              id: 'squirrel', emoji: '🐿️', label: 'squirrel',
+              wheres: [
+                { label: 'in the tree', emoji: '🌳' },
+                { label: 'on the grass', emoji: '🌱' },
+                { label: 'on the bench', emoji: '🪑' },
+                { label: 'by the bush', emoji: '🌿' }
+              ]
+            },
+            {
+              id: 'bird', emoji: '🐦', label: 'bird',
+              wheres: [
+                { label: 'in the tree', emoji: '🌳' },
+                { label: 'in the sky', emoji: '☁️' },
+                { label: 'on the bench', emoji: '🪑' },
+                { label: 'on the grass', emoji: '🌱' }
+              ]
+            },
+            {
+              id: 'dog', emoji: '🐶', label: 'dog',
+              wheres: [
+                { label: 'on the grass', emoji: '🌱' },
+                { label: 'by the tree', emoji: '🌳' },
+                { label: 'on the path', emoji: '🛤️' },
+                { label: 'by the bench', emoji: '🪑' }
+              ]
+            },
+            {
+              id: 'frog', emoji: '🐸', label: 'frog',
+              wheres: [
+                { label: 'in the pond', emoji: '💧' },
+                { label: 'by the pond', emoji: '🌿' },
+                { label: 'on a rock', emoji: '🪨' },
+                { label: 'in the grass', emoji: '🌱' }
+              ]
+            },
+            {
+              id: 'cat', emoji: '🐱', label: 'cat',
+              wheres: [
+                { label: 'on the bench', emoji: '🪑' },
+                { label: 'under a tree', emoji: '🌳' },
+                { label: 'on the grass', emoji: '🌱' },
+                { label: 'on the path', emoji: '🛤️' }
+              ]
+            },
+            {
+              id: 'butterfly', emoji: '🦋', label: 'butterfly',
+              wheres: [
+                { label: 'on a flower', emoji: '🌸' },
+                { label: 'in the sky', emoji: '☁️' },
+                { label: 'by the bush', emoji: '🌿' },
+                { label: 'in the grass', emoji: '🌱' }
+              ]
+            },
+            {
+              id: 'turtle', emoji: '🐢', label: 'turtle',
+              wheres: [
+                { label: 'in the pond', emoji: '💧' },
+                { label: 'on a rock', emoji: '🪨' },
+                { label: 'by the pond', emoji: '🌿' },
+                { label: 'in the grass', emoji: '🌱' }
+              ]
+            },
+            {
+              id: 'bee', emoji: '🐝', label: 'bee',
+              wheres: [
+                { label: 'on a flower', emoji: '🌸' },
+                { label: 'in the sky', emoji: '☁️' },
+                { label: 'by the bush', emoji: '🌿' },
+                { label: 'near the tree', emoji: '🌳' }
+              ]
+            },
+            {
+              id: 'rabbit', emoji: '🐰', label: 'rabbit',
+              wheres: [
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'by the bush', emoji: '🌿' },
+                { label: 'under a tree', emoji: '🌳' },
+                { label: 'on the path', emoji: '🛤️' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'zoo',
+          emoji: '🦁',
+          label: 'the zoo',
+          prep: 'at',
+          theme: 'theme-zoo',
+          animals: [
+            {
+              id: 'monkey', emoji: '🐒', label: 'monkey',
+              wheres: [
+                { label: 'in the tree', emoji: '🌳' },
+                { label: 'on the branch', emoji: '🌿' },
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'by the fence', emoji: '🚧' }
+              ]
+            },
+            {
+              id: 'lion', emoji: '🦁', label: 'lion',
+              wheres: [
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'by the tree', emoji: '🌳' },
+                { label: 'under the tree', emoji: '🌳' }
+              ]
+            },
+            {
+              id: 'elephant', emoji: '🐘', label: 'elephant',
+              wheres: [
+                { label: 'by the water', emoji: '💧' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'by the tree', emoji: '🌳' },
+                { label: 'on the path', emoji: '🛤️' }
+              ]
+            },
+            {
+              id: 'giraffe', emoji: '🦒', label: 'giraffe',
+              wheres: [
+                { label: 'by the tree', emoji: '🌳' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'by the fence', emoji: '🚧' },
+                { label: 'near the bush', emoji: '🌿' }
+              ]
+            },
+            {
+              id: 'penguin', emoji: '🐧', label: 'penguin',
+              wheres: [
+                { label: 'in the pool', emoji: '💦' },
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'on the ice', emoji: '🧊' },
+                { label: 'by the water', emoji: '💧' }
+              ]
+            },
+            {
+              id: 'parrot', emoji: '🦜', label: 'parrot',
+              wheres: [
+                { label: 'on the branch', emoji: '🌿' },
+                { label: 'in the tree', emoji: '🌳' },
+                { label: 'in the cage', emoji: '🪺' },
+                { label: 'on the rock', emoji: '🪨' }
+              ]
+            },
+            {
+              id: 'panda', emoji: '🐼', label: 'panda',
+              wheres: [
+                { label: 'in the tree', emoji: '🌳' },
+                { label: 'on the grass', emoji: '🌱' },
+                { label: 'by the bamboo', emoji: '🎋' },
+                { label: 'on the rock', emoji: '🪨' }
+              ]
+            },
+            {
+              id: 'tiger', emoji: '🐯', label: 'tiger',
+              wheres: [
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'by the water', emoji: '💧' },
+                { label: 'under a tree', emoji: '🌳' }
+              ]
+            },
+            {
+              id: 'zebra', emoji: '🦓', label: 'zebra',
+              wheres: [
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'by the fence', emoji: '🚧' },
+                { label: 'by the tree', emoji: '🌳' },
+                { label: 'on the path', emoji: '🛤️' }
+              ]
+            },
+            {
+              id: 'hippo', emoji: '🦛', label: 'hippo',
+              wheres: [
+                { label: 'in the water', emoji: '💧' },
+                { label: 'by the water', emoji: '💦' },
+                { label: 'in the mud', emoji: '🟤' },
+                { label: 'on the rock', emoji: '🪨' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'beach',
+          emoji: '🏖️',
+          label: 'the beach',
+          prep: 'at',
+          theme: 'theme-beach',
+          animals: [
+            {
+              id: 'crab', emoji: '🦀', label: 'crab',
+              wheres: [
+                { label: 'on the sand', emoji: '🏖️' },
+                { label: 'by the water', emoji: '🌊' },
+                { label: 'under a rock', emoji: '🪨' },
+                { label: 'near a shell', emoji: '🐚' }
+              ]
+            },
+            {
+              id: 'fish', emoji: '🐟', label: 'fish',
+              wheres: [
+                { label: 'in the ocean', emoji: '🌊' },
+                { label: 'in the water', emoji: '💧' },
+                { label: 'by the rock', emoji: '🪨' },
+                { label: 'near the boat', emoji: '⛵' }
+              ]
+            },
+            {
+              id: 'seagull', emoji: '🐦', label: 'seagull',
+              wheres: [
+                { label: 'in the sky', emoji: '☁️' },
+                { label: 'on the sand', emoji: '🏖️' },
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'by the water', emoji: '🌊' }
+              ]
+            },
+            {
+              id: 'turtle', emoji: '🐢', label: 'turtle',
+              wheres: [
+                { label: 'in the water', emoji: '💧' },
+                { label: 'on the sand', emoji: '🏖️' },
+                { label: 'in the ocean', emoji: '🌊' },
+                { label: 'by the rock', emoji: '🪨' }
+              ]
+            },
+            {
+              id: 'dolphin', emoji: '🐬', label: 'dolphin',
+              wheres: [
+                { label: 'in the ocean', emoji: '🌊' },
+                { label: 'in the water', emoji: '💧' },
+                { label: 'near the boat', emoji: '⛵' },
+                { label: 'under the wave', emoji: '🌊' }
+              ]
+            },
+            {
+              id: 'octopus', emoji: '🐙', label: 'octopus',
+              wheres: [
+                { label: 'in the ocean', emoji: '🌊' },
+                { label: 'in the water', emoji: '💧' },
+                { label: 'by the rock', emoji: '🪨' },
+                { label: 'under the wave', emoji: '🌊' }
+              ]
+            },
+            {
+              id: 'whale', emoji: '🐳', label: 'whale',
+              wheres: [
+                { label: 'in the ocean', emoji: '🌊' },
+                { label: 'in the water', emoji: '💧' },
+                { label: 'near the boat', emoji: '⛵' },
+                { label: 'under the wave', emoji: '🌊' }
+              ]
+            },
+            {
+              id: 'shark', emoji: '🦈', label: 'shark',
+              wheres: [
+                { label: 'in the ocean', emoji: '🌊' },
+                { label: 'in the water', emoji: '💧' },
+                { label: 'under the wave', emoji: '🌊' },
+                { label: 'near the boat', emoji: '⛵' }
+              ]
+            },
+            {
+              id: 'seal', emoji: '🦭', label: 'seal',
+              wheres: [
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'on the sand', emoji: '🏖️' },
+                { label: 'in the water', emoji: '💧' },
+                { label: 'by the ocean', emoji: '🌊' }
+              ]
+            },
+            {
+              id: 'shrimp', emoji: '🦐', label: 'shrimp',
+              wheres: [
+                { label: 'in the water', emoji: '💧' },
+                { label: 'in the ocean', emoji: '🌊' },
+                { label: 'by the rock', emoji: '🪨' },
+                { label: 'near a shell', emoji: '🐚' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'farm',
+          emoji: '🚜',
+          label: 'the farm',
+          prep: 'on',
+          theme: 'theme-farm',
+          animals: [
+            {
+              id: 'cow', emoji: '🐄', label: 'cow',
+              wheres: [
+                { label: 'on the grass', emoji: '🌱' },
+                { label: 'by the barn', emoji: '🏚️' },
+                { label: 'under a tree', emoji: '🌳' },
+                { label: 'by the fence', emoji: '🚧' }
+              ]
+            },
+            {
+              id: 'pig', emoji: '🐷', label: 'pig',
+              wheres: [
+                { label: 'in the mud', emoji: '🟤' },
+                { label: 'by the barn', emoji: '🏚️' },
+                { label: 'in the yard', emoji: '🏡' },
+                { label: 'by the fence', emoji: '🚧' }
+              ]
+            },
+            {
+              id: 'chicken', emoji: '🐔', label: 'chicken',
+              wheres: [
+                { label: 'in the yard', emoji: '🏡' },
+                { label: 'on the grass', emoji: '🌱' },
+                { label: 'by the barn', emoji: '🏚️' },
+                { label: 'on the fence', emoji: '🚧' }
+              ]
+            },
+            {
+              id: 'sheep', emoji: '🐑', label: 'sheep',
+              wheres: [
+                { label: 'on the hill', emoji: '⛰️' },
+                { label: 'on the grass', emoji: '🌱' },
+                { label: 'by the tree', emoji: '🌳' },
+                { label: 'by the fence', emoji: '🚧' }
+              ]
+            },
+            {
+              id: 'horse', emoji: '🐴', label: 'horse',
+              wheres: [
+                { label: 'by the barn', emoji: '🏚️' },
+                { label: 'on the grass', emoji: '🌱' },
+                { label: 'on the hill', emoji: '⛰️' },
+                { label: 'by the fence', emoji: '🚧' }
+              ]
+            },
+            {
+              id: 'goat', emoji: '🐐', label: 'goat',
+              wheres: [
+                { label: 'on the hill', emoji: '⛰️' },
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'by the fence', emoji: '🚧' },
+                { label: 'on the grass', emoji: '🌱' }
+              ]
+            },
+            {
+              id: 'duck', emoji: '🦆', label: 'duck',
+              wheres: [
+                { label: 'in the pond', emoji: '💧' },
+                { label: 'in the yard', emoji: '🏡' },
+                { label: 'by the barn', emoji: '🏚️' },
+                { label: 'on the grass', emoji: '🌱' }
+              ]
+            },
+            {
+              id: 'dog', emoji: '🐶', label: 'dog',
+              wheres: [
+                { label: 'by the barn', emoji: '🏚️' },
+                { label: 'in the yard', emoji: '🏡' },
+                { label: 'on the grass', emoji: '🌱' },
+                { label: 'by the fence', emoji: '🚧' }
+              ]
+            },
+            {
+              id: 'cat', emoji: '🐱', label: 'cat',
+              wheres: [
+                { label: 'by the barn', emoji: '🏚️' },
+                { label: 'on the fence', emoji: '🚧' },
+                { label: 'in the yard', emoji: '🏡' },
+                { label: 'on the grass', emoji: '🌱' }
+              ]
+            },
+            {
+              id: 'rabbit', emoji: '🐇', label: 'rabbit',
+              wheres: [
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'in the yard', emoji: '🏡' },
+                { label: 'by the fence', emoji: '🚧' },
+                { label: 'by the bush', emoji: '🌿' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'forest',
+          emoji: '🌲',
+          label: 'the forest',
+          prep: 'in',
+          theme: 'theme-forest',
+          animals: [
+            {
+              id: 'bear', emoji: '🐻', label: 'bear',
+              wheres: [
+                { label: 'by the river', emoji: '🏞️' },
+                { label: 'by the tree', emoji: '🌳' },
+                { label: 'near the cave', emoji: '🪨' },
+                { label: 'in the woods', emoji: '🌲' }
+              ]
+            },
+            {
+              id: 'fox', emoji: '🦊', label: 'fox',
+              wheres: [
+                { label: 'behind the bush', emoji: '🌿' },
+                { label: 'on the path', emoji: '🛤️' },
+                { label: 'by the tree', emoji: '🌳' },
+                { label: 'in the grass', emoji: '🌱' }
+              ]
+            },
+            {
+              id: 'owl', emoji: '🦉', label: 'owl',
+              wheres: [
+                { label: 'in the tree', emoji: '🌳' },
+                { label: 'on the branch', emoji: '🌿' },
+                { label: 'in the woods', emoji: '🌲' },
+                { label: 'in the sky', emoji: '🌙' }
+              ]
+            },
+            {
+              id: 'deer', emoji: '🦌', label: 'deer',
+              wheres: [
+                { label: 'in the woods', emoji: '🌲' },
+                { label: 'by the river', emoji: '🏞️' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'by the tree', emoji: '🌳' }
+              ]
+            },
+            {
+              id: 'rabbit', emoji: '🐰', label: 'rabbit',
+              wheres: [
+                { label: 'on the path', emoji: '🛤️' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'behind the bush', emoji: '🌿' },
+                { label: 'by the tree', emoji: '🌳' }
+              ]
+            },
+            {
+              id: 'wolf', emoji: '🐺', label: 'wolf',
+              wheres: [
+                { label: 'in the woods', emoji: '🌲' },
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'by the river', emoji: '🏞️' },
+                { label: 'behind the bush', emoji: '🌿' }
+              ]
+            },
+            {
+              id: 'squirrel', emoji: '🐿️', label: 'squirrel',
+              wheres: [
+                { label: 'in the tree', emoji: '🌳' },
+                { label: 'on the branch', emoji: '🌿' },
+                { label: 'on the path', emoji: '🛤️' },
+                { label: 'by the bush', emoji: '🌿' }
+              ]
+            },
+            {
+              id: 'hedgehog', emoji: '🦔', label: 'hedgehog',
+              wheres: [
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'under a tree', emoji: '🌳' },
+                { label: 'behind the bush', emoji: '🌿' },
+                { label: 'on the path', emoji: '🛤️' }
+              ]
+            },
+            {
+              id: 'frog', emoji: '🐸', label: 'frog',
+              wheres: [
+                { label: 'by the river', emoji: '🏞️' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'on a rock', emoji: '🪨' },
+                { label: 'by the water', emoji: '💧' }
+              ]
+            },
+            {
+              id: 'bird', emoji: '🐦', label: 'bird',
+              wheres: [
+                { label: 'in the tree', emoji: '🌳' },
+                { label: 'in the sky', emoji: '☁️' },
+                { label: 'on the branch', emoji: '🌿' },
+                { label: 'by the river', emoji: '🏞️' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'mountains',
+          emoji: '⛰️',
+          label: 'the mountains',
+          prep: 'in',
+          theme: 'theme-mountain',
+          animals: [
+            {
+              id: 'bear', emoji: '🐻', label: 'bear',
+              wheres: [
+                { label: 'near the cave', emoji: '🪨' },
+                { label: 'by the tree', emoji: '🌲' },
+                { label: 'on the path', emoji: '🛤️' },
+                { label: 'by the river', emoji: '🏞️' }
+              ]
+            },
+            {
+              id: 'eagle', emoji: '🦅', label: 'eagle',
+              wheres: [
+                { label: 'in the sky', emoji: '☁️' },
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'in the tree', emoji: '🌲' },
+                { label: 'on the cliff', emoji: '⛰️' }
+              ]
+            },
+            {
+              id: 'goat', emoji: '🐐', label: 'goat',
+              wheres: [
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'on the hill', emoji: '⛰️' },
+                { label: 'on the path', emoji: '🛤️' },
+                { label: 'in the grass', emoji: '🌱' }
+              ]
+            },
+            {
+              id: 'wolf', emoji: '🐺', label: 'wolf',
+              wheres: [
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'in the woods', emoji: '🌲' },
+                { label: 'in the snow', emoji: '❄️' },
+                { label: 'by the tree', emoji: '🌲' }
+              ]
+            },
+            {
+              id: 'fox', emoji: '🦊', label: 'fox',
+              wheres: [
+                { label: 'behind the rock', emoji: '🪨' },
+                { label: 'in the snow', emoji: '❄️' },
+                { label: 'on the path', emoji: '🛤️' },
+                { label: 'by the bush', emoji: '🌿' }
+              ]
+            },
+            {
+              id: 'deer', emoji: '🦌', label: 'deer',
+              wheres: [
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'by the tree', emoji: '🌲' },
+                { label: 'on the hill', emoji: '⛰️' },
+                { label: 'by the river', emoji: '🏞️' }
+              ]
+            },
+            {
+              id: 'owl', emoji: '🦉', label: 'owl',
+              wheres: [
+                { label: 'in the tree', emoji: '🌲' },
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'in the sky', emoji: '☁️' },
+                { label: 'on the branch', emoji: '🌿' }
+              ]
+            },
+            {
+              id: 'rabbit', emoji: '🐰', label: 'rabbit',
+              wheres: [
+                { label: 'in the snow', emoji: '❄️' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'behind the rock', emoji: '🪨' },
+                { label: 'on the path', emoji: '🛤️' }
+              ]
+            },
+            {
+              id: 'squirrel', emoji: '🐿️', label: 'squirrel',
+              wheres: [
+                { label: 'in the tree', emoji: '🌲' },
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'on the path', emoji: '🛤️' },
+                { label: 'by the bush', emoji: '🌿' }
+              ]
+            },
+            {
+              id: 'sheep', emoji: '🐑', label: 'sheep',
+              wheres: [
+                { label: 'on the hill', emoji: '⛰️' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'on the path', emoji: '🛤️' },
+                { label: 'by the rock', emoji: '🪨' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'lake',
+          emoji: '🏞️',
+          label: 'the lake',
+          prep: 'at',
+          theme: 'theme-lake',
+          animals: [
+            {
+              id: 'duck', emoji: '🦆', label: 'duck',
+              wheres: [
+                { label: 'in the water', emoji: '💧' },
+                { label: 'by the lake', emoji: '🏞️' },
+                { label: 'on the grass', emoji: '🌱' },
+                { label: 'near the boat', emoji: '⛵' }
+              ]
+            },
+            {
+              id: 'frog', emoji: '🐸', label: 'frog',
+              wheres: [
+                { label: 'on a rock', emoji: '🪨' },
+                { label: 'in the water', emoji: '💧' },
+                { label: 'on a leaf', emoji: '🍃' },
+                { label: 'in the grass', emoji: '🌱' }
+              ]
+            },
+            {
+              id: 'fish', emoji: '🐟', label: 'fish',
+              wheres: [
+                { label: 'in the lake', emoji: '🏞️' },
+                { label: 'in the water', emoji: '💧' },
+                { label: 'near the boat', emoji: '⛵' },
+                { label: 'by the rock', emoji: '🪨' }
+              ]
+            },
+            {
+              id: 'turtle', emoji: '🐢', label: 'turtle',
+              wheres: [
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'in the water', emoji: '💧' },
+                { label: 'by the lake', emoji: '🏞️' },
+                { label: 'in the mud', emoji: '🟤' }
+              ]
+            },
+            {
+              id: 'swan', emoji: '🦢', label: 'swan',
+              wheres: [
+                { label: 'in the lake', emoji: '🏞️' },
+                { label: 'in the water', emoji: '💧' },
+                { label: 'by the grass', emoji: '🌱' },
+                { label: 'near the boat', emoji: '⛵' }
+              ]
+            },
+            {
+              id: 'beaver', emoji: '🦫', label: 'beaver',
+              wheres: [
+                { label: 'in the water', emoji: '💧' },
+                { label: 'by the tree', emoji: '🌳' },
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'by the lake', emoji: '🏞️' }
+              ]
+            },
+            {
+              id: 'otter', emoji: '🦦', label: 'otter',
+              wheres: [
+                { label: 'in the water', emoji: '💧' },
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'in the lake', emoji: '🏞️' },
+                { label: 'by the grass', emoji: '🌱' }
+              ]
+            },
+            {
+              id: 'bird', emoji: '🐦', label: 'bird',
+              wheres: [
+                { label: 'in the sky', emoji: '☁️' },
+                { label: 'in the tree', emoji: '🌳' },
+                { label: 'on the boat', emoji: '⛵' },
+                { label: 'by the water', emoji: '💧' }
+              ]
+            },
+            {
+              id: 'crab', emoji: '🦀', label: 'crab',
+              wheres: [
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'by the water', emoji: '💧' },
+                { label: 'in the mud', emoji: '🟤' },
+                { label: 'on the sand', emoji: '🏖️' }
+              ]
+            },
+            {
+              id: 'butterfly', emoji: '🦋', label: 'butterfly',
+              wheres: [
+                { label: 'on a flower', emoji: '🌸' },
+                { label: 'in the sky', emoji: '☁️' },
+                { label: 'by the lake', emoji: '🏞️' },
+                { label: 'in the grass', emoji: '🌱' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'garden',
+          emoji: '🌻',
+          label: 'the garden',
+          prep: 'in',
+          theme: 'theme-garden',
+          animals: [
+            {
+              id: 'butterfly', emoji: '🦋', label: 'butterfly',
+              wheres: [
+                { label: 'on a flower', emoji: '🌸' },
+                { label: 'in the sky', emoji: '☁️' },
+                { label: 'by the bush', emoji: '🌿' },
+                { label: 'in the grass', emoji: '🌱' }
+              ]
+            },
+            {
+              id: 'bee', emoji: '🐝', label: 'bee',
+              wheres: [
+                { label: 'on a flower', emoji: '🌻' },
+                { label: 'in the sky', emoji: '☁️' },
+                { label: 'by the bush', emoji: '🌿' },
+                { label: 'near the tree', emoji: '🌳' }
+              ]
+            },
+            {
+              id: 'ladybug', emoji: '🐞', label: 'ladybug',
+              wheres: [
+                { label: 'on a leaf', emoji: '🍃' },
+                { label: 'on a flower', emoji: '🌸' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'by the bush', emoji: '🌿' }
+              ]
+            },
+            {
+              id: 'snail', emoji: '🐌', label: 'snail',
+              wheres: [
+                { label: 'on a leaf', emoji: '🍃' },
+                { label: 'on a rock', emoji: '🪨' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'by the flower', emoji: '🌻' }
+              ]
+            },
+            {
+              id: 'worm', emoji: '🪱', label: 'worm',
+              wheres: [
+                { label: 'in the mud', emoji: '🟤' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'under a rock', emoji: '🪨' },
+                { label: 'by the flower', emoji: '🌸' }
+              ]
+            },
+            {
+              id: 'bird', emoji: '🐦', label: 'bird',
+              wheres: [
+                { label: 'in the tree', emoji: '🌳' },
+                { label: 'on the fence', emoji: '🚧' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'by the bush', emoji: '🌿' }
+              ]
+            },
+            {
+              id: 'frog', emoji: '🐸', label: 'frog',
+              wheres: [
+                { label: 'in the pond', emoji: '💧' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'on a rock', emoji: '🪨' },
+                { label: 'under a leaf', emoji: '🍃' }
+              ]
+            },
+            {
+              id: 'cat', emoji: '🐱', label: 'cat',
+              wheres: [
+                { label: 'on the fence', emoji: '🚧' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'under a tree', emoji: '🌳' },
+                { label: 'by the flower', emoji: '🌻' }
+              ]
+            },
+            {
+              id: 'rabbit', emoji: '🐰', label: 'rabbit',
+              wheres: [
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'behind the bush', emoji: '🌿' },
+                { label: 'by the flower', emoji: '🌸' },
+                { label: 'under a tree', emoji: '🌳' }
+              ]
+            },
+            {
+              id: 'ant', emoji: '🐜', label: 'ant',
+              wheres: [
+                { label: 'on the path', emoji: '🛤️' },
+                { label: 'on a leaf', emoji: '🍃' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'under a rock', emoji: '🪨' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'desert',
+          emoji: '🏜️',
+          label: 'the desert',
+          prep: 'in',
+          theme: 'theme-desert',
+          animals: [
+            {
+              id: 'camel', emoji: '🐪', label: 'camel',
+              wheres: [
+                { label: 'on the sand', emoji: '🏜️' },
+                { label: 'by the cactus', emoji: '🌵' },
+                { label: 'on the hill', emoji: '⛰️' },
+                { label: 'by the rock', emoji: '🪨' }
+              ]
+            },
+            {
+              id: 'snake', emoji: '🐍', label: 'snake',
+              wheres: [
+                { label: 'on the sand', emoji: '🏜️' },
+                { label: 'under a rock', emoji: '🪨' },
+                { label: 'by the cactus', emoji: '🌵' },
+                { label: 'behind the bush', emoji: '🌿' }
+              ]
+            },
+            {
+              id: 'lizard', emoji: '🦎', label: 'lizard',
+              wheres: [
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'on the sand', emoji: '🏜️' },
+                { label: 'by the cactus', emoji: '🌵' },
+                { label: 'under a rock', emoji: '🪨' }
+              ]
+            },
+            {
+              id: 'scorpion', emoji: '🦂', label: 'scorpion',
+              wheres: [
+                { label: 'under a rock', emoji: '🪨' },
+                { label: 'on the sand', emoji: '🏜️' },
+                { label: 'by the cactus', emoji: '🌵' },
+                { label: 'behind the bush', emoji: '🌿' }
+              ]
+            },
+            {
+              id: 'fox', emoji: '🦊', label: 'fox',
+              wheres: [
+                { label: 'on the sand', emoji: '🏜️' },
+                { label: 'behind the rock', emoji: '🪨' },
+                { label: 'by the cactus', emoji: '🌵' },
+                { label: 'on the hill', emoji: '⛰️' }
+              ]
+            },
+            {
+              id: 'owl', emoji: '🦉', label: 'owl',
+              wheres: [
+                { label: 'on the cactus', emoji: '🌵' },
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'in the sky', emoji: '🌙' },
+                { label: 'by the bush', emoji: '🌿' }
+              ]
+            },
+            {
+              id: 'eagle', emoji: '🦅', label: 'eagle',
+              wheres: [
+                { label: 'in the sky', emoji: '☁️' },
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'on the cactus', emoji: '🌵' },
+                { label: 'on the hill', emoji: '⛰️' }
+              ]
+            },
+            {
+              id: 'mouse', emoji: '🐭', label: 'mouse',
+              wheres: [
+                { label: 'under a rock', emoji: '🪨' },
+                { label: 'on the sand', emoji: '🏜️' },
+                { label: 'by the cactus', emoji: '🌵' },
+                { label: 'behind the bush', emoji: '🌿' }
+              ]
+            },
+            {
+              id: 'rabbit', emoji: '🐰', label: 'rabbit',
+              wheres: [
+                { label: 'behind the bush', emoji: '🌿' },
+                { label: 'on the sand', emoji: '🏜️' },
+                { label: 'by the rock', emoji: '🪨' },
+                { label: 'by the cactus', emoji: '🌵' }
+              ]
+            },
+            {
+              id: 'turtle', emoji: '🐢', label: 'turtle',
+              wheres: [
+                { label: 'on the sand', emoji: '🏜️' },
+                { label: 'under a rock', emoji: '🪨' },
+                { label: 'by the cactus', emoji: '🌵' },
+                { label: 'behind the bush', emoji: '🌿' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'jungle',
+          emoji: '🌴',
+          label: 'the jungle',
+          prep: 'in',
+          theme: 'theme-jungle',
+          animals: [
+            {
+              id: 'monkey', emoji: '🐒', label: 'monkey',
+              wheres: [
+                { label: 'in the tree', emoji: '🌴' },
+                { label: 'on the branch', emoji: '🌿' },
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'by the river', emoji: '🏞️' }
+              ]
+            },
+            {
+              id: 'parrot', emoji: '🦜', label: 'parrot',
+              wheres: [
+                { label: 'in the tree', emoji: '🌴' },
+                { label: 'on the branch', emoji: '🌿' },
+                { label: 'in the sky', emoji: '☁️' },
+                { label: 'by the river', emoji: '🏞️' }
+              ]
+            },
+            {
+              id: 'tiger', emoji: '🐯', label: 'tiger',
+              wheres: [
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'behind the bush', emoji: '🌿' },
+                { label: 'by the river', emoji: '🏞️' },
+                { label: 'under a tree', emoji: '🌴' }
+              ]
+            },
+            {
+              id: 'elephant', emoji: '🐘', label: 'elephant',
+              wheres: [
+                { label: 'by the river', emoji: '🏞️' },
+                { label: 'in the water', emoji: '💧' },
+                { label: 'by the tree', emoji: '🌴' },
+                { label: 'in the grass', emoji: '🌱' }
+              ]
+            },
+            {
+              id: 'snake', emoji: '🐍', label: 'snake',
+              wheres: [
+                { label: 'in the tree', emoji: '🌴' },
+                { label: 'on the branch', emoji: '🌿' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'on a rock', emoji: '🪨' }
+              ]
+            },
+            {
+              id: 'frog', emoji: '🐸', label: 'frog',
+              wheres: [
+                { label: 'on a leaf', emoji: '🍃' },
+                { label: 'by the river', emoji: '🏞️' },
+                { label: 'in the tree', emoji: '🌴' },
+                { label: 'on a rock', emoji: '🪨' }
+              ]
+            },
+            {
+              id: 'crocodile', emoji: '🐊', label: 'crocodile',
+              wheres: [
+                { label: 'in the river', emoji: '🏞️' },
+                { label: 'in the water', emoji: '💧' },
+                { label: 'in the mud', emoji: '🟤' },
+                { label: 'on the rock', emoji: '🪨' }
+              ]
+            },
+            {
+              id: 'gorilla', emoji: '🦍', label: 'gorilla',
+              wheres: [
+                { label: 'under a tree', emoji: '🌴' },
+                { label: 'on the rock', emoji: '🪨' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'by the bush', emoji: '🌿' }
+              ]
+            },
+            {
+              id: 'leopard', emoji: '🐆', label: 'leopard',
+              wheres: [
+                { label: 'in the tree', emoji: '🌴' },
+                { label: 'on the branch', emoji: '🌿' },
+                { label: 'in the grass', emoji: '🌱' },
+                { label: 'on the rock', emoji: '🪨' }
+              ]
+            },
+            {
+              id: 'butterfly', emoji: '🦋', label: 'butterfly',
+              wheres: [
+                { label: 'on a flower', emoji: '🌺' },
+                { label: 'in the sky', emoji: '☁️' },
+                { label: 'on a leaf', emoji: '🍃' },
+                { label: 'by the river', emoji: '🏞️' }
+              ]
+            }
+          ]
+        }
+      ];
+
+      const FOODS = [
+        { id: 'ice_cream', emoji: '🍦', label: 'ice cream', det: 'some' },
+        { id: 'hot_dog', emoji: '🌭', label: 'hot dog', det: 'a' },
+        { id: 'hamburger', emoji: '🍔', label: 'hamburger', det: 'a' },
+        { id: 'apple', emoji: '🍎', label: 'apple', det: 'an' },
+        { id: 'pear', emoji: '🍐', label: 'pear', det: 'a' },
+        { id: 'bread', emoji: '🍞', label: 'bread', det: 'some' },
+        { id: 'pizza', emoji: '🍕', label: 'pizza', det: 'some' },
+        { id: 'banana', emoji: '🍌', label: 'banana', det: 'a' }
+      ];
+
+      let storyStep = 'place'; // 'place' | 'animal' | 'where' | 'food'
+      let selectedPlace = PLACES[0];
+      let selectedAnimal = PLACES[0].animals[0];
+      let selectedWhere = PLACES[0].animals[0].wheres[0];
+      let selectedFood = FOODS[5]; // bread
+
+      const stepBtnPlace = document.getElementById('step-btn-place');
+      const stepBtnAnimal = document.getElementById('step-btn-animal');
+      const stepBtnWhere = document.getElementById('step-btn-where');
+      const stepBtnFood = document.getElementById('step-btn-food');
+      const pickerTitle = document.getElementById('picker-title');
+      const choicesGrid = document.getElementById('choices-grid');
+      const btnRandomStory = document.getElementById('btn-random-story');
+
+      const sceneBanner = document.getElementById('scene-banner');
+      const scenePlaceIcon = document.getElementById('scene-place-icon');
+      const scenePlaceName = document.getElementById('scene-place-name');
+      const sceneAnimalIcon = document.getElementById('scene-animal-icon');
+      const sceneAnimalName = document.getElementById('scene-animal-name');
+      const sceneFoodIcon = document.getElementById('scene-food-icon');
+      const sceneFoodName = document.getElementById('scene-food-name');
+      const sceneAnimalProp = document.getElementById('scene-animal-prop');
+      const sceneFoodProp = document.getElementById('scene-food-prop');
+
+      const line1 = document.getElementById('line-1');
+      const line2 = document.getElementById('line-2');
+      const line3 = document.getElementById('line-3');
+      const line4 = document.getElementById('line-4');
+
+      const btnReadStory = document.getElementById('btn-read-story');
+      const btnActOut = document.getElementById('btn-act-out');
+
+      function setStoryStep(step) {
+        storyStep = step;
+        stepBtnPlace.classList.toggle('active', step === 'place');
+        stepBtnAnimal.classList.toggle('active', step === 'animal');
+        stepBtnWhere.classList.toggle('active', step === 'where');
+        stepBtnFood.classList.toggle('active', step === 'food');
+        renderPickerChoices();
+      }
+
+      stepBtnPlace.addEventListener('click', () => { sfxTap(); setStoryStep('place'); });
+      stepBtnAnimal.addEventListener('click', () => { sfxTap(); setStoryStep('animal'); });
+      stepBtnWhere.addEventListener('click', () => { sfxTap(); setStoryStep('where'); });
+      stepBtnFood.addEventListener('click', () => { sfxTap(); setStoryStep('food'); });
+
+      function renderPickerChoices() {
+        choicesGrid.innerHTML = '';
+        if (storyStep === 'place') {
+          pickerTitle.textContent = '1. Where are you?';
+          PLACES.forEach((p) => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'choice-card' + (p.id === selectedPlace.id ? ' selected' : '');
+            card.innerHTML = `
+              <span class="choice-emoji">${p.emoji}</span>
+              <span class="choice-label">${p.label}</span>
+            `;
+            card.addEventListener('click', () => {
+              sfxTap();
+              selectedPlace = p;
+              selectedAnimal = p.animals[0];
+              selectedWhere = selectedAnimal.wheres[0];
+              stepBtnPlace.classList.add('done');
+              renderStoryStage();
+              setStoryStep('animal');
+            });
+            choicesGrid.appendChild(card);
+          });
+        } else if (storyStep === 'animal') {
+          pickerTitle.textContent = `2. Pick an animal in ${selectedPlace.label}!`;
+          selectedPlace.animals.forEach((a) => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'choice-card' + (a.id === selectedAnimal.id ? ' selected' : '');
+            card.innerHTML = `
+              <span class="choice-emoji">${a.emoji}</span>
+              <span class="choice-label">${a.label}</span>
+            `;
+            card.addEventListener('click', () => {
+              sfxTap();
+              selectedAnimal = a;
+              selectedWhere = a.wheres[0];
+              stepBtnAnimal.classList.add('done');
+              renderStoryStage();
+              setStoryStep('where');
+            });
+            choicesGrid.appendChild(card);
+          });
+        } else if (storyStep === 'where') {
+          pickerTitle.textContent = `3. Where is the ${selectedAnimal.label}?`;
+          selectedAnimal.wheres.forEach((w) => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'choice-card' + (w.label === selectedWhere.label ? ' selected' : '');
+            card.innerHTML = `
+              <span class="choice-emoji">${w.emoji}</span>
+              <span class="choice-label">${w.label}</span>
+            `;
+            card.addEventListener('click', () => {
+              sfxTap();
+              selectedWhere = w;
+              stepBtnWhere.classList.add('done');
+              renderStoryStage();
+              setStoryStep('food');
+            });
+            choicesGrid.appendChild(card);
+          });
+        } else {
+          pickerTitle.textContent = '4. Pick your food!';
+          FOODS.forEach((f) => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'choice-card' + (f.id === selectedFood.id ? ' selected' : '');
+            card.innerHTML = `
+              <span class="choice-emoji">${f.emoji}</span>
+              <span class="choice-label">${f.label}</span>
+            `;
+            card.addEventListener('click', () => {
+              sfxTap();
+              selectedFood = f;
+              stepBtnFood.classList.add('done');
+              renderStoryStage();
+              renderPickerChoices();
+            });
+            choicesGrid.appendChild(card);
+          });
+        }
+      }
+
+      function getStoryLinesPlain() {
+        return [
+          `You are ${selectedPlace.prep} ${selectedPlace.label}. Look around.`,
+          `There's a ${selectedAnimal.label} ${selectedWhere.label}.`,
+          `You're hungry. Eat ${selectedFood.det} ${selectedFood.label}.`,
+          `Oh, no! The ${selectedAnimal.label} has it!`
+        ];
+      }
+
+      function renderStoryStage() {
+        sceneBanner.className = 'scene-banner ' + selectedPlace.theme;
+        scenePlaceIcon.textContent = selectedPlace.emoji;
+        scenePlaceName.textContent = selectedPlace.label;
+        sceneAnimalIcon.textContent = selectedAnimal.emoji;
+        sceneAnimalName.textContent = `${selectedAnimal.label} (${selectedWhere.label})`;
+        sceneFoodIcon.textContent = selectedFood.emoji;
+        sceneFoodName.textContent = selectedFood.label;
+
+        sceneAnimalProp.classList.remove('steal-anim');
+        sceneFoodProp.classList.remove('food-taken');
+
+        line1.innerHTML = `You are ${selectedPlace.prep} <span class="slot-pill slot-place">${selectedPlace.emoji} ${selectedPlace.label}</span>. Look around.`;
+        line2.innerHTML = `There's a <span class="slot-pill slot-animal">${selectedAnimal.emoji} ${selectedAnimal.label}</span> <span class="slot-pill slot-where">${selectedWhere.emoji} ${selectedWhere.label}</span>.`;
+        line3.innerHTML = `You're hungry. Eat ${selectedFood.det} <span class="slot-pill slot-food">${selectedFood.emoji} ${selectedFood.label}</span>.`;
+        line4.innerHTML = `Oh, no! The <span class="slot-pill slot-animal">${selectedAnimal.emoji} ${selectedAnimal.label}</span> has it!`;
+      }
+
+      btnRandomStory.addEventListener('click', () => {
+        sfxFunny();
+        selectedPlace = PLACES[Math.floor(Math.random() * PLACES.length)];
+        selectedAnimal = selectedPlace.animals[Math.floor(Math.random() * selectedPlace.animals.length)];
+        selectedWhere = selectedAnimal.wheres[Math.floor(Math.random() * selectedAnimal.wheres.length)];
+        selectedFood = FOODS[Math.floor(Math.random() * FOODS.length)];
+        stepBtnPlace.classList.add('done');
+        stepBtnAnimal.classList.add('done');
+        stepBtnWhere.classList.add('done');
+        stepBtnFood.classList.add('done');
+        renderStoryStage();
+        renderPickerChoices();
+      });
+
+      function readStoryAloud() {
+        if (!isTtsEnabled || !('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const lines = getStoryLinesPlain();
+        const lineEls = [line1, line2, line3, line4];
+        let i = 0;
+
+        function nextLine() {
+          lineEls.forEach((el) => el.classList.remove('speaking'));
+          if (!isTtsEnabled || i >= lines.length) return;
+          lineEls[i].classList.add('speaking');
+          const u = new SpeechSynthesisUtterance(lines[i]);
+          u.lang = 'en-US';
+          u.rate = 0.88;
+          u.pitch = 1.05;
+          u.onend = () => {
+            i++;
+            nextLine();
+          };
+          window.speechSynthesis.speak(u);
+        }
+        nextLine();
+      }
+
+      btnReadStory.addEventListener('click', () => {
+        sfxTap();
+        readStoryAloud();
+      });
+
+      btnActOut.addEventListener('click', () => {
+        sfxFunny();
+        sceneAnimalProp.classList.remove('steal-anim');
+        sceneFoodProp.classList.remove('food-taken');
+        void sceneAnimalProp.offsetWidth;
+        sceneAnimalProp.classList.add('steal-anim');
+        sceneFoodProp.classList.add('food-taken');
+        launchConfetti(45);
+        addScore(5);
+        readStoryAloud();
+      });
+
+      // ==================== INIT ====================
+      loadScrambleLevel(0);
+      renderStoryStage();
+      renderPickerChoices();
+    })();
+  </script>
+  <script src="../../version-display.js"></script>
+</body>
+</html>

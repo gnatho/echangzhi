@@ -142,6 +142,151 @@
             background: linear-gradient(135deg, #f7971e 0%, #e94e77 100%);
         }
 
+        .btn-books {
+            background: linear-gradient(135deg, #c0392b 0%, #e67e22 100%);
+        }
+
+        /* Books (Super Minds Starter, 1-6) */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: clamp(8px, 2vmin, 20px);
+            width: 100%;
+            max-width: 100%;
+            flex: 1;
+            min-height: 0;
+            align-content: center;
+        }
+
+        @media (max-width: 700px) {
+            .book-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 499px) {
+            .book-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+        }
+
+        .book-tile {
+            border: none;
+            border-radius: 20px;
+            padding: 16px 10px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #c0392b 0%, #e67e22 100%);
+            text-align: center;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(4px, 1vh, 10px);
+            font-family: inherit;
+        }
+
+        .book-tile:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+
+        .book-tile:active {
+            transform: scale(0.93);
+        }
+
+        .book-tile .book-emoji {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            line-height: 1;
+        }
+
+        .book-tile .book-name {
+            font-size: clamp(1rem, 2.4vw, 1.6rem);
+        }
+
+        .book-tile .book-meta {
+            font-size: clamp(0.7rem, 1.4vw, 1rem);
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Games inside a book: only real games are listed (no placeholder units/pages) */
+        .book-games-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(10px, 2.5vmin, 25px);
+            width: 100%;
+            max-width: 100%;
+            flex: 1;
+            min-height: 0;
+            align-content: center;
+        }
+
+        @media (max-width: 499px) {
+            .book-games-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+
+        .book-game-tile {
+            border: none;
+            text-decoration: none;
+            border-radius: 20px;
+            padding: 25px 15px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            text-align: center;
+            aspect-ratio: 16/9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(4px, 1vh, 10px);
+            font-family: inherit;
+        }
+
+        .book-game-tile:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+
+        .book-game-tile:active {
+            transform: scale(0.95);
+        }
+
+        .book-game-tile .book-game-emoji {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            line-height: 1;
+        }
+
+        .book-game-tile .book-game-name {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+        }
+
+        .book-game-tile .book-game-note {
+            font-size: clamp(0.75rem, 1.6vw, 1.1rem);
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .books-empty {
+            width: 100%;
+            text-align: center;
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            opacity: 0.9;
+            padding: 20px;
+        }
+
         @media (max-width: 499px) {
             .gateway-btn {
                 flex: 1 1 45%;
@@ -635,6 +780,11 @@
                 <span>Read &amp; Retell</span>
             </a>
 
+            <button class="gateway-btn btn-books" onclick="showScreen('books')">
+                📕 Books
+                <span>Super Minds Starter · 1–6</span>
+            </button>
+
             <a class="gateway-btn btn-spinner" href="bottle.html">
                 🎯 Spinner
                 <span>Bottle Spin</span>
@@ -664,6 +814,56 @@
         <div class="category-grid">
             <a class="category-tile cat-story" href="reading_explorer/">📚 Reading Explorer</a>
         </div>
+    </div>
+
+    <!-- ==================== BOOKS ==================== -->
+    <div id="books" class="screen">
+        <button class="back-btn" onclick="showScreen('main-hub')">← Back</button>
+        <div class="section-title">📕 Books — Super Minds</div>
+        <div class="book-grid" id="book-grid">
+            <button class="book-tile" data-book="starter" onclick="openBook('starter')">
+                <span class="book-emoji" aria-hidden="true">🌱</span>
+                <span class="book-name">Super Minds Starter</span>
+                <span class="book-meta" data-book-meta="starter">No games yet</span>
+            </button>
+            <button class="book-tile" data-book="1" onclick="openBook('1')">
+                <span class="book-emoji" aria-hidden="true">🍎</span>
+                <span class="book-name">Super Minds 1</span>
+                <span class="book-meta" data-book-meta="1">No games yet</span>
+            </button>
+            <button class="book-tile" data-book="2" onclick="openBook('2')">
+                <span class="book-emoji" aria-hidden="true">🐘</span>
+                <span class="book-name">Super Minds 2</span>
+                <span class="book-meta" data-book-meta="2">No games yet</span>
+            </button>
+            <button class="book-tile" data-book="3" onclick="openBook('3')">
+                <span class="book-emoji" aria-hidden="true">🧪</span>
+                <span class="book-name">Super Minds 3</span>
+                <span class="book-meta" data-book-meta="3">No games yet</span>
+            </button>
+            <button class="book-tile" data-book="4" onclick="openBook('4')">
+                <span class="book-emoji" aria-hidden="true">🚀</span>
+                <span class="book-name">Super Minds 4</span>
+                <span class="book-meta" data-book-meta="4">No games yet</span>
+            </button>
+            <button class="book-tile" data-book="5" onclick="openBook('5')">
+                <span class="book-emoji" aria-hidden="true">🎭</span>
+                <span class="book-name">Super Minds 5</span>
+                <span class="book-meta" data-book-meta="5">No games yet</span>
+            </button>
+            <button class="book-tile" data-book="6" onclick="openBook('6')">
+                <span class="book-emoji" aria-hidden="true">🏔️</span>
+                <span class="book-name">Super Minds 6</span>
+                <span class="book-meta" data-book-meta="6">No games yet</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== BOOK: GAMES ==================== -->
+    <div id="book-games" class="screen">
+        <button class="back-btn" onclick="showScreen('books')">← Back to Books</button>
+        <div class="section-title" id="book-games-title">Super Minds</div>
+        <div class="book-games-grid" id="book-games-grid"></div>
     </div>
 
     <!-- ==================== VIDEO: LEVELS ==================== -->
@@ -734,6 +934,101 @@
                 target.classList.add('active');
             }
         }
+
+        /* Books -> games.
+           Only games that already exist are listed here: no placeholder
+           units/pages are generated. To file a game under a book, add an
+           entry to that book's list below (name, emoji, href, note). */
+        var BOOK_INFO = {
+            starter: { title: 'Super Minds Starter', emoji: '🌱' },
+            '1': { title: 'Super Minds 1', emoji: '🍎' },
+            '2': { title: 'Super Minds 2', emoji: '🐘' },
+            '3': { title: 'Super Minds 3', emoji: '🧪' },
+            '4': { title: 'Super Minds 4', emoji: '🚀' },
+            '5': { title: 'Super Minds 5', emoji: '🎭' },
+            '6': { title: 'Super Minds 6', emoji: '🏔️' }
+        };
+
+        function quizForBook(level) {
+            return {
+                name: 'Quiz',
+                emoji: '❓',
+                href: 'games/quiz/index.html',
+                note: 'Grammar Quiz · Level ' + level + ' inside the game'
+            };
+        }
+
+        var BOOK_GAMES = {
+            starter: [
+                { name: 'Jobs', emoji: '💼', href: 'games/jobs/index.html', note: 'Super Minds Starter · Jobs' }
+            ],
+            '1': [
+                quizForBook(1),
+                { name: 'Habitat Quest', emoji: '🌍', href: 'games/habitat-quest/index.html', note: 'Animals & habitats' }
+            ],
+            '2': [
+                quizForBook(2),
+                { name: 'Do That! Story Games', emoji: '🐒', href: 'games/do-that-story/index.html', note: 'Page 32 · Zoo story' },
+                { name: 'Mystery Animal', emoji: '🐾', href: 'games/mystery/index.html', note: 'Unit 2: The Zoo' }
+            ],
+            '3': [quizForBook(3)],
+            '4': [quizForBook(4)],
+            '5': [quizForBook(5)],
+            '6': [quizForBook(6)]
+        };
+
+        function refreshBookCounts() {
+            document.querySelectorAll('[data-book-meta]').forEach(function(meta) {
+                var games = BOOK_GAMES[meta.getAttribute('data-book-meta')] || [];
+                meta.textContent = games.length
+                    ? (games.length === 1 ? '1 game' : games.length + ' games')
+                    : 'No games yet';
+            });
+        }
+
+        function openBook(bookId) {
+            var book = BOOK_INFO[bookId];
+            if (!book) return;
+            document.getElementById('book-games-title').textContent = book.emoji + ' ' + book.title;
+
+            var grid = document.getElementById('book-games-grid');
+            grid.innerHTML = '';
+
+            var games = BOOK_GAMES[bookId] || [];
+            if (!games.length) {
+                var empty = document.createElement('div');
+                empty.className = 'books-empty';
+                empty.textContent = 'No games for this book yet. Games will appear here as they are created.';
+                grid.appendChild(empty);
+            } else {
+                games.forEach(function(game) {
+                    var tile = document.createElement('a');
+                    tile.className = 'book-game-tile';
+                    tile.href = game.href;
+
+                    var emoji = document.createElement('span');
+                    emoji.className = 'book-game-emoji';
+                    emoji.setAttribute('aria-hidden', 'true');
+                    emoji.textContent = game.emoji;
+
+                    var name = document.createElement('span');
+                    name.className = 'book-game-name';
+                    name.textContent = game.name;
+
+                    var note = document.createElement('span');
+                    note.className = 'book-game-note';
+                    note.textContent = game.note || '';
+
+                    tile.appendChild(emoji);
+                    tile.appendChild(name);
+                    tile.appendChild(note);
+                    grid.appendChild(tile);
+                });
+            }
+            showScreen('book-games');
+        }
+
+        refreshBookCounts();
 
         (function() {
             var grid = document.getElementById('video-level-grid');

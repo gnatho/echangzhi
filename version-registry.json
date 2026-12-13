@@ -1,8 +1,8 @@
 {
   "hub": {
     "name": "Hub Page",
-    "version": "1.0.0",
-    "date": "2026-05-07",
+    "version": "1.0.2",
+    "date": "2026-12-13",
     "files": [
       "index.html"
     ]
@@ -379,6 +379,20 @@
       "reading_explorer/level-4/index.html",
       "reading_explorer/level-5/index.html",
       "reading_explorer/level-3/unit-12a/index.html"
+    ]
+  },
+  "do-that-story": {
+    "name": "Do That! Story Games",
+    "version": "1.0.0",
+    "date": "2026-12-13",
+    "files": [
+      "games/do-that-story/index.html",
+      "games/do-that-story/images/panel-1.jpg",
+      "games/do-that-story/images/panel-2.jpg",
+      "games/do-that-story/images/panel-3.jpg",
+      "games/do-that-story/images/panel-4.jpg",
+      "games/do-that-story/images/panel-5.jpg",
+      "games/do-that-story/images/panel-6.jpg"
     ]
   }
 }

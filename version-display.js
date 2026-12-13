@@ -1,6 +1,6 @@
 (function(){
   var registry = {
-    "hub":{"n":"Hub Page","v":"1.0.0","d":"2026-05-07"},
+    "hub":{"n":"Hub Page","v":"1.0.2","d":"2026-12-13"},
     "phonics-app":{"n":"Phonics App","v":"1.0.0","d":"2026-05-07"},
     "phonics2-app":{"n":"Phonics 2 — Sound Sweep","v":"1.0.0","d":"2026-12-03"},
     "spin-wheel":{"n":"Spin Wheel","v":"1.0.0","d":"2026-11-29"},
@@ -37,7 +37,8 @@
     "data-grammar-ex":{"n":"Grammar Exercises Data","v":"1.0.0","d":"2026-05-07"},
     "data-students":{"n":"Student Roster","v":"1.0.1","d":"2026-05-07"},
     "predictions-game":{"n":"Predictions","v":"1.0.0","d":"2026-12-12"},
-    "reading-explorer":{"n":"Reading Explorer","v":"1.0.2","d":"2026-12-13"}
+    "reading-explorer":{"n":"Reading Explorer","v":"1.0.2","d":"2026-12-13"},
+    "do-that-story":{"n":"Do That! Story Games","v":"1.0.0","d":"2026-12-13"}
   };
 
   function init() {
