@@ -279,6 +279,33 @@
             opacity: 0.9;
         }
 
+        /* Page 32 standout (Books screen badge + featured game tile) */
+        .book-tile .book-badge {
+            background: #facc15;
+            color: #854d0e;
+            font-size: clamp(0.65rem, 1.4vw, 0.95rem);
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        .book-game-tile.featured {
+            background: linear-gradient(135deg, #f59e0b 0%, #84cc16 100%);
+        }
+
+        .book-game-tile.featured .book-game-emoji {
+            font-size: clamp(2.6rem, 8vw, 4.5rem);
+        }
+
+        .book-game-tile.featured .book-game-name {
+            font-size: clamp(1.5rem, 4vw, 2.6rem);
+        }
+
+        .book-game-tile.featured .book-game-note {
+            font-size: clamp(1rem, 2.4vw, 1.5rem);
+            font-weight: 700;
+        }
+
         .books-empty {
             width: 100%;
             text-align: center;
@@ -835,6 +862,7 @@
                 <span class="book-emoji" aria-hidden="true">🐘</span>
                 <span class="book-name">Super Minds 2</span>
                 <span class="book-meta" data-book-meta="2">No games yet</span>
+                <span class="book-badge">★ Page 32</span>
             </button>
             <button class="book-tile" data-book="3" onclick="openBook('3')">
                 <span class="book-emoji" aria-hidden="true">🧪</span>
@@ -936,9 +964,10 @@
         }
 
         /* Books -> games.
-           Only games that already exist are listed here: no placeholder
+           Only the games listed here appear under Books. No placeholder
            units/pages are generated. To file a game under a book, add an
-           entry to that book's list below (name, emoji, href, note). */
+           entry to that book's list below (name, emoji, href, note).
+           Games not listed here still live in the Games hub. */
         var BOOK_INFO = {
             starter: { title: 'Super Minds Starter', emoji: '🌱' },
             '1': { title: 'Super Minds 1', emoji: '🍎' },
@@ -949,32 +978,16 @@
             '6': { title: 'Super Minds 6', emoji: '🏔️' }
         };
 
-        function quizForBook(level) {
-            return {
-                name: 'Quiz',
-                emoji: '❓',
-                href: 'games/quiz/index.html',
-                note: 'Grammar Quiz · Level ' + level + ' inside the game'
-            };
-        }
-
         var BOOK_GAMES = {
-            starter: [
-                { name: 'Jobs', emoji: '💼', href: 'games/jobs/index.html', note: 'Super Minds Starter · Jobs' }
-            ],
-            '1': [
-                quizForBook(1),
-                { name: 'Habitat Quest', emoji: '🌍', href: 'games/habitat-quest/index.html', note: 'Animals & habitats' }
-            ],
+            starter: [],
+            '1': [],
             '2': [
-                quizForBook(2),
-                { name: 'Do That! Story Games', emoji: '🐒', href: 'games/do-that-story/index.html', note: 'Page 32 · Zoo story' },
-                { name: 'Mystery Animal', emoji: '🐾', href: 'games/mystery/index.html', note: 'Unit 2: The Zoo' }
+                { name: 'Do That! Story Games', emoji: '🐒', href: 'games/do-that-story/index.html', note: '★ Page 32 · Zoo Story ★', featured: true }
             ],
-            '3': [quizForBook(3)],
-            '4': [quizForBook(4)],
-            '5': [quizForBook(5)],
-            '6': [quizForBook(6)]
+            '3': [],
+            '4': [],
+            '5': [],
+            '6': []
         };
 
         function refreshBookCounts() {
@@ -1003,7 +1016,7 @@
             } else {
                 games.forEach(function(game) {
                     var tile = document.createElement('a');
-                    tile.className = 'book-game-tile';
+                    tile.className = 'book-game-tile' + (game.featured ? ' featured' : '');
                     tile.href = game.href;
 
                     var emoji = document.createElement('span');
@@ -1029,6 +1042,15 @@
         }
 
         refreshBookCounts();
+
+        /* Deep link used by book games' back buttons: index.html?screen=books */
+        (function() {
+            try {
+                if (new URLSearchParams(window.location.search).get('screen') === 'books') {
+                    showScreen('books');
+                }
+            } catch (e) { /* fall back to the main hub */ }
+        })();
 
         (function() {
             var grid = document.getElementById('video-level-grid');
