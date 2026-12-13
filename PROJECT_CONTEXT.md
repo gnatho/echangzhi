@@ -137,10 +137,10 @@ PHONICS GAME/
 
 ### Reading Explorer (`reading_explorer/`)
 
-- Standalone section, deliberately **not linked from the main hub** (`index.html`). Live URL: `https://gnatho.github.io/echangzhi/reading_explorer/`
+- Reached from the main hub (`index.html`) via the **🧩 Extras** button, which opens an Extras screen whose only tile for now is Reading Explorer (add future extras as more tiles on that screen). Live URL: `https://gnatho.github.io/echangzhi/reading_explorer/`
 - `reading_explorer/index.html` is the bookshelf hub (five level cards, Levels 1–5) and `reading_explorer/reading-explorer.css` is the one shared stylesheet for the hub and every level page. Each level page sets an accent class (`lv1`…`lv5`) on `<body>`; `static/performance.css` is linked last on all of them.
 - Level template pages: `reading_explorer/level-{1..5}/index.html` — identical template per level (breadcrumb, level hero, units list, prev/next level nav). Levels with no units yet show a "No units yet" empty state.
-- Current content: **Level 3 → Unit 12A "Defying Gravity"** at `reading_explorer/level-3/unit-12a/index.html` (interactive reader: Reading / Comprehension / Reading Skill / Vocabulary tabs, tap-a-word vocab popovers, scoring). This page keeps its provided Tailwind-CDN + Google Fonts setup because its markup and JS toggle Tailwind classes at runtime; treat it as a self-contained unit template.
+- Current content: **Level 1 → Unit 1B "What Makes an Olympic Champion?"** at `reading_explorer/level-1/unit-1b/index.html` and **Level 3 → Unit 12A "Defying Gravity"** at `reading_explorer/level-3/unit-12a/index.html` (both interactive readers: Reading / Comprehension / Reading Skill / Vocabulary tabs, tap-a-word vocab popovers, scoring). Unit 1B is vanilla CSS/JS with no external dependencies; Unit 12A keeps its provided Tailwind-CDN + Google Fonts setup because its markup and JS toggle Tailwind classes at runtime. Both use `overflow-x: clip` on `html, body` — do not change this to `hidden`: with `static/performance.css` linked (`overscroll-behavior: none` on `body`), `overflow-x: hidden` traps wheel/touch scrolling in `body` (see commit `08619f6`).
 - To add a unit: copy an existing unit folder under its level (e.g. `reading_explorer/level-3/unit-12b/index.html`), add a unit card to that level page following the Unit 12A card markup, update the hub card text/counts if the level becomes available, and register the new files in `sw.js` (precache list) and `version-registry.json` / `version-display.js` (`reading-explorer` component).
 
 ## Entry Points

@@ -1,5 +1,5 @@
 /* Phonics Game Service Worker — offline support */
-const VERSION = '1.3.10';
+const VERSION = '1.3.11';
 const PRECACHE = 'phonics-precache-' + VERSION;
 const RUNTIME  = 'phonics-runtime-' + VERSION;
 const AUDIO    = 'phonics-audio-' + VERSION;
@@ -83,6 +83,7 @@ const PRECACHE_URLS = [
   'reading_explorer/index.html',
   'reading_explorer/reading-explorer.css',
   'reading_explorer/level-1/index.html',
+  'reading_explorer/level-1/unit-1b/index.html',
   'reading_explorer/level-2/index.html',
   'reading_explorer/level-3/index.html',
   'reading_explorer/level-4/index.html',

@@ -1,0 +1,3057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="Reading Explorer Level 1, Unit 1B: What Makes an Olympic Champion? — interactive reading passage, comprehension, reading skill and vocabulary exercises (pages 16-20)." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="icon" type="image/svg+xml" href="../../../static/imgs/icon.svg" />
+  <link rel="apple-touch-icon" href="../../../static/imgs/icon.svg" />
+  <title>Level 1 · Unit 1B: What Makes an Olympic Champion? | Reading Explorer</title>
+  <style>
+    /* =====================================================================
+       1. CRITICAL SCROLLING & MOBILE-PORTRAIT FOUNDATION
+       Uses overflow-x: clip (NOT hidden) so scrolling never locks when
+       paired with overscroll-behavior: none in shared stylesheets.
+    ===================================================================== */
+    :root {
+      --bg-paper: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --space-navy: #0F172A;
+      --space-slate: #1E293B;
+      --natgeo-gold: #FBBF24;
+      --natgeo-amber: #D97706;
+      --accent-blue: #0369A1;
+      --accent-blue-light: #E0F2FE;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --text-light: #64748B;
+      --border-light: #E2E8F0;
+      --success-bg: #ECFDF5;
+      --success-border: #10B981;
+      --success-text: #065F46;
+      --error-bg: #FEF2F2;
+      --error-border: #EF4444;
+      --error-text: #991B1B;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 2px 10px -2px rgba(15, 23, 42, 0.06);
+      --shadow-float: 0 18px 38px -8px rgba(15, 23, 42, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px;
+    }
+
+    /* =====================================================================
+       2. STICKY HEADER & HORIZONTALLY SCROLLABLE 4-TAB BAR
+    ===================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--space-navy);
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.2);
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .natgeo-bar {
+      width: 9px;
+      height: 28px;
+      background-color: var(--natgeo-gold);
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .unit-eyebrow {
+      margin: 0;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--natgeo-gold);
+      line-height: 1.1;
+    }
+
+    .unit-title {
+      margin: 2px 0 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hints-toggle-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      background-color: #1E293B;
+      color: #F8FAFC;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .hints-toggle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hints-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #34D399;
+      transition: background-color 0.2s ease;
+    }
+
+    body.hide-vocab-hints .hints-dot {
+      background-color: #64748B;
+    }
+
+    .tab-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      margin-top: 10px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .tab-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      min-width: 92px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      background-color: #1E293B;
+      color: #CBD5E1;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: #334155;
+    }
+
+    .tab-btn.active {
+      background-color: var(--natgeo-gold);
+      color: var(--space-navy);
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(251, 191, 36, 0.35);
+    }
+
+    /* =====================================================================
+       3. MAIN CONTAINER & CARDS
+    ===================================================================== */
+    .main-wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .helper-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%);
+      border: 1px solid #FDE68A;
+    }
+
+    .helper-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #FEF3C7;
+      color: #92400E;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .helper-banner p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .helper-banner strong {
+      color: var(--text-main);
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background-color: #FEF3C7;
+      color: #92400E;
+    }
+
+    .section-tag.blue {
+      background-color: var(--accent-blue-light);
+      color: var(--accent-blue);
+    }
+
+    .section-tag.gold {
+      background-color: var(--natgeo-gold);
+      color: var(--space-navy);
+    }
+
+    .section-tag.crimson {
+      background-color: #FFE4E6;
+      color: #BE123C;
+    }
+
+    /* =====================================================================
+       4. READING TYPOGRAPHY & DISCREET DOTTED VOCABULARY UNDERLINES
+    ===================================================================== */
+    .article-header {
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .article-main-title {
+      margin: 8px 0 0;
+      font-size: 25px;
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--space-navy);
+    }
+
+    .article-main-title .gold-highlight {
+      color: #B45309;
+      display: block;
+    }
+
+    .photo-caption-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .reading-prose p {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16.5px;
+      line-height: 1.82;
+      color: #1E293B;
+      margin: 0 0 18px;
+    }
+
+    .reading-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .para-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background-color: #E2E8F0;
+      color: #475569;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    sup.fn-num {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: #B45309;
+      margin-left: 1px;
+    }
+
+    /* Discreet Dotted Underline for B1-C1 Words */
+    .vocab-word {
+      border-bottom: 1.5px dotted #64748B;
+      cursor: pointer;
+      border-radius: 3px;
+      padding: 0 1px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .vocab-word:hover,
+    .vocab-word:focus {
+      background-color: rgba(251, 191, 36, 0.25);
+      border-bottom-color: #B45309;
+      outline: none;
+    }
+
+    .vocab-word.active-word {
+      background-color: #FDE68A;
+      border-bottom: 2px solid #D97706;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    body.hide-vocab-hints .vocab-word {
+      border-bottom-color: transparent;
+    }
+
+    body.hide-vocab-hints .vocab-word.active-word {
+      background-color: #FDE68A;
+      border-bottom: 2px solid #D97706;
+    }
+
+    .footnotes-box {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      border-top: 2px solid #CBD5E1;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .footnotes-box p {
+      margin: 0 0 6px;
+    }
+
+    .footnotes-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* =====================================================================
+       5. VOCABULARY BUBBLE POPOVER (WITH IPA & TTS PRONUNCIATION)
+    ===================================================================== */
+    .vocab-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background-color: rgba(15, 23, 42, 0.25);
+      display: none;
+    }
+
+    .vocab-backdrop.open {
+      display: block;
+    }
+
+    .vocab-popover {
+      position: fixed;
+      z-index: 50;
+      left: 12px;
+      right: 12px;
+      bottom: 78px;
+      max-width: 520px;
+      margin: 0 auto;
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .vocab-popover.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .vp-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .vp-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vp-word {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--space-navy);
+      letter-spacing: -0.01em;
+    }
+
+    .vp-ipa {
+      font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4338CA;
+      background-color: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .vp-pos {
+      font-size: 11px;
+      font-weight: 700;
+      font-style: italic;
+      color: #475569;
+      background-color: #F1F5F9;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .vp-level {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #92400E;
+      background-color: #FEF3C7;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .vp-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tts-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid #BAE6FD;
+      background-color: #E0F2FE;
+      color: #0369A1;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tts-btn:hover {
+      background-color: #BAE6FD;
+    }
+
+    .tts-btn:active {
+      transform: scale(0.94);
+    }
+
+    .tts-btn.speaking {
+      background-color: #0284C7;
+      color: #FFFFFF;
+      border-color: #0284C7;
+      animation: pulseSpeak 0.9s infinite ease-in-out;
+    }
+
+    @keyframes pulseSpeak {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .vp-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background-color: #F1F5F9;
+      color: #475569;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vp-chinese {
+      margin: 6px 0 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0369A1;
+    }
+
+    .vp-body {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vp-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      margin-bottom: 2px;
+    }
+
+    .vp-def {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .vp-context-box {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+    }
+
+    .vp-context-box .vp-label {
+      color: #92400E;
+    }
+
+    .vp-context-text {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #334155;
+    }
+
+    /* =====================================================================
+       6. INTERACTIVE EXERCISE CONTROLS & FORMS
+    ===================================================================== */
+    .ex-title {
+      margin: 6px 0 4px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--space-navy);
+      line-height: 1.3;
+    }
+
+    .ex-subtitle {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background-color: var(--space-navy);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #1E293B;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .action-row {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-pill {
+      flex-shrink: 0;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background-color: #F1F5F9;
+      color: var(--space-navy);
+      font-size: 13px;
+      font-weight: 800;
+      display: none;
+    }
+
+    .score-pill.visible {
+      display: inline-block;
+    }
+
+    /* Multiple Choice Items */
+    .mc-item {
+      padding: 14px;
+      border-radius: 14px;
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-light);
+      margin-bottom: 14px;
+    }
+
+    .mc-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .mc-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .mc-q-text {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--space-navy);
+      line-height: 1.4;
+    }
+
+    .mc-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mc-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1.5px solid #CBD5E1;
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      font-size: 13.5px;
+      line-height: 1.35;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .mc-opt-btn.selected {
+      border-color: var(--space-navy);
+      background-color: #F1F5F9;
+    }
+
+    .mc-opt-btn.correct {
+      border-color: var(--success-border);
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .mc-opt-btn.incorrect {
+      border-color: var(--error-border);
+      background-color: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .mc-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid #94A3B8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .mc-opt-btn.selected .mc-letter {
+      background-color: var(--space-navy);
+      border-color: var(--space-navy);
+      color: #FFFFFF;
+    }
+
+    .mc-opt-btn.correct .mc-letter {
+      background-color: var(--success-border);
+      border-color: var(--success-border);
+      color: #FFFFFF;
+    }
+
+    .mc-opt-btn.incorrect .mc-letter {
+      background-color: var(--error-border);
+      border-color: var(--error-border);
+      color: #FFFFFF;
+    }
+
+    .mc-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .mc-feedback.visible {
+      display: block;
+    }
+
+    .mc-feedback.ok {
+      background-color: var(--success-bg);
+      border: 1px solid #A7F3D0;
+      color: var(--success-text);
+    }
+
+    .mc-feedback.no {
+      background-color: var(--error-bg);
+      border: 1px solid #FECACA;
+      color: var(--error-text);
+    }
+
+    /* =====================================================================
+       7. INTERACTIVE VENN DIAGRAM (COMPREHENSION B)
+    ===================================================================== */
+    .venn-visual {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr 1fr;
+      gap: 6px;
+      margin: 12px 0 16px;
+      padding: 10px;
+      border-radius: 14px;
+      background-color: #FEFCE8;
+      border: 1px solid #FDE047;
+    }
+
+    .venn-col {
+      border-radius: 12px;
+      padding: 8px 6px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .venn-col.left {
+      background-color: rgba(224, 242, 254, 0.75);
+      border: 1.5px solid #38BDF8;
+    }
+
+    .venn-col.center {
+      background-color: rgba(220, 252, 231, 0.85);
+      border: 1.5px dashed #10B981;
+    }
+
+    .venn-col.right {
+      background-color: rgba(254, 226, 226, 0.7);
+      border: 1.5px solid #F87171;
+    }
+
+    .venn-col-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--space-navy);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .venn-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .venn-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background-color: var(--space-navy);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .venn-item-row {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-light);
+      margin-bottom: 10px;
+    }
+
+    .venn-item-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--space-navy);
+      margin-bottom: 8px;
+    }
+
+    .venn-btn-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .venn-choice-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background-color: #FFFFFF;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .venn-choice-btn.selected {
+      background-color: var(--space-navy);
+      border-color: var(--space-navy);
+      color: #FFFFFF;
+    }
+
+    .venn-choice-btn.correct {
+      background-color: var(--success-border) !important;
+      border-color: var(--success-border) !important;
+      color: #FFFFFF !important;
+    }
+
+    .venn-choice-btn.incorrect {
+      background-color: var(--error-border) !important;
+      border-color: var(--error-border) !important;
+      color: #FFFFFF !important;
+    }
+
+    /* =====================================================================
+       8. SCANNING, TRUE/FALSE & VOCABULARY PRACTICE INPUTS
+    ===================================================================== */
+    .tip-box {
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .tip-box ol {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #1E293B;
+    }
+
+    .tip-box li {
+      margin-bottom: 6px;
+    }
+
+    .scan-row {
+      padding: 12px;
+      border-radius: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-light);
+      margin-bottom: 10px;
+    }
+
+    .scan-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--space-navy);
+      margin-bottom: 7px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background-color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--space-navy);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--space-navy);
+    }
+
+    .text-input.correct {
+      border-color: var(--success-border);
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .text-input.incorrect {
+      border-color: var(--error-border);
+      background-color: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .inline-input {
+      display: inline-block;
+      width: 132px;
+      padding: 4px 8px;
+      border: none;
+      border-bottom: 2px solid #64748B;
+      border-radius: 6px 6px 0 0;
+      background-color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--space-navy);
+      margin: 2px 3px;
+    }
+
+    .inline-input:focus {
+      outline: none;
+      border-bottom-color: var(--space-navy);
+      background-color: #FEFCE8;
+    }
+
+    .inline-input.correct {
+      border-bottom-color: var(--success-border);
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .inline-input.incorrect {
+      border-bottom-color: var(--error-border);
+      background-color: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .hint-ans {
+      display: none;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .hint-ans.visible {
+      display: block;
+    }
+
+    /* True / False Rows */
+    .tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-light);
+      margin-bottom: 10px;
+    }
+
+    .tf-statement {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--space-navy);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      width: 40px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background-color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .tf-btn.selected {
+      background-color: var(--space-navy);
+      border-color: var(--space-navy);
+      color: #FFFFFF;
+    }
+
+    .tf-btn.correct {
+      background-color: var(--success-border) !important;
+      border-color: var(--success-border) !important;
+      color: #FFFFFF !important;
+    }
+
+    .tf-btn.incorrect {
+      background-color: var(--error-border) !important;
+      border-color: var(--error-border) !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Word Bank Chips */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 12px;
+      border-radius: 12px;
+      background-color: #F0F9FF;
+      border: 1px solid #BAE6FD;
+      margin-bottom: 14px;
+    }
+
+    .wb-chip {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid #7DD3FC;
+      background-color: #FFFFFF;
+      color: #BE123C;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .wb-chip:active {
+      transform: scale(0.95);
+    }
+
+    .passage-cloze {
+      padding: 14px;
+      border-radius: 14px;
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-light);
+      font-size: 14.5px;
+      line-height: 2.15;
+      color: var(--space-navy);
+    }
+
+    /* Critical Thinking Chips */
+    .ct-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .ct-chip {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #CBD5E1;
+      background-color: #FFFFFF;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ct-chip.active {
+      background-color: #BE123C;
+      border-color: #BE123C;
+      color: #FFFFFF;
+    }
+
+    .ct-prompt-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background-color: #FFF1F2;
+      border: 1px solid #FECDD3;
+      font-size: 12.5px;
+      color: #881337;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .ct-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--space-navy);
+      resize: vertical;
+    }
+
+    /* =====================================================================
+       9. STICKY BOTTOM PROGRESS BAR & RESET MODAL
+    ===================================================================== */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border-light);
+      padding: 10px 16px;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .bottom-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: #10B981;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .reset-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background-color: #F8FAFC;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: #FFFFFF;
+      border-radius: 18px;
+      max-width: 320px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-float);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--space-navy);
+    }
+
+    .modal-card p {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-btn.cancel {
+      background-color: #F1F5F9;
+      color: #334155;
+    }
+
+    .modal-btn.confirm {
+      background-color: #E11D48;
+      color: #FFFFFF;
+    }
+      /* Reading Explorer breadcrumb (added on integration) */
+    .unit-breadcrumb { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; font-weight: 700; color: #94A3B8; margin-bottom: 8px; }
+    .unit-breadcrumb a { color: #FCD34D; text-decoration: none; }
+    .unit-breadcrumb a:hover { color: #FDE68A; }
+</style>
+  <link rel="stylesheet" href="../../../static/performance.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       STICKY HEADER & 4-TAB NAVIGATION
+  ===================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <nav aria-label="Breadcrumb" class="unit-breadcrumb">
+        <a href="../../">Reading Explorer</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Level 1</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Unit 1B: What Makes an Olympic Champion?</span>
+      </nav>
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="natgeo-bar" aria-hidden="true"></div>
+          <div class="brand-text">
+            <p class="unit-eyebrow">Reading Explorer · Level 1 · Unit 1B</p>
+            <h1 class="unit-title">What Makes an Olympic Champion?</h1>
+          </div>
+        </div>
+        <button type="button" id="hints-toggle-btn" class="hints-toggle-btn" aria-pressed="true">
+          <span class="hints-dot"></span>
+          <span id="hints-label">Vocab Hints: ON</span>
+        </button>
+      </div>
+
+      <nav class="tab-nav" aria-label="Lesson Sections">
+        <button type="button" class="tab-btn active" data-tab="reading">1. Reading</button>
+        <button type="button" class="tab-btn" data-tab="comprehension">2. Comprehension</button>
+        <button type="button" class="tab-btn" data-tab="skill">3. Reading Skill</button>
+        <button type="button" class="tab-btn" data-tab="vocabulary">4. Vocabulary</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT AREA
+  ===================================================================== -->
+  <main class="main-wrap">
+
+    <!-- ===================================================================
+         TAB 1: READING PASSAGE (PAGES 16–17)
+    =================================================================== -->
+    <section id="tab-reading" class="tab-panel active">
+      <div class="helper-banner">
+        <div class="helper-icon">🔊</div>
+        <p>
+          Tap any <span style="border-bottom: 1.5px dotted #64748B; font-weight: 600; color: #0F172A;">dotted-underlined</span> word for <strong>IPA pronunciation</strong>, <strong>audio speaker</strong>, simple English meaning, and Chinese translation.
+        </p>
+      </div>
+
+      <article class="card">
+        <div class="article-header">
+          <span class="section-tag">Reading Passage • Pages 16–17</span>
+          <h2 class="article-main-title">
+            WHAT MAKES AN
+            <span class="gold-highlight">OLYMPIC CHAMPION?</span>
+          </h2>
+          <div class="photo-caption-bar">
+            <span>◀</span>
+            <span>A swimmer trains with his coach in Kansas, USA.</span>
+          </div>
+        </div>
+
+        <div class="reading-prose">
+          <p>
+            <span class="para-badge">A</span>
+            How does a person become an Olympic <span class="vocab-word" tabindex="0" data-vocab="champion">champion</span>—someone <span class="vocab-word" tabindex="0" data-vocab="capable">capable</span> of winning the gold? In reality, a <span class="vocab-word" tabindex="0" data-vocab="combination">combination</span> of <span class="vocab-word" tabindex="0" data-vocab="biological">biological</span>, <span class="vocab-word" tabindex="0" data-vocab="environmental">environmental</span>, and <span class="vocab-word" tabindex="0" data-vocab="psychological">psychological</span> <span class="vocab-word" tabindex="0" data-vocab="factors">factors</span>, as well as training and practice, all go into making a super athlete.
+          </p>
+
+          <p>
+            <span class="para-badge">B</span>
+            Perhaps the most important factor involved in becoming an <span class="vocab-word" tabindex="0" data-vocab="elite">elite</span> athlete is <span class="vocab-word" tabindex="0" data-vocab="genetic">genetic</span>. Most Olympic <span class="vocab-word" tabindex="0" data-vocab="competitors">competitors</span> are <span class="vocab-word" tabindex="0" data-vocab="equipped">equipped</span> with certain physical <span class="vocab-word" tabindex="0" data-vocab="characteristics">characteristics</span> that <span class="vocab-word" tabindex="0" data-vocab="differentiate">differentiate</span> them from the average person. Take an elite athlete’s muscles, for example. In most human <span class="vocab-word" tabindex="0" data-vocab="skeletal">skeletal</span> muscles (the ones that make your body move), there are <span class="vocab-word" tabindex="0" data-vocab="fast-twitch">fast-twitch</span> <span class="vocab-word" tabindex="0" data-vocab="fibers">fibers</span><sup class="fn-num">1</sup> and <span class="vocab-word" tabindex="0" data-vocab="slow-twitch">slow-twitch</span> fibers. Fast-twitch fibers help us move quickly. Olympic weightlifters, for example, have a large number of fast-twitch fibers in their muscles—many more than the average person. These allow them to lift hundreds of kilos from the ground and over their heads in seconds. Surprisingly, a large, <span class="vocab-word" tabindex="0" data-vocab="muscular">muscular</span> body is not the main <span class="vocab-word" tabindex="0" data-vocab="requirement">requirement</span> to do well in this sport. It is more important to have a large number of fast-twitch fibers in the muscles.
+          </p>
+
+          <p>
+            <span class="para-badge">C</span>
+            The legs of an elite marathon runner, on the other hand, might <span class="vocab-word" tabindex="0" data-vocab="contain">contain</span> up to 90 percent slow-twitch muscle fibers. These <span class="vocab-word" tabindex="0" data-vocab="generate">generate</span> energy <span class="vocab-word" tabindex="0" data-vocab="efficiently">efficiently</span> and <span class="vocab-word" tabindex="0" data-vocab="enable">enable</span> an athlete to control <span class="vocab-word" tabindex="0" data-vocab="fatigue">fatigue</span> and keep moving for a longer period of time. When we exercise long or hard, it’s common to experience tiredness, muscle pain, and difficulty breathing. These feelings are caused when the muscles produce high amounts of a <span class="vocab-word" tabindex="0" data-vocab="substance">substance</span> called <span class="vocab-word" tabindex="0" data-vocab="lactate">lactate</span> and can’t <span class="vocab-word" tabindex="0" data-vocab="remove">remove</span> it quickly enough. Athletes with many slow-twitch muscle fibers seem to be able to <span class="vocab-word" tabindex="0" data-vocab="clear">clear</span> the lactate from their muscles faster as they move. Thus, the average runner might start to feel <span class="vocab-word" tabindex="0" data-vocab="discomfort">discomfort</span> halfway into a race. A <span class="vocab-word" tabindex="0" data-vocab="trained">trained</span> Olympic athlete, however, might not feel pain until much later in the <span class="vocab-word" tabindex="0" data-vocab="competition">competition</span>.
+          </p>
+
+          <p>
+            <span class="para-badge">D</span>
+            For some Olympic competitors, size is important. Most male champion swimmers are 180 cm or taller, allowing them to <span class="vocab-word" tabindex="0" data-vocab="reach">reach</span> longer and swim faster. For both male and female <span class="vocab-word" tabindex="0" data-vocab="gymnasts">gymnasts</span>, though, a smaller size and body weight mean they can move with greater <span class="vocab-word" tabindex="0" data-vocab="ease">ease</span>, and are less likely to <span class="vocab-word" tabindex="0" data-vocab="suffer">suffer</span> <span class="vocab-word" tabindex="0" data-vocab="damage">damage</span> when landing on the floor from a height of up to 4.5 meters.
+          </p>
+
+          <p>
+            <span class="para-badge">E</span>
+            Some athletes’ abilities are naturally <span class="vocab-word" tabindex="0" data-vocab="enhanced">enhanced</span> by their environment. Those raised at high <span class="vocab-word" tabindex="0" data-vocab="altitudes">altitudes</span> in countries such as Kenya, Ethiopia, and Morocco have blood that is rich in <span class="vocab-word" tabindex="0" data-vocab="hemoglobin">hemoglobin</span>. Large amounts of hemoglobin carry <span class="vocab-word" tabindex="0" data-vocab="oxygen">oxygen</span> around the body faster, enabling these athletes to run better. <span class="vocab-word" tabindex="0" data-vocab="cultural">Cultural</span> factors also help some athletes do well at certain sports. Tegla Loroupe, a young woman from northern Kenya, has won several marathons. She says some of her success is <span class="vocab-word" tabindex="0" data-vocab="due to">due to</span> her country’s altitude (she trains at about 2,400 meters) and some to her cultural <span class="vocab-word" tabindex="0" data-vocab="background">background</span>. As a child, she had to run 10 kilometers to school every day. “I’d be <span class="vocab-word" tabindex="0" data-vocab="punished">punished</span> if I was late,” she says.
+          </p>
+
+          <p>
+            <span class="para-badge">F</span>
+            Although <span class="vocab-word" tabindex="0" data-vocab="genes">genes</span>, environment, and even culture play a part in becoming an elite athlete, training and practice are needed to succeed. Marathon runners may be able to control fatigue and keep moving for long periods of time, but they must train to reach and <span class="vocab-word" tabindex="0" data-vocab="maintain">maintain</span> their goals. Weightlifters and gymnasts <span class="vocab-word" tabindex="0" data-vocab="perfect">perfect</span> their skills by repeating the same <span class="vocab-word" tabindex="0" data-vocab="motions">motions</span> again and again until they become <span class="vocab-word" tabindex="0" data-vocab="automatic">automatic</span>. Greg Louganis, winner of four Olympic diving gold medals, says divers must train the same way to be successful: “You have less than three seconds from <span class="vocab-word" tabindex="0" data-vocab="takeoff">takeoff</span> until you hit the water, so it has to be <span class="vocab-word" tabindex="0" data-vocab="reflex">reflex</span>. You have to repeat the dives hundreds, maybe thousands, of times.” Training this way requires an athlete to be not only <span class="vocab-word" tabindex="0" data-vocab="physically">physically</span> <span class="vocab-word" tabindex="0" data-vocab="fit">fit</span> but <span class="vocab-word" tabindex="0" data-vocab="psychologically">psychologically</span> healthy as well. “They have to be,” says Sean McCann, a sports <span class="vocab-word" tabindex="0" data-vocab="psychologist">psychologist</span> at the Olympic Training Center in the United States. “Otherwise, they couldn’t <span class="vocab-word" tabindex="0" data-vocab="handle">handle</span> the <span class="vocab-word" tabindex="0" data-vocab="training loads">training loads</span> we put on them. [Athletes] have to be good at setting goals, generating energy when they need it, and <span class="vocab-word" tabindex="0" data-vocab="managing">managing</span> <span class="vocab-word" tabindex="0" data-vocab="anxiety">anxiety</span>.”
+          </p>
+
+          <p>
+            <span class="para-badge">G</span>
+            How do athletes <span class="vocab-word" tabindex="0" data-vocab="adjust">adjust</span> to such <span class="vocab-word" tabindex="0" data-vocab="intense">intense</span> <span class="vocab-word" tabindex="0" data-vocab="pressure">pressure</span>? Louganis explains how he learned to control his anxiety during a competition: “Most divers think too much . . . ,” he says. “They’re too much in their heads. What worked for me was <span class="vocab-word" tabindex="0" data-vocab="humor">humor</span>. I remember thinking about what my mother would say if she saw me do a bad dive. She’d probably just <span class="vocab-word" tabindex="0" data-vocab="compliment">compliment</span><sup class="fn-num">2</sup> me on the beautiful <span class="vocab-word" tabindex="0" data-vocab="splash">splash</span>.”
+          </p>
+        </div>
+
+        <div class="footnotes-box">
+          <p><strong style="color:#B45309;">1</strong> Muscle <strong>fibers</strong> are thin, threadlike pieces of flesh that make up the muscles in your body.</p>
+          <p><strong style="color:#B45309;">2</strong> If you <strong>compliment</strong> someone, you say something polite about their appearance or something they did.</p>
+        </div>
+      </article>
+
+      <button type="button" class="btn-primary" onclick="switchTab('comprehension')">
+        Continue to Reading Comprehension →
+      </button>
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: READING COMPREHENSION (PAGE 18)
+    =================================================================== -->
+    <section id="tab-comprehension" class="tab-panel">
+      <!-- Part A: Multiple Choice -->
+      <div class="card">
+        <span class="section-tag gold">Reading Comprehension • Page 18</span>
+        <h2 class="ex-title">A. Choose the best answer for each question.</h2>
+        <p class="ex-subtitle">Tap an option to select your answer, then check your score.</p>
+
+        <div id="mc-container"></div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" onclick="checkMC()">Check Answers (Part A)</button>
+          <span id="mc-score" class="score-pill"></span>
+        </div>
+      </div>
+
+      <!-- Part B: Classifying Venn Diagram -->
+      <div class="card">
+        <span class="section-tag blue">Classifying • Venn Diagram</span>
+        <h2 class="ex-title">B. Are the following especially important for marathon runners, gymnasts, or both?</h2>
+        <p class="ex-subtitle">Assign each item (a–f) to the Venn diagram below.</p>
+
+        <!-- Visual Venn Diagram -->
+        <div class="venn-visual" aria-label="Venn Diagram Preview">
+          <div class="venn-col left">
+            <div class="venn-col-title">Marathon Runners</div>
+            <div class="venn-badges" id="venn-zone-marathon"></div>
+          </div>
+          <div class="venn-col center">
+            <div class="venn-col-title">Both</div>
+            <div class="venn-badges" id="venn-zone-both"></div>
+          </div>
+          <div class="venn-col right">
+            <div class="venn-col-title">Gymnasts</div>
+            <div class="venn-badges" id="venn-zone-gymnasts"></div>
+          </div>
+        </div>
+
+        <div id="venn-items-container"></div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" onclick="checkVenn()">Check Venn Diagram (Part B)</button>
+          <span id="venn-score" class="score-pill"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: READING SKILL (PAGE 19)
+    =================================================================== -->
+    <section id="tab-skill" class="tab-panel">
+      <!-- Tip Box -->
+      <div class="tip-box">
+        <span class="section-tag gold">Reading Skill • Page 19</span>
+        <h2 class="ex-title" style="margin-top:8px;">Scanning for Specific Information</h2>
+        <p style="margin:0; font-size:13px; color:#334155;">The following tips can help you scan a text more effectively.</p>
+        <ol>
+          <li>Decide what kind of information you need to scan for—a number, a person’s name, or a specific word or phrase. For example, if you are scanning for the names of people or places, look for capitalized words.</li>
+          <li>Analyze the text before you scan. If the text is long, you may want to skim it first to determine where the information is likely to be.</li>
+          <li>Run your eyes over several lines of text at a time. When you find what you are searching for, read the entire sentence.</li>
+        </ol>
+      </div>
+
+      <!-- Scanning Part A -->
+      <div class="card">
+        <span class="section-tag blue">Scanning</span>
+        <h2 class="ex-title">A. Scan the reading passage and write the correct information.</h2>
+        <p class="ex-subtitle">Type your answer for each item (1–5).</p>
+
+        <div id="scan-a-container"></div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" onclick="checkScanA()">Check Answers (Part A)</button>
+          <span id="scan-a-score" class="score-pill"></span>
+        </div>
+      </div>
+
+      <!-- Scanning Part B (True/False) -->
+      <div class="card">
+        <span class="section-tag blue">Scanning • True or False</span>
+        <h2 class="ex-title">B. Read the statements (1–4). Then scan the passage and tap T (true) or F (false).</h2>
+
+        <div id="scan-b-container"></div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" onclick="checkScanB()">Check Answers (Part B)</button>
+          <span id="scan-b-score" class="score-pill"></span>
+        </div>
+      </div>
+
+      <!-- Critical Thinking -->
+      <div class="card" style="border-top: 4px solid #BE123C;">
+        <span class="section-tag crimson">Critical Thinking • Evaluating Effects</span>
+        <h2 class="ex-title">How might cultural factors affect an athlete?</h2>
+        <p class="ex-subtitle">
+          The writer suggests that cultural factors affect how well someone does in sports. Tap a factor below to see a discussion prompt, and note your ideas for your partner:
+        </p>
+
+        <div class="ct-chips" id="ct-chips">
+          <button type="button" class="ct-chip active" data-factor="diet">diet</button>
+          <button type="button" class="ct-chip" data-factor="education">education</button>
+          <button type="button" class="ct-chip" data-factor="family">family</button>
+          <button type="button" class="ct-chip" data-factor="gender roles">gender roles</button>
+          <button type="button" class="ct-chip" data-factor="religion">religion</button>
+        </div>
+
+        <div class="ct-prompt-box" id="ct-prompt-text">
+          <strong>Diet:</strong> How do traditional foods (e.g., high-protein, high-carb, or vegetarian diets) influence an athlete's energy and muscle recovery?
+        </div>
+
+        <textarea id="ct-notes" class="ct-textarea" rows="3" placeholder="Write your discussion notes here..."></textarea>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 4: VOCABULARY PRACTICE (PAGE 20)
+    =================================================================== -->
+    <section id="tab-vocabulary" class="tab-panel">
+      <!-- Part A: Completion -->
+      <div class="card">
+        <span class="section-tag gold">Vocabulary Practice • Page 20</span>
+        <h2 class="ex-title">A. Complete the information with the correct form of the words from the box. Four words are extra.</h2>
+        <p class="ex-subtitle">Remember to change the word ending (e.g., <em>-ed</em>, <em>-ments</em>) when needed! Tap a blank, then tap a word chip to insert its base form.</p>
+
+        <div class="word-bank" id="vocab-word-bank"></div>
+
+        <div class="passage-cloze">
+          In 2013, an <strong style="color:#64748B;font-size:12px;">1</strong>
+          <input type="text" class="inline-input va-input" data-va="1" placeholder="1" autocomplete="off" autocapitalize="none" />
+          swimmer named Diana Nyad became the first person to swim from Cuba to Florida without using a shark cage. Nyad had unsuccessfully attempted the 177-kilometer swim several times before, but at age 64, she finally completed it. The swim <strong style="color:#64748B;font-size:12px;">2</strong>
+          <input type="text" class="inline-input va-input" data-va="2" placeholder="2" autocomplete="off" autocapitalize="none" />
+          Nyad to be in the water for nearly 53 hours. A 35-person team came with her, and (unlike her previous attempts) she wore a special suit and mask to keep jellyfish off her skin. Some suggested this equipment <strong style="color:#64748B;font-size:12px;">3</strong>
+          <input type="text" class="inline-input va-input" data-va="3" placeholder="3" autocomplete="off" autocapitalize="none" />
+          her performance, though Nyad claimed it actually slowed her down.
+          <br /><br />
+          What <strong style="color:#64748B;font-size:12px;">4</strong>
+          <input type="text" class="inline-input va-input" data-va="4" placeholder="4" autocomplete="off" autocapitalize="none" />
+          this successful attempt from Nyad’s four previous attempts? Importantly, the <strong style="color:#64748B;font-size:12px;">5</strong>
+          <input type="text" class="inline-input va-input" data-va="5" placeholder="5" autocomplete="off" autocapitalize="none" />
+          she made to her equipment helped—she was previously stung many times by jellyfish. But experts believe the main difference was Nyad’s mental determination, since her struggle was just as much <strong style="color:#64748B;font-size:12px;">6</strong>
+          <input type="text" class="inline-input va-input" data-va="6" placeholder="6" autocomplete="off" autocapitalize="none" />
+          as physical. Her determination was so strong that even though she felt sick for much of the journey, she never gave up.
+        </div>
+
+        <div id="va-hint" class="hint-ans"></div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" onclick="checkVocabA()">Check Answers (Part A)</button>
+          <span id="va-score" class="score-pill"></span>
+        </div>
+      </div>
+
+      <!-- Part B: Definitions -->
+      <div class="card">
+        <span class="section-tag blue">Definitions</span>
+        <h2 class="ex-title">B. Match the definitions (1–5) to words from the box in A. Five words are extra.</h2>
+
+        <div id="vocab-b-container"></div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" onclick="checkVocabB()">Check Answers (Part B)</button>
+          <span id="vb-score" class="score-pill"></span>
+        </div>
+      </div>
+
+      <!-- Part C: Word Link (-ology) -->
+      <div class="card" style="background-color:#F8FAFC;">
+        <span class="section-tag blue">Word Link • Suffix -ology</span>
+        <h2 class="ex-title">C. The suffix <em>-ology</em>, as in <span style="color:#BE123C;">psychology</span>, means “the study of.”</h2>
+        <p class="ex-subtitle">Add <strong>-ology</strong> to the word parts in the box to complete the definitions. One prefix is extra.</p>
+
+        <div class="word-bank" style="background-color:#FFFFFF; border-color:#CBD5E1;">
+          <span class="wb-chip" style="color:#0F172A; cursor:default;">bi-</span>
+          <span class="wb-chip" style="color:#0F172A; cursor:default;">ge-</span>
+          <span class="wb-chip" style="color:#0F172A; cursor:default;">psych-</span>
+          <span class="wb-chip" style="color:#0F172A; cursor:default;">anthrop-</span>
+        </div>
+
+        <p style="font-size:13.5px; font-weight:800; color:#0F172A; margin:0 0 10px;">The study of . . .</p>
+        <div id="vocab-c-container"></div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" onclick="checkVocabC()">Check Answers (Part C)</button>
+          <span id="vc-score" class="score-pill"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       VOCABULARY POPOVER BUBBLE (IPA + WEB SPEECH TTS + ENGLISH + CHINESE)
+  ===================================================================== -->
+  <div id="vocab-backdrop" class="vocab-backdrop" onclick="closeVocabPopover()"></div>
+
+  <aside id="vocab-popover" class="vocab-popover" role="dialog" aria-live="polite" aria-label="Word Pronunciation and Meaning">
+    <div class="vp-header">
+      <div style="min-width:0;">
+        <div class="vp-title-row">
+          <h3 id="vp-word" class="vp-word">psychological</h3>
+          <span id="vp-ipa" class="vp-ipa">/ˌsaɪkəˈlɑːdʒɪkəl/</span>
+          <span id="vp-pos" class="vp-pos">adjective</span>
+          <span id="vp-level" class="vp-level">B2</span>
+        </div>
+        <p id="vp-chinese" class="vp-chinese">心理的；精神上的</p>
+      </div>
+      <div class="vp-actions">
+        <button type="button" id="tts-speak-btn" class="tts-btn" onclick="speakCurrentWord()" aria-label="Listen to pronunciation">
+          <span>🔊</span>
+          <span>Listen</span>
+        </button>
+        <button type="button" class="vp-close-btn" onclick="closeVocabPopover()" aria-label="Close">×</button>
+      </div>
+    </div>
+
+    <div class="vp-body">
+      <div>
+        <span class="vp-label">Simple English Meaning</span>
+        <p id="vp-def" class="vp-def">Related to the human mind, emotions, and mental strength.</p>
+      </div>
+      <div class="vp-context-box">
+        <span class="vp-label">In This Passage</span>
+        <p id="vp-context" class="vp-context-text">Mental strength is just as important as physical ability for Olympic champions.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       STICKY BOTTOM PROGRESS BAR
+  ===================================================================== -->
+  <footer class="bottom-bar">
+    <div class="bottom-inner">
+      <div class="progress-wrap">
+        <div class="progress-labels">
+          <span>Unit 1B Progress</span>
+          <span id="global-score-label">0 / 34 Correct (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div id="global-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+      <button type="button" class="reset-btn" onclick="openResetModal()">Reset All</button>
+    </div>
+  </footer>
+
+  <!-- Custom Non-Native Reset Confirmation Modal -->
+  <div id="reset-modal" class="modal-overlay">
+    <div class="modal-card">
+      <h3>Reset All Exercises?</h3>
+      <p>This will clear all your answers and scores across Unit 1B.</p>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn cancel" onclick="closeResetModal()">Cancel</button>
+        <button type="button" class="modal-btn confirm" onclick="resetAllExercises()">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT LOGIC (DICTIONARY WITH IPA, TTS, AND EXERCISES)
+  ===================================================================== -->
+  <script>
+    /* -----------------------------------------------------------------------
+       1. CONTEXTUAL VOCABULARY DICTIONARY WITH IPA PHONETIC TRANSCRIPTIONS
+    ----------------------------------------------------------------------- */
+    const VOCAB_DB = {
+      "champion": {
+        word: "champion",
+        speakText: "champion",
+        ipa: "/ˈtʃæmpiən/",
+        pos: "noun",
+        level: "B1",
+        chinese: "冠军；优胜者",
+        def: "A person who has won first place in a major competition or sport.",
+        context: "An Olympic champion is an athlete who wins the gold medal."
+      },
+      "capable": {
+        word: "capable",
+        speakText: "capable",
+        ipa: "/ˈkeɪpəbəl/",
+        pos: "adjective",
+        level: "B1",
+        chinese: "有能力的；能胜任的",
+        def: "Having the skill, strength, or ability needed to do something.",
+        context: "Someone who has the ability to win an Olympic gold medal."
+      },
+      "combination": {
+        word: "combination",
+        speakText: "combination",
+        ipa: "/ˌkɑːmbɪˈneɪʃən/",
+        pos: "noun",
+        level: "B1",
+        chinese: "结合；综合",
+        def: "Two or more different things joined or working together.",
+        context: "Success comes from mixing biology, environment, psychology, and hard practice."
+      },
+      "biological": {
+        word: "biological",
+        speakText: "biological",
+        ipa: "/ˌbaɪəˈlɑːdʒɪkəl/",
+        pos: "adjective",
+        level: "B2",
+        chinese: "生物学的；生理的",
+        def: "Related to the natural body structure and living processes of a person.",
+        context: "Refers to natural physical traits inside an athlete's body, like muscles and blood."
+      },
+      "environmental": {
+        word: "environmental",
+        speakText: "environmental",
+        ipa: "/ɪnˌvaɪrənˈmentl/",
+        pos: "adjective",
+        level: "B1",
+        chinese: "环境的；周围地理环境的",
+        def: "Related to the surroundings, climate, or place where a person lives and trains.",
+        context: "High-altitude mountains or local running culture shape how an athlete develops."
+      },
+      "psychological": {
+        word: "psychological",
+        speakText: "psychological",
+        ipa: "/ˌsaɪkəˈlɑːdʒɪkəl/",
+        pos: "adjective",
+        level: "B2",
+        chinese: "心理的；精神上的",
+        def: "Related to the human mind, emotions, focus, and mental toughness.",
+        context: "Managing stress and staying calm under pressure are psychological skills."
+      },
+      "factors": {
+        word: "factors",
+        speakText: "factors",
+        ipa: "/ˈfæktərz/",
+        pos: "noun",
+        level: "B1",
+        chinese: "因素；要素",
+        def: "Things that influence or help cause a particular result.",
+        context: "Genes, training, and mindset are key elements that create a super athlete."
+      },
+      "elite": {
+        word: "elite",
+        speakText: "elite",
+        ipa: "/ɪˈliːt/",
+        pos: "adjective",
+        level: "B2",
+        chinese: "精英的；顶尖的",
+        def: "Belonging to the very best, most skilled, or highest-performing group.",
+        context: "Olympic-level athletes are the top performers in the world."
+      },
+      "genetic": {
+        word: "genetic",
+        speakText: "genetic",
+        ipa: "/dʒəˈnetɪk/",
+        pos: "adjective",
+        level: "B2",
+        chinese: "基因的；遗传的",
+        def: "Passed down from parents to children through DNA before birth.",
+        context: "Some athletes are born with natural DNA advantages for speed or endurance."
+      },
+      "competitors": {
+        word: "competitors",
+        speakText: "competitors",
+        ipa: "/kəmˈpetɪtərz/",
+        pos: "noun",
+        level: "B1",
+        chinese: "参赛者；竞争者",
+        def: "People who take part in a sports contest or race against others.",
+        context: "Refers to the athletes competing in the Olympic Games."
+      },
+      "equipped": {
+        word: "equipped",
+        speakText: "equipped",
+        ipa: "/ɪˈkwɪpt/",
+        pos: "adjective",
+        level: "B2",
+        chinese: "配备有……的；具备……的",
+        def: "Naturally supplied with useful qualities, tools, or physical traits.",
+        context: "Olympic athletes are naturally built with special physical features."
+      },
+      "characteristics": {
+        word: "characteristics",
+        speakText: "characteristics",
+        ipa: "/ˌkærəktəˈrɪstɪks/",
+        pos: "noun",
+        level: "B1",
+        chinese: "特征；特点",
+        def: "Special qualities or features that make someone different from others.",
+        context: "Height, muscle fiber type, and blood oxygen capacity are physical traits."
+      },
+      "differentiate": {
+        word: "differentiate",
+        speakText: "differentiate",
+        ipa: "/ˌdɪfəˈrenʃieɪt/",
+        pos: "verb",
+        level: "B2",
+        chinese: "使有别于；区分",
+        def: "To show or make a clear difference between one person or thing and another.",
+        context: "Special body traits set Olympic athletes apart from ordinary people."
+      },
+      "skeletal": {
+        word: "skeletal",
+        speakText: "skeletal",
+        ipa: "/ˈskelɪtəl/",
+        pos: "adjective",
+        level: "C1",
+        chinese: "骨骼的（骨骼肌）",
+        def: "Connected to the bones of the skeleton to move the body.",
+        context: "'Skeletal muscles' are the voluntary muscles attached to bones that let us run and lift."
+      },
+      "fast-twitch": {
+        word: "fast-twitch",
+        speakText: "fast twitch",
+        ipa: "/ˈfæst twɪtʃ/",
+        pos: "adjective",
+        level: "C1",
+        chinese: "快缩的（快肌纤维）",
+        def: "Describing muscle fibers that contract very quickly for short bursts of power.",
+        context: "Weightlifters and sprinters rely on fast-twitch fibers for explosive strength."
+      },
+      "fibers": {
+        word: "fibers",
+        speakText: "fibers",
+        ipa: "/ˈfaɪbərz/",
+        pos: "noun",
+        level: "B2",
+        chinese: "纤维（肌纤维）",
+        def: "Thin, threadlike cells or strands that bundle together to form muscles.",
+        context: "Human muscles are made of two main types of threadlike strands: fast-twitch and slow-twitch."
+      },
+      "slow-twitch": {
+        word: "slow-twitch",
+        speakText: "slow twitch",
+        ipa: "/ˈsloʊ twɪtʃ/",
+        pos: "adjective",
+        level: "C1",
+        chinese: "慢缩的（慢肌纤维）",
+        def: "Describing muscle fibers that work steadily for a long time without getting tired easily.",
+        context: "Marathon runners have up to 90% slow-twitch fibers in their legs for endurance."
+      },
+      "muscular": {
+        word: "muscular",
+        speakText: "muscular",
+        ipa: "/ˈmʌskjələr/",
+        pos: "adjective",
+        level: "B1",
+        chinese: "肌肉发达的；强壮的",
+        def: "Having large, strong, well-developed muscles.",
+        context: "Looking huge and muscular is less important than having fast-twitch fibers inside."
+      },
+      "requirement": {
+        word: "requirement",
+        speakText: "requirement",
+        ipa: "/rɪˈkwaɪərmənt/",
+        pos: "noun",
+        level: "B1",
+        chinese: "必要条件；要求",
+        def: "Something that is necessary or needed in order to succeed.",
+        context: "Having massive muscles is not the #1 necessity for Olympic weightlifting."
+      },
+      "contain": {
+        word: "contain",
+        speakText: "contain",
+        ipa: "/kənˈteɪn/",
+        pos: "verb",
+        level: "B1",
+        chinese: "包含；含有",
+        def: "To have something inside as a part.",
+        context: "A marathon runner's leg muscles hold mostly slow-twitch fibers."
+      },
+      "generate": {
+        word: "generate",
+        speakText: "generate",
+        ipa: "/ˈdʒenəreɪt/",
+        pos: "verb",
+        level: "B2",
+        chinese: "产生；发出（能量）",
+        def: "To produce or create energy, power, or a result.",
+        context: "Slow-twitch fibers produce steady energy during long races."
+      },
+      "efficiently": {
+        word: "efficiently",
+        speakText: "efficiently",
+        ipa: "/ɪˈfɪʃəntli/",
+        pos: "adverb",
+        level: "B2",
+        chinese: "高效地；节省能量地",
+        def: "In a way that works well without wasting energy or time.",
+        context: "Elite runners use oxygen and fuel cleanly so they don't burn out early."
+      },
+      "enable": {
+        word: "enable",
+        speakText: "enable",
+        ipa: "/ɪˈneɪbəl/",
+        pos: "verb",
+        level: "B2",
+        chinese: "使能够；使成为可能",
+        def: "To make it possible for someone to do something.",
+        context: "Slow-twitch fibers make it possible for runners to keep going for hours."
+      },
+      "fatigue": {
+        word: "fatigue",
+        speakText: "fatigue",
+        ipa: "/fəˈtiːɡ/",
+        pos: "noun",
+        level: "B2",
+        chinese: "疲劳；极度劳累",
+        def: "Extreme physical or mental tiredness caused by hard effort.",
+        context: "Distance runners must manage exhaustion over a 42-kilometer race."
+      },
+      "substance": {
+        word: "substance",
+        speakText: "substance",
+        ipa: "/ˈsʌbstəns/",
+        pos: "noun",
+        level: "B1",
+        chinese: "物质",
+        def: "A particular type of solid, liquid, or chemical matter.",
+        context: "Refers to lactate, a natural chemical produced in working muscles."
+      },
+      "lactate": {
+        word: "lactate",
+        speakText: "lactate",
+        ipa: "/ˈlækteɪt/",
+        pos: "noun",
+        level: "C1",
+        chinese: "乳酸（盐）",
+        def: "A chemical produced in the muscles during intense exercise that is linked to muscle soreness.",
+        context: "When lactate builds up faster than the body clears it, muscles ache and feel heavy."
+      },
+      "remove": {
+        word: "remove",
+        speakText: "remove",
+        ipa: "/rɪˈmuːv/",
+        pos: "verb",
+        level: "B1",
+        chinese: "清除；排出",
+        def: "To take something away or clear it out of the body.",
+        context: "Average runners cannot clear lactate out of their muscles fast enough."
+      },
+      "clear": {
+        word: "clear",
+        speakText: "clear",
+        ipa: "/klɪr/",
+        pos: "verb",
+        level: "B2",
+        chinese: "清除；消除（体内物质）",
+        def: "To get rid of an unwanted substance from the body.",
+        context: "Used here as a verb meaning 'remove lactate from the muscles.'"
+      },
+      "discomfort": {
+        word: "discomfort",
+        speakText: "discomfort",
+        ipa: "/dɪsˈkʌmfərt/",
+        pos: "noun",
+        level: "B2",
+        chinese: "不适；轻微疼痛",
+        def: "A feeling of mild pain or physical unease.",
+        context: "Ordinary runners feel soreness halfway through a race."
+      },
+      "trained": {
+        word: "trained",
+        speakText: "trained",
+        ipa: "/treɪnd/",
+        pos: "adjective",
+        level: "B1",
+        chinese: "受过严格训练的",
+        def: "Having prepared through long, structured physical practice.",
+        context: "A conditioned Olympic runner delays muscle pain much longer."
+      },
+      "competition": {
+        word: "competition",
+        speakText: "competition",
+        ipa: "/ˌkɑːmpəˈtɪʃən/",
+        pos: "noun",
+        level: "B1",
+        chinese: "比赛；竞赛",
+        def: "An organized event where people try to win a race or contest.",
+        context: "Refers to an Olympic race or sporting event."
+      },
+      "reach": {
+        word: "reach",
+        speakText: "reach",
+        ipa: "/riːtʃ/",
+        pos: "verb",
+        level: "B1",
+        chinese: "伸展；划水距离远",
+        def: "To stretch out one's arms or body over a longer distance.",
+        context: "Tall swimmers have longer arms, so each stroke pulls them farther forward."
+      },
+      "gymnasts": {
+        word: "gymnasts",
+        speakText: "gymnasts",
+        ipa: "/ˈdʒɪmnæsts/",
+        pos: "noun",
+        level: "B1",
+        chinese: "体操运动员",
+        def: "Athletes who perform flips, balances, and routines on bars, beams, and mats.",
+        context: "Unlike tall swimmers, gymnasts benefit from being compact and lightweight."
+      },
+      "ease": {
+        word: "ease",
+        speakText: "ease",
+        ipa: "/iːz/",
+        pos: "noun",
+        level: "B2",
+        chinese: "轻松；自如",
+        def: "Freedom from difficulty or great effort.",
+        context: "'With greater ease' means spinning and flipping in the air more smoothly."
+      },
+      "suffer": {
+        word: "suffer",
+        speakText: "suffer",
+        ipa: "/ˈsʌfər/",
+        pos: "verb",
+        level: "B1",
+        chinese: "遭受；经受（损伤）",
+        def: "To experience pain, injury, or harm.",
+        context: "Lighter gymnasts put less impact force on their joints when landing."
+      },
+      "damage": {
+        word: "damage",
+        speakText: "damage",
+        ipa: "/ˈdæmɪdʒ/",
+        pos: "noun",
+        level: "B1",
+        chinese: "损伤；伤害",
+        def: "Physical harm or injury to the body.",
+        context: "Refers to joint or bone injury from high-impact landings."
+      },
+      "enhanced": {
+        word: "enhanced",
+        speakText: "enhanced",
+        ipa: "/ɪnˈhænst/",
+        pos: "verb",
+        level: "B2",
+        chinese: "增强；提高",
+        def: "Improved or made stronger in quality or ability.",
+        context: "Living in high mountains naturally boosts an athlete's running ability."
+      },
+      "altitudes": {
+        word: "altitudes",
+        speakText: "altitudes",
+        ipa: "/ˈæltɪtuːdz/",
+        pos: "noun",
+        level: "B2",
+        chinese: "海拔；高地",
+        def: "Heights above sea level, such as high mountain regions.",
+        context: "At high altitudes, the air has less oxygen, so the body adapts by making more red blood cells."
+      },
+      "hemoglobin": {
+        word: "hemoglobin",
+        speakText: "hemoglobin",
+        ipa: "/ˈhiːməˌɡloʊbɪn/",
+        pos: "noun",
+        level: "C1",
+        chinese: "血红蛋白",
+        def: "A protein in red blood cells that carries oxygen from the lungs to the muscles.",
+        context: "More hemoglobin delivers oxygen faster to working leg muscles during a marathon."
+      },
+      "oxygen": {
+        word: "oxygen",
+        speakText: "oxygen",
+        ipa: "/ˈɑːksɪdʒən/",
+        pos: "noun",
+        level: "B1",
+        chinese: "氧气",
+        def: "A gas in the air that humans and muscles need to survive and produce energy.",
+        context: "Carried through the bloodstream by hemoglobin to fuel muscles."
+      },
+      "cultural": {
+        word: "cultural",
+        speakText: "cultural",
+        ipa: "/ˈkʌltʃərəl/",
+        pos: "adjective",
+        level: "B1",
+        chinese: "文化的；生活习俗的",
+        def: "Related to the customs, habits, and way of life of a group of people.",
+        context: "Daily habits in a community—like running to school—can build athletic endurance."
+      },
+      "due to": {
+        word: "due to",
+        speakText: "due to",
+        ipa: "/ˈduː tuː/",
+        pos: "preposition",
+        level: "B1",
+        chinese: "由于；归因于",
+        def: "Caused by or because of something.",
+        context: "Tegla Loroupe credits both mountain altitude and childhood running for her wins."
+      },
+      "background": {
+        word: "background",
+        speakText: "background",
+        ipa: "/ˈbækɡraʊnd/",
+        pos: "noun",
+        level: "B1",
+        chinese: "背景；成长经历",
+        def: "A person's upbringing, family life, and past experiences.",
+        context: "Growing up in rural Kenya shaped her daily physical routine."
+      },
+      "punished": {
+        word: "punished",
+        speakText: "punished",
+        ipa: "/ˈpʌnɪʃt/",
+        pos: "verb",
+        level: "B1",
+        chinese: "受惩罚；被责罚",
+        def: "Given a penalty or discipline for doing something wrong, such as arriving late.",
+        context: "Fear of being disciplined at school motivated young Tegla to run fast every morning."
+      },
+      "genes": {
+        word: "genes",
+        speakText: "genes",
+        ipa: "/dʒiːnz/",
+        pos: "noun",
+        level: "B2",
+        chinese: "基因",
+        def: "Units of DNA inherited from parents that control physical traits.",
+        context: "Natural DNA alone is not enough without dedicated training."
+      },
+      "maintain": {
+        word: "maintain",
+        speakText: "maintain",
+        ipa: "/meɪnˈteɪn/",
+        pos: "verb",
+        level: "B2",
+        chinese: "保持；维持",
+        def: "To keep something at the same high level over time.",
+        context: "Athletes must keep training to stay at peak performance."
+      },
+      "perfect": {
+        word: "perfect",
+        speakText: "perfect",
+        ipa: "/pərˈfekt/",
+        pos: "verb",
+        level: "B2",
+        chinese: "使完美；精益求精",
+        def: "To practice a skill until there are no mistakes at all.",
+        context: "Note the verb pronunciation /pərˈfekt/ (stress on second syllable), meaning 'make flawless.'"
+      },
+      "motions": {
+        word: "motions",
+        speakText: "motions",
+        ipa: "/ˈmoʊʃənz/",
+        pos: "noun",
+        level: "B1",
+        chinese: "动作；运动姿态",
+        def: "Specific physical movements of the body.",
+        context: "Repeating exact body movements thousands of times builds muscle memory."
+      },
+      "automatic": {
+        word: "automatic",
+        speakText: "automatic",
+        ipa: "/ˌɔːtəˈmætɪk/",
+        pos: "adjective",
+        level: "B1",
+        chinese: "自动的；不假思索的",
+        def: "Happening naturally without needing to stop and think.",
+        context: "After thousands of repetitions, a diver's body moves without conscious thought."
+      },
+      "takeoff": {
+        word: "takeoff",
+        speakText: "takeoff",
+        ipa: "/ˈteɪkɔːf/",
+        pos: "noun",
+        level: "B2",
+        chinese: "起跳；腾空",
+        def: "The moment a diver or jumper leaves the board or ground into the air.",
+        context: "From leaving the diving board to hitting the pool takes under three seconds."
+      },
+      "reflex": {
+        word: "reflex",
+        speakText: "reflex",
+        ipa: "/ˈriːfleks/",
+        pos: "noun",
+        level: "B2",
+        chinese: "本能反应；条件反射",
+        def: "An instant, automatic body reaction that happens faster than conscious thought.",
+        context: "Divers have no time to think mid-air; every twist must be an instant physical reaction."
+      },
+      "physically": {
+        word: "physically",
+        speakText: "physically",
+        ipa: "/ˈfɪzɪkli/",
+        pos: "adverb",
+        level: "B1",
+        chinese: "身体上；体能上",
+        def: "In a way that relates to the body and bodily strength.",
+        context: "Contrasts bodily fitness with mental (psychological) health."
+      },
+      "fit": {
+        word: "fit",
+        speakText: "fit",
+        ipa: "/fɪt/",
+        pos: "adjective",
+        level: "B1",
+        chinese: "健康的；体格健壮的",
+        def: "Healthy, strong, and in good physical condition from exercise.",
+        context: "Athletes need both strong bodies and healthy minds."
+      },
+      "psychologically": {
+        word: "psychologically",
+        speakText: "psychologically",
+        ipa: "/ˌsaɪkəˈlɑːdʒɪkli/",
+        pos: "adverb",
+        level: "B2",
+        chinese: "心理上；精神上",
+        def: "In a way that relates to the mind and emotional well-being.",
+        context: "Athletes must be mentally strong to survive exhausting training schedules."
+      },
+      "psychologist": {
+        word: "psychologist",
+        speakText: "psychologist",
+        ipa: "/saɪˈkɑːlədʒɪst/",
+        pos: "noun",
+        level: "B1",
+        chinese: "心理学家；心理咨询师",
+        def: "A trained specialist who studies the mind and helps people manage emotions and stress.",
+        context: "Sean McCann helps Olympic athletes stay focused and handle competition stress."
+      },
+      "handle": {
+        word: "handle",
+        speakText: "handle",
+        ipa: "/ˈhændəl/",
+        pos: "verb",
+        level: "B1",
+        chinese: "应对；承受",
+        def: "To cope with or manage a difficult task or heavy pressure.",
+        context: "Without mental strength, athletes would break down under intense training."
+      },
+      "training loads": {
+        word: "training loads",
+        speakText: "training loads",
+        ipa: "/ˈtreɪnɪŋ loʊdz/",
+        pos: "noun phrase",
+        level: "B2",
+        chinese: "训练负荷；训练强度",
+        def: "The total amount and intensity of physical exercise an athlete has to complete.",
+        context: "Olympic coaches push athletes with heavy daily workout schedules."
+      },
+      "managing": {
+        word: "managing",
+        speakText: "managing",
+        ipa: "/ˈmænɪdʒɪŋ/",
+        pos: "verb",
+        level: "B1",
+        chinese: "控制；调节（焦虑情绪）",
+        def: "Successfully controlling or dealing with a difficult feeling or situation.",
+        context: "Keeping nervousness under control during big competitions."
+      },
+      "anxiety": {
+        word: "anxiety",
+        speakText: "anxiety",
+        ipa: "/æŋˈzaɪəti/",
+        pos: "noun",
+        level: "B2",
+        chinese: "焦虑；紧张不安",
+        def: "A strong feeling of worry, nervousness, or fear about what might happen.",
+        context: "Olympic athletes feel huge nervousness before competing on the world stage."
+      },
+      "adjust": {
+        word: "adjust",
+        speakText: "adjust",
+        ipa: "/əˈdʒʌst/",
+        pos: "verb",
+        level: "B1",
+        chinese: "适应；调整",
+        def: "To adapt or change your mindset/behavior to deal with a new or difficult situation.",
+        context: "How athletes adapt mentally to high-stakes Olympic pressure."
+      },
+      "intense": {
+        word: "intense",
+        speakText: "intense",
+        ipa: "/ɪnˈtens/",
+        pos: "adjective",
+        level: "B2",
+        chinese: "极大的；强烈的",
+        def: "Very strong, extreme, or serious.",
+        context: "Describes the extreme stress of competing for an Olympic medal."
+      },
+      "pressure": {
+        word: "pressure",
+        speakText: "pressure",
+        ipa: "/ˈpreʃər/",
+        pos: "noun",
+        level: "B1",
+        chinese: "压力；重压",
+        def: "Stress or expectations placed on someone to succeed.",
+        context: "Millions of people watching creates immense stress for divers."
+      },
+      "humor": {
+        word: "humor",
+        speakText: "humor",
+        ipa: "/ˈhjuːmər/",
+        pos: "noun",
+        level: "B1",
+        chinese: "幽默；幽默感",
+        def: "The ability to find things funny or use lighthearted thoughts to relax.",
+        context: "Greg Louganis used funny thoughts about his mom to stop overthinking."
+      },
+      "compliment": {
+        word: "compliment",
+        speakText: "compliment",
+        ipa: "/ˈkɑːmplɪment/",
+        pos: "verb",
+        level: "B2",
+        chinese: "称赞；夸奖",
+        def: "To say something kind or admiring about someone's effort or appearance.",
+        context: "Even if he made a bad dive, his supportive mom would praise the big splash."
+      },
+      "splash": {
+        word: "splash",
+        speakText: "splash",
+        ipa: "/splæʃ/",
+        pos: "noun",
+        level: "B1",
+        chinese: "水花；溅水声",
+        def: "Water thrown into the air when something hits a pool.",
+        context: "In diving, a tiny splash means a great dive, while a big splash means a mistake—making his mom's imagined praise funny."
+      }
+    };
+
+    /* -----------------------------------------------------------------------
+       2. EXERCISE DATA (PAGES 18–20)
+    ----------------------------------------------------------------------- */
+    const MC_QUESTIONS = [
+      {
+        id: 1,
+        skill: "GIST",
+        q: "What is this reading mainly about?",
+        options: [
+          { k: "a", text: "how to qualify for the Olympics" },
+          { k: "b", text: "factors that make someone a super athlete" },
+          { k: "c", text: "the different muscle types of a super athlete" },
+          { k: "d", text: "the size of a super athlete" }
+        ],
+        ans: "b",
+        exp: "Paragraph A introduces the main topic: 'a combination of biological, environmental, and psychological factors, as well as training and practice, all go into making a super athlete.'"
+      },
+      {
+        id: 2,
+        skill: "INFERENCE",
+        q: "Having a lot of slow-twitch muscle fibers is particularly important for _____________.",
+        options: [
+          { k: "a", text: "long-distance cyclists" },
+          { k: "b", text: "table-tennis players" },
+          { k: "c", text: "divers" },
+          { k: "d", text: "weightlifters" }
+        ],
+        ans: "a",
+        exp: "Slow-twitch fibers enable athletes to control fatigue and keep moving for a long time—essential for endurance sports like marathons and long-distance cycling."
+      },
+      {
+        id: 3,
+        skill: "DETAIL",
+        q: "When lactate builds up in their muscles, people feel _____________.",
+        options: [
+          { k: "a", text: "strength" },
+          { k: "b", text: "energy" },
+          { k: "c", text: "pain" },
+          { k: "d", text: "dizziness" }
+        ],
+        ans: "c",
+        exp: "Paragraph C states that tiredness, muscle pain, and difficulty breathing 'are caused when the muscles produce high amounts of a substance called lactate...'"
+      },
+      {
+        id: 4,
+        skill: "MAIN IDEA",
+        q: "What is the main idea of paragraph F?",
+        options: [
+          { k: "a", text: "Genes are an important part of athletic success." },
+          { k: "b", text: "Marathon runners must train hard to succeed." },
+          { k: "c", text: "Divers must train to be successful." },
+          { k: "d", text: "Success in sports comes from a lot of practice." }
+        ],
+        ans: "d",
+        exp: "Paragraph F opens with its topic sentence: 'Although genes, environment, and even culture play a part in becoming an elite athlete, training and practice are needed to succeed.'"
+      },
+      {
+        id: 5,
+        skill: "INFERENCE",
+        q: "What statement would diver Greg Louganis probably agree with?",
+        options: [
+          { k: "a", text: "Athletes cannot perform well unless they are under pressure." },
+          { k: "b", text: "It’s important to practice and train hard, but not take things too seriously." },
+          { k: "c", text: "A professional athlete should think carefully about each movement." },
+          { k: "d", text: "It’s important to joke with your teammates before you perform any sport." }
+        ],
+        ans: "b",
+        exp: "Louganis emphasizes repeating dives thousands of times (paragraph F) while using humor so he doesn't overthink under pressure (paragraph G)."
+      }
+    ];
+
+    const VENN_ITEMS = [
+      { key: "a", label: "a. training", ans: "both" },
+      { key: "b", label: "b. slow-twitch muscles", ans: "marathon" },
+      { key: "c", label: "c. practicing repeated motions", ans: "gymnasts" },
+      { key: "d", label: "d. small body size", ans: "gymnasts" },
+      { key: "e", label: "e. psychological health", ans: "both" },
+      { key: "f", label: "f. ability to control fatigue and keep moving for a long time", ans: "marathon" }
+    ];
+
+    const SCAN_A_ITEMS = [
+      {
+        id: 1,
+        prompt: "1. the height of most male champion swimmers",
+        placeholder: "e.g., 180 cm or taller",
+        displayAns: "180 cm or taller",
+        validate: (v) => v.includes("180")
+      },
+      {
+        id: 2,
+        prompt: "2. three countries with high altitudes",
+        placeholder: "e.g., Kenya, Ethiopia, and Morocco",
+        displayAns: "Kenya, Ethiopia, and Morocco",
+        validate: (v) => v.includes("kenya") && v.includes("ethiopia") && v.includes("morocco")
+      },
+      {
+        id: 3,
+        prompt: "3. the chemical element that hemoglobin carries in our blood",
+        placeholder: "e.g., oxygen",
+        displayAns: "oxygen",
+        validate: (v) => v.includes("oxygen")
+      },
+      {
+        id: 4,
+        prompt: "4. the person who won four Olympic medals in diving",
+        placeholder: "e.g., Greg Louganis",
+        displayAns: "Greg Louganis",
+        validate: (v) => v.includes("louganis")
+      },
+      {
+        id: 5,
+        prompt: "5. the place where sports psychologist Sean McCann works",
+        placeholder: "e.g., the Olympic Training Center in the United States",
+        displayAns: "the Olympic Training Center in the United States",
+        validate: (v) => v.includes("olympic training center") || v.includes("united states")
+      }
+    ];
+
+    const SCAN_B_ITEMS = [
+      { id: 1, text: "1. Genes are an important factor in becoming an elite athlete.", ans: "T" },
+      { id: 2, text: "2. A marathon runner’s legs can contain up to 90 percent slow-twitch muscle fibers.", ans: "T" },
+      { id: 3, text: "3. Tegla Loroupe hasn’t won a marathon.", ans: "F" },
+      { id: 4, text: "4. Most dives take more than three seconds to complete.", ans: "F" }
+    ];
+
+    const CT_PROMPTS = {
+      "diet": "<strong>Diet:</strong> How do traditional foods (e.g., high-protein, high-carb, or vegetarian diets) influence an athlete's energy and muscle recovery?",
+      "education": "<strong>Education:</strong> How do school sports programs, PE classes, or academic pressure affect young athletes' training time?",
+      "family": "<strong>Family:</strong> How does family encouragement, financial support, or athletic tradition shape a future champion?",
+      "gender roles": "<strong>Gender roles:</strong> In some cultures, are men and women encouraged equally to participate in certain sports?",
+      "religion": "<strong>Religion:</strong> How might religious practices—such as fasting periods, modesty rules, or community values—impact training and competition?"
+    };
+
+    const VOCAB_WORD_BOX = [
+      "adjust", "automatic", "champion", "differentiate", "elite",
+      "enhance", "generate", "genetic", "psychological", "require"
+    ];
+
+    const VOCAB_A_ANSWERS = {
+      1: ["elite"],
+      2: ["required"],
+      3: ["enhanced"],
+      4: ["differentiated"],
+      5: ["adjustments", "adjustment"],
+      6: ["psychological"]
+    };
+
+    const VOCAB_B_ITEMS = [
+      { id: 1, def: "1. the winner of a competition", ans: ["champion"], display: "champion" },
+      { id: 2, def: "2. to produce or cause something to begin", ans: ["generate"], display: "generate" },
+      { id: 3, def: "3. relating to your DNA", ans: ["genetic"], display: "genetic" },
+      { id: 4, def: "4. to move or change something slightly", ans: ["adjust"], display: "adjust" },
+      { id: 5, def: "5. happening without thought", ans: ["automatic"], display: "automatic" }
+    ];
+
+    const VOCAB_C_ITEMS = [
+      { id: 1, prompt: "1. human cultures", ans: ["anthropology"], display: "anthropology" },
+      { id: 2, prompt: "2. living things", ans: ["biology"], display: "biology" },
+      { id: 3, prompt: "3. physical structures of Earth", ans: ["geology"], display: "geology" }
+    ];
+
+    /* -----------------------------------------------------------------------
+       3. STATE & INITIALIZATION
+    ----------------------------------------------------------------------- */
+    const state = {
+      hintsOn: true,
+      activeWordEl: null,
+      currentWordKey: null,
+      focusedVaInput: null,
+      mcChoice: {},
+      vennChoice: {},
+      tfChoice: {},
+      scores: {
+        mc: 0,      // 5
+        venn: 0,    // 6
+        scanA: 0,   // 5
+        scanB: 0,   // 4
+        vocabA: 0,  // 6
+        vocabB: 0,  // 5
+        vocabC: 0   // 3  => Total = 34 items
+      }
+    };
+    const TOTAL_QUESTIONS = 34;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderMC();
+      renderVenn();
+      renderScanA();
+      renderScanB();
+      renderVocabWordBank();
+      renderVocabB();
+      renderVocabC();
+      setupTabs();
+      setupVocabInteraction();
+      setupCriticalThinking();
+      updateGlobalProgress();
+    });
+
+    /* -----------------------------------------------------------------------
+       4. TAB SWITCHING & HINTS TOGGLE
+    ----------------------------------------------------------------------- */
+    function setupTabs() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      const toggleBtn = document.getElementById("hints-toggle-btn");
+      const label = document.getElementById("hints-label");
+      toggleBtn.addEventListener("click", () => {
+        state.hintsOn = !state.hintsOn;
+        document.body.classList.toggle("hide-vocab-hints", !state.hintsOn);
+        toggleBtn.setAttribute("aria-pressed", String(state.hintsOn));
+        label.textContent = state.hintsOn ? "Vocab Hints: ON" : "Vocab Hints: OFF";
+      });
+    }
+
+    function switchTab(tabId) {
+      closeVocabPopover();
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle("active", active);
+        if (active) {
+          btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === `tab-${tabId}`);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* -----------------------------------------------------------------------
+       5. VOCABULARY POPOVER & WEB SPEECH API PRONUNCIATION
+    ----------------------------------------------------------------------- */
+    function setupVocabInteraction() {
+      document.addEventListener("click", (e) => {
+        const wordEl = e.target.closest(".vocab-word");
+        if (wordEl) {
+          e.stopPropagation();
+          openVocabPopover(wordEl, wordEl.dataset.vocab);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("vocab-word")) {
+          e.preventDefault();
+          openVocabPopover(e.target, e.target.dataset.vocab);
+        } else if (e.key === "Escape") {
+          closeVocabPopover();
+        }
+      });
+    }
+
+    function openVocabPopover(el, key) {
+      const data = VOCAB_DB[key];
+      if (!data) return;
+
+      if (state.activeWordEl) {
+        state.activeWordEl.classList.remove("active-word");
+      }
+      state.activeWordEl = el;
+      state.currentWordKey = key;
+      el.classList.add("active-word");
+
+      document.getElementById("vp-word").textContent = data.word;
+      document.getElementById("vp-ipa").textContent = data.ipa;
+      document.getElementById("vp-pos").textContent = data.pos;
+      document.getElementById("vp-level").textContent = data.level;
+      document.getElementById("vp-chinese").textContent = data.chinese;
+      document.getElementById("vp-def").textContent = data.def;
+      document.getElementById("vp-context").textContent = data.context;
+
+      document.getElementById("vocab-backdrop").classList.add("open");
+      document.getElementById("vocab-popover").classList.add("open");
+    }
+
+    function closeVocabPopover() {
+      if (state.activeWordEl) {
+        state.activeWordEl.classList.remove("active-word");
+        state.activeWordEl = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      const speakBtn = document.getElementById("tts-speak-btn");
+      speakBtn.classList.remove("speaking");
+      document.getElementById("vocab-backdrop").classList.remove("open");
+      document.getElementById("vocab-popover").classList.remove("open");
+    }
+
+    function speakCurrentWord() {
+      if (!state.currentWordKey) return;
+      const data = VOCAB_DB[state.currentWordKey];
+      if (!data) return;
+
+      const speakBtn = document.getElementById("tts-speak-btn");
+      if (!("speechSynthesis" in window)) {
+        speakBtn.querySelector("span:last-child").textContent = "No Audio";
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(data.speakText || data.word);
+      utterance.lang = "en-US";
+      utterance.rate = 0.9;
+
+      // Prefer a natural English voice if available
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang === "en-US" && !v.localService)
+                   || voices.find(v => v.lang.startsWith("en-US"))
+                   || voices.find(v => v.lang.startsWith("en"));
+      if (enVoice) utterance.voice = enVoice;
+
+      utterance.onstart = () => speakBtn.classList.add("speaking");
+      utterance.onend = () => speakBtn.classList.remove("speaking");
+      utterance.onerror = () => speakBtn.classList.remove("speaking");
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    /* -----------------------------------------------------------------------
+       6. TAB 2: READING COMPREHENSION (MC + VENN DIAGRAM)
+    ----------------------------------------------------------------------- */
+    function renderMC() {
+      const container = document.getElementById("mc-container");
+      container.innerHTML = MC_QUESTIONS.map(item => `
+        <div class="mc-item">
+          <div class="mc-q-header">
+            <span class="section-tag blue">${item.skill}</span>
+            <span style="font-size:11px;font-weight:700;color:#94A3B8;">Q${item.id}</span>
+          </div>
+          <p class="mc-q-text">${item.id}. ${item.q}</p>
+          <div class="mc-options">
+            ${item.options.map(opt => `
+              <button type="button" class="mc-opt-btn" data-mc-q="${item.id}" data-mc-k="${opt.k}" onclick="selectMC(${item.id}, '${opt.k}')">
+                <span class="mc-letter">${opt.k}</span>
+                <span>${opt.text}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="mc-feedback" id="mc-fb-${item.id}"></div>
+        </div>
+      `).join("");
+    }
+
+    function selectMC(qId, key) {
+      state.mcChoice[qId] = key;
+      document.querySelectorAll(`[data-mc-q="${qId}"]`).forEach(btn => {
+        btn.classList.remove("correct", "incorrect");
+        btn.classList.toggle("selected", btn.dataset.mcK === key);
+      });
+      const fb = document.getElementById(`mc-fb-${qId}`);
+      fb.classList.remove("visible", "ok", "no");
+    }
+
+    function checkMC() {
+      let score = 0;
+      MC_QUESTIONS.forEach(item => {
+        const chosen = state.mcChoice[item.id];
+        const fb = document.getElementById(`mc-fb-${item.id}`);
+        fb.classList.remove("ok", "no");
+        fb.classList.add("visible");
+
+        document.querySelectorAll(`[data-mc-q="${item.id}"]`).forEach(btn => {
+          const k = btn.dataset.mcK;
+          btn.classList.remove("selected");
+          if (k === item.ans) {
+            btn.classList.add("correct");
+          } else if (k === chosen && chosen !== item.ans) {
+            btn.classList.add("incorrect");
+          }
+        });
+
+        if (chosen === item.ans) {
+          score++;
+          fb.classList.add("ok");
+          fb.innerHTML = `<strong>✓ Correct!</strong> ${item.exp}`;
+        } else {
+          fb.classList.add("no");
+          fb.innerHTML = `<strong>✗ Answer: (${item.ans})</strong> — ${item.exp}`;
+        }
+      });
+
+      state.scores.mc = score;
+      const pill = document.getElementById("mc-score");
+      pill.textContent = `${score} / 5`;
+      pill.classList.add("visible");
+      updateGlobalProgress();
+    }
+
+    /* Venn Diagram */
+    function renderVenn() {
+      const container = document.getElementById("venn-items-container");
+      container.innerHTML = VENN_ITEMS.map(item => `
+        <div class="venn-item-row">
+          <div class="venn-item-label">${item.label}</div>
+          <div class="venn-btn-group">
+            <button type="button" class="venn-choice-btn" data-vk="${item.key}" data-cat="marathon" onclick="selectVenn('${item.key}', 'marathon')">Marathon</button>
+            <button type="button" class="venn-choice-btn" data-vk="${item.key}" data-cat="both" onclick="selectVenn('${item.key}', 'both')">Both</button>
+            <button type="button" class="venn-choice-btn" data-vk="${item.key}" data-cat="gymnasts" onclick="selectVenn('${item.key}', 'gymnasts')">Gymnasts</button>
+          </div>
+        </div>
+      `).join("");
+      updateVennPreview();
+    }
+
+    function selectVenn(itemKey, category) {
+      state.vennChoice[itemKey] = category;
+      document.querySelectorAll(`[data-vk="${itemKey}"]`).forEach(btn => {
+        btn.classList.remove("correct", "incorrect");
+        btn.classList.toggle("selected", btn.dataset.cat === category);
+      });
+      updateVennPreview();
+    }
+
+    function updateVennPreview() {
+      const zones = {
+        marathon: document.getElementById("venn-zone-marathon"),
+        both: document.getElementById("venn-zone-both"),
+        gymnasts: document.getElementById("venn-zone-gymnasts")
+      };
+      Object.values(zones).forEach(z => z.innerHTML = "");
+
+      VENN_ITEMS.forEach(item => {
+        const chosen = state.vennChoice[item.key];
+        if (chosen && zones[chosen]) {
+          const badge = document.createElement("span");
+          badge.className = "venn-pill";
+          badge.textContent = item.key;
+          zones[chosen].appendChild(badge);
+        }
+      });
+    }
+
+    function checkVenn() {
+      let score = 0;
+      VENN_ITEMS.forEach(item => {
+        const chosen = state.vennChoice[item.key];
+        if (chosen === item.ans) score++;
+        document.querySelectorAll(`[data-vk="${item.key}"]`).forEach(btn => {
+          btn.classList.remove("selected");
+          if (btn.dataset.cat === item.ans) {
+            btn.classList.add("correct");
+          } else if (btn.dataset.cat === chosen && chosen !== item.ans) {
+            btn.classList.add("incorrect");
+          }
+        });
+      });
+
+      state.scores.venn = score;
+      const pill = document.getElementById("venn-score");
+      pill.textContent = `${score} / 6`;
+      pill.classList.add("visible");
+      updateGlobalProgress();
+    }
+
+    /* -----------------------------------------------------------------------
+       7. TAB 3: READING SKILL (SCANNING A & B + CRITICAL THINKING)
+    ----------------------------------------------------------------------- */
+    function renderScanA() {
+      const container = document.getElementById("scan-a-container");
+      container.innerHTML = SCAN_A_ITEMS.map(item => `
+        <div class="scan-row">
+          <label class="scan-label" for="scan-a-inp-${item.id}">${item.prompt}</label>
+          <input id="scan-a-inp-${item.id}" type="text" class="text-input scan-a-input" data-sid="${item.id}" placeholder="${item.placeholder}" autocomplete="off" />
+          <div id="scan-a-hint-${item.id}" class="hint-ans">Answer: ${item.displayAns}</div>
+        </div>
+      `).join("");
+    }
+
+    function checkScanA() {
+      let score = 0;
+      SCAN_A_ITEMS.forEach(item => {
+        const inp = document.getElementById(`scan-a-inp-${item.id}`);
+        const hint = document.getElementById(`scan-a-hint-${item.id}`);
+        const val = inp.value.trim().toLowerCase();
+        const ok = item.validate(val);
+
+        inp.classList.remove("correct", "incorrect");
+        inp.classList.add(ok ? "correct" : "incorrect");
+        hint.classList.add("visible");
+        if (ok) score++;
+      });
+
+      state.scores.scanA = score;
+      const pill = document.getElementById("scan-a-score");
+      pill.textContent = `${score} / 5`;
+      pill.classList.add("visible");
+      updateGlobalProgress();
+    }
+
+    function renderScanB() {
+      const container = document.getElementById("scan-b-container");
+      container.innerHTML = SCAN_B_ITEMS.map(item => `
+        <div class="tf-row">
+          <div class="tf-statement">${item.text}</div>
+          <div class="tf-btns">
+            <button type="button" class="tf-btn" data-tf-id="${item.id}" data-tf-val="T" onclick="selectTF(${item.id}, 'T')">T</button>
+            <button type="button" class="tf-btn" data-tf-id="${item.id}" data-tf-val="F" onclick="selectTF(${item.id}, 'F')">F</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectTF(id, val) {
+      state.tfChoice[id] = val;
+      document.querySelectorAll(`[data-tf-id="${id}"]`).forEach(btn => {
+        btn.classList.remove("correct", "incorrect");
+        btn.classList.toggle("selected", btn.dataset.tfVal === val);
+      });
+    }
+
+    function checkScanB() {
+      let score = 0;
+      SCAN_B_ITEMS.forEach(item => {
+        const chosen = state.tfChoice[item.id];
+        if (chosen === item.ans) score++;
+        document.querySelectorAll(`[data-tf-id="${item.id}"]`).forEach(btn => {
+          btn.classList.remove("selected");
+          if (btn.dataset.tfVal === item.ans) {
+            btn.classList.add("correct");
+          } else if (btn.dataset.tfVal === chosen && chosen !== item.ans) {
+            btn.classList.add("incorrect");
+          }
+        });
+      });
+
+      state.scores.scanB = score;
+      const pill = document.getElementById("scan-b-score");
+      pill.textContent = `${score} / 4`;
+      pill.classList.add("visible");
+      updateGlobalProgress();
+    }
+
+    function setupCriticalThinking() {
+      const promptBox = document.getElementById("ct-prompt-text");
+      document.querySelectorAll(".ct-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll(".ct-chip").forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+          promptBox.innerHTML = CT_PROMPTS[chip.dataset.factor] || "";
+        });
+      });
+    }
+
+    /* -----------------------------------------------------------------------
+       8. TAB 4: VOCABULARY PRACTICE (A, B, C)
+    ----------------------------------------------------------------------- */
+    function renderVocabWordBank() {
+      const bank = document.getElementById("vocab-word-bank");
+      bank.innerHTML = VOCAB_WORD_BOX.map(w => `
+        <button type="button" class="wb-chip" onclick="insertWordToVA('${w}')">${w}</button>
+      `).join("");
+
+      document.querySelectorAll(".va-input").forEach(inp => {
+        inp.addEventListener("focus", () => { state.focusedVaInput = inp; });
+      });
+    }
+
+    function insertWordToVA(word) {
+      let target = state.focusedVaInput;
+      if (!target) {
+        target = Array.from(document.querySelectorAll(".va-input")).find(i => !i.value.trim())
+              || document.querySelector(".va-input");
+      }
+      if (target) {
+        target.value = word;
+        target.focus();
+      }
+    }
+
+    function checkVocabA() {
+      let score = 0;
+      document.querySelectorAll(".va-input").forEach(inp => {
+        const id = Number(inp.dataset.va);
+        const val = inp.value.trim().toLowerCase();
+        const ok = VOCAB_A_ANSWERS[id].includes(val);
+
+        inp.classList.remove("correct", "incorrect");
+        inp.classList.add(ok ? "correct" : "incorrect");
+        if (ok) score++;
+      });
+
+      const hint = document.getElementById("va-hint");
+      hint.classList.add("visible");
+      hint.innerHTML = "Answers: 1. elite &nbsp;|&nbsp; 2. required &nbsp;|&nbsp; 3. enhanced &nbsp;|&nbsp; 4. differentiated &nbsp;|&nbsp; 5. adjustments &nbsp;|&nbsp; 6. psychological";
+
+      state.scores.vocabA = score;
+      const pill = document.getElementById("va-score");
+      pill.textContent = `${score} / 6`;
+      pill.classList.add("visible");
+      updateGlobalProgress();
+    }
+
+    function renderVocabB() {
+      const container = document.getElementById("vocab-b-container");
+      container.innerHTML = VOCAB_B_ITEMS.map(item => `
+        <div class="scan-row">
+          <label class="scan-label" for="vb-inp-${item.id}">${item.def}</label>
+          <input id="vb-inp-${item.id}" type="text" class="text-input vb-input" placeholder="word from box A" autocomplete="off" autocapitalize="none" />
+          <div id="vb-hint-${item.id}" class="hint-ans">Answer: ${item.display}</div>
+        </div>
+      `).join("");
+    }
+
+    function checkVocabB() {
+      let score = 0;
+      VOCAB_B_ITEMS.forEach(item => {
+        const inp = document.getElementById(`vb-inp-${item.id}`);
+        const hint = document.getElementById(`vb-hint-${item.id}`);
+        const val = inp.value.trim().toLowerCase();
+        const ok = item.ans.includes(val);
+
+        inp.classList.remove("correct", "incorrect");
+        inp.classList.add(ok ? "correct" : "incorrect");
+        hint.classList.add("visible");
+        if (ok) score++;
+      });
+
+      state.scores.vocabB = score;
+      const pill = document.getElementById("vb-score");
+      pill.textContent = `${score} / 5`;
+      pill.classList.add("visible");
+      updateGlobalProgress();
+    }
+
+    function renderVocabC() {
+      const container = document.getElementById("vocab-c-container");
+      container.innerHTML = VOCAB_C_ITEMS.map(item => `
+        <div class="scan-row" style="background-color:#FFFFFF;">
+          <label class="scan-label" for="vc-inp-${item.id}">${item.prompt}</label>
+          <input id="vc-inp-${item.id}" type="text" class="text-input vc-input" placeholder="prefix + ology" autocomplete="off" autocapitalize="none" />
+          <div id="vc-hint-${item.id}" class="hint-ans">Answer: ${item.display}</div>
+        </div>
+      `).join("");
+    }
+
+    function checkVocabC() {
+      let score = 0;
+      VOCAB_C_ITEMS.forEach(item => {
+        const inp = document.getElementById(`vc-inp-${item.id}`);
+        const hint = document.getElementById(`vc-hint-${item.id}`);
+        const val = inp.value.trim().toLowerCase();
+        const ok = item.ans.includes(val);
+
+        inp.classList.remove("correct", "incorrect");
+        inp.classList.add(ok ? "correct" : "incorrect");
+        hint.classList.add("visible");
+        if (ok) score++;
+      });
+
+      state.scores.vocabC = score;
+      const pill = document.getElementById("vc-score");
+      pill.textContent = `${score} / 3`;
+      pill.classList.add("visible");
+      updateGlobalProgress();
+    }
+
+    /* -----------------------------------------------------------------------
+       9. GLOBAL PROGRESS & RESET FLOW
+    ----------------------------------------------------------------------- */
+    function updateGlobalProgress() {
+      const total = Object.values(state.scores).reduce((a, b) => a + b, 0);
+      const pct = Math.round((total / TOTAL_QUESTIONS) * 100);
+      document.getElementById("global-score-label").textContent = `${total} / ${TOTAL_QUESTIONS} Correct (${pct}%)`;
+      document.getElementById("global-progress-fill").style.width = `${pct}%`;
+    }
+
+    function openResetModal() {
+      document.getElementById("reset-modal").classList.add("open");
+    }
+
+    function closeResetModal() {
+      document.getElementById("reset-modal").classList.remove("open");
+    }
+
+    function resetAllExercises() {
+      closeResetModal();
+      closeVocabPopover();
+
+      state.mcChoice = {};
+      state.vennChoice = {};
+      state.tfChoice = {};
+      state.focusedVaInput = null;
+      Object.keys(state.scores).forEach(k => state.scores[k] = 0);
+
+      renderMC();
+      renderVenn();
+      renderScanA();
+      renderScanB();
+      renderVocabB();
+      renderVocabC();
+
+      document.querySelectorAll(".va-input").forEach(inp => {
+        inp.value = "";
+        inp.classList.remove("correct", "incorrect");
+      });
+
+      document.getElementById("va-hint").classList.remove("visible");
+      document.getElementById("ct-notes").value = "";
+
+      document.querySelectorAll(".score-pill").forEach(pill => {
+        pill.classList.remove("visible");
+      });
+
+      updateGlobalProgress();
+    }
+  </script>
+</body>
+</html>

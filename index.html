@@ -138,6 +138,10 @@
             background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
         }
 
+        .btn-extras {
+            background: linear-gradient(135deg, #f7971e 0%, #e94e77 100%);
+        }
+
         @media (max-width: 499px) {
             .gateway-btn {
                 flex: 1 1 45%;
@@ -337,6 +341,7 @@
 
         .category-tile {
             border: none;
+            text-decoration: none;
             border-radius: 20px;
             padding: 25px 15px;
             font-size: clamp(1.2rem, 3vw, 2rem);
@@ -644,6 +649,20 @@
                 🎬 Video
                 <span>Watch &amp; Learn</span>
             </button>
+
+            <button class="gateway-btn btn-extras" onclick="showScreen('extras')">
+                🧩 Extras
+                <span>Reading Explorer inside</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== EXTRAS ==================== -->
+    <div id="extras" class="screen">
+        <button class="back-btn" onclick="showScreen('main-hub')">← Back</button>
+        <div class="section-title">🧩 Extras</div>
+        <div class="category-grid">
+            <a class="category-tile cat-story" href="reading_explorer/">📚 Reading Explorer</a>
         </div>
     </div>
 
