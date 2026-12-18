@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-component="sm2-p47-games">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="color-scheme" content="light">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧺</text></svg>">
+    <title>Would you like…? — Super Minds 2, Page 47</title>
+    <link rel="stylesheet" href="food-common.css">
+    <style>
+        body.hub-page {
+            background: linear-gradient(180deg, #8ed8ff 0%, #d8f3ff 46%, #9be26b 46%, #55b84a 100%);
+        }
+
+        .hub-stage {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(8px, 1.5vmin, 18px);
+            margin-top: clamp(6px, 1.2vmin, 14px);
+            padding: clamp(10px, 1.8vmin, 20px);
+            border-radius: clamp(18px, 3vmin, 32px);
+            border: clamp(3px, 0.5vmin, 5px) solid rgba(255, 255, 255, 0.72);
+            background: linear-gradient(180deg, #bfeaff 0%, #e8f8ff 44%, #b9ef8b 44%, #77d257 100%);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.18);
+            overflow: hidden;
+        }
+
+        .hub-hero {
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+            width: 100%;
+            max-width: 1640px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: clamp(10px, 2vmin, 24px);
+            padding: clamp(4px, 0.8vmin, 10px) clamp(8px, 1.6vmin, 20px);
+        }
+        .hub-copy {
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+        }
+        .hub-kicker {
+            font-size: clamp(0.85rem, 2.2vmin, 1.35rem);
+            font-weight: 800;
+            color: #a16207;
+            letter-spacing: 0.03em;
+        }
+        .hub-copy h1 {
+            font-size: clamp(1.9rem, 5.8vmin, 4.2rem);
+            font-weight: 900;
+            color: #1f3a5f;
+            line-height: 1.05;
+            margin-top: 2px;
+        }
+        .hub-sub {
+            margin-top: 2px;
+            font-size: clamp(1.05rem, 2.9vmin, 1.95rem);
+            font-weight: 800;
+            color: #15803d;
+        }
+        .hub-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(4px, 0.8vmin, 9px);
+            margin-top: clamp(6px, 1vmin, 12px);
+        }
+        .hub-chip {
+            background: #fff;
+            border: 2px solid #ffe0a3;
+            border-radius: 999px;
+            padding: clamp(2px, 0.5vmin, 5px) clamp(9px, 1.4vmin, 15px);
+            font-size: clamp(0.82rem, 2.15vmin, 1.3rem);
+            font-weight: 900;
+            color: #1f3a5f;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.09);
+            white-space: nowrap;
+        }
+
+        .hub-plate {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(7px, 1.2vmin, 14px) clamp(10px, 1.8vmin, 20px);
+            border-radius: clamp(20px, 3vmin, 34px);
+            border: clamp(3px, 0.5vmin, 5px) solid #ffe0a3;
+            background: #fff;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+            transform: rotate(-1.5deg);
+        }
+        .hub-food-row {
+            display: flex;
+            align-items: center;
+            gap: clamp(4px, 0.9vmin, 10px);
+        }
+        .hub-food {
+            width: clamp(54px, 8.6vmin, 108px);
+        }
+        .hub-food .food-sprite { width: 100%; }
+
+        .hub-games {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            max-width: 1640px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(10px, 1.8vmin, 22px);
+            padding: 0 clamp(8px, 1.6vmin, 20px);
+        }
+        .hub-game-card {
+            position: relative;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 1.8vmin, 24px);
+            padding: clamp(12px, 2.2vmin, 28px);
+            border-radius: clamp(20px, 3vmin, 34px);
+            color: #fff;
+            text-decoration: none;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+            transition: transform 0.18s, box-shadow 0.18s;
+            overflow: hidden;
+        }
+        .hub-game-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 16px 34px rgba(0, 0, 0, 0.26); }
+        .hub-game-card:active { transform: scale(0.98); }
+        .hub-game-card.picnic {
+            background: linear-gradient(135deg, #1f8a3a 0%, #56c95f 55%, #b7ee7f 100%);
+        }
+        .hub-game-card.articles {
+            background: linear-gradient(135deg, #d9480f 0%, #f59e0b 55%, #fde047 100%);
+        }
+        .hub-game-card::after {
+            content: '';
+            position: absolute;
+            right: -8%;
+            top: -22%;
+            width: 46%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            pointer-events: none;
+        }
+        .hg-icon {
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+            width: clamp(78px, 15vmin, 180px);
+            aspect-ratio: 1;
+            padding: clamp(5px, 0.9vmin, 10px);
+            border-radius: clamp(18px, 2.8vmin, 32px);
+            background: #fff;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+        }
+        .hg-icon .food-sprite { width: 100%; }
+        .hg-body {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: clamp(3px, 0.7vmin, 8px);
+            text-align: left;
+        }
+        .hg-body h2 {
+            font-size: clamp(1.3rem, 3.9vmin, 2.8rem);
+            font-weight: 900;
+            line-height: 1.08;
+            text-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
+        }
+        .hg-body p {
+            font-size: clamp(0.9rem, 2.4vmin, 1.6rem);
+            font-weight: 700;
+            line-height: 1.18;
+            opacity: 0.96;
+        }
+        .hg-phrase {
+            display: inline-block;
+            max-width: 100%;
+            padding: clamp(2px, 0.5vmin, 5px) clamp(9px, 1.4vmin, 16px);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #1f3a5f;
+            font-size: clamp(0.78rem, 2.05vmin, 1.3rem);
+            font-weight: 900;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .hg-go {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: clamp(2px, 0.5vmin, 6px);
+            padding: clamp(5px, 0.9vmin, 10px) clamp(14px, 2.2vmin, 24px);
+            border-radius: 999px;
+            background: #fff;
+            color: #1f3a5f;
+            font-size: clamp(0.9rem, 2.4vmin, 1.55rem);
+            font-weight: 900;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+            white-space: nowrap;
+        }
+
+        .hub-note {
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+            margin: 0 auto;
+            padding: clamp(3px, 0.6vmin, 6px) clamp(14px, 2.2vmin, 24px);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #1f3a5f;
+            font-size: clamp(0.82rem, 2.15vmin, 1.3rem);
+            font-weight: 800;
+            text-align: center;
+            box-shadow: 0 3px 9px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-height: 900px) {
+            .hub-stage { gap: 8px; padding: 10px; }
+            .hub-hero { padding: 2px 10px; }
+            .hub-copy h1 { font-size: clamp(1.7rem, 5.2vmin, 3.2rem); }
+            .hub-sub { font-size: clamp(1rem, 2.6vmin, 1.5rem); }
+            .hub-food { width: clamp(50px, 8vmin, 80px); }
+            .hub-game-card { padding: 12px 14px; gap: 12px; border-radius: 20px; }
+            .hg-icon { width: clamp(70px, 13vmin, 120px); border-radius: 20px; }
+            .hg-body h2 { font-size: clamp(1.18rem, 3.4vmin, 2rem); }
+            .hg-body p { font-size: clamp(0.82rem, 2.2vmin, 1.2rem); }
+            .hg-phrase { font-size: clamp(0.72rem, 1.9vmin, 1.05rem); }
+            .hg-go { font-size: clamp(0.82rem, 2.2vmin, 1.2rem); padding: 5px 14px; }
+            .hub-note { font-size: 0.82rem; }
+        }
+
+        @media (max-height: 640px) {
+            .hub-chips { display: none; }
+            .hub-note { display: none; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../static/performance.css">
+</head>
+<body class="hub-page">
+
+    <!-- Landscape only -->
+    <div id="rotate-warning" aria-live="polite">
+        <div class="rotate-emoji">🧺🔄</div>
+        <p>Please turn your tablet sideways!</p>
+        <div class="rotate-sub">Turn it round and play in landscape ↻</div>
+    </div>
+
+    <div class="screen active" id="hub-screen">
+        <header class="topbar">
+            <a class="top-btn" href="../index.html">← Books</a>
+            <div class="title-pill">🐘 Super Minds 2 · Page 47</div>
+            <div class="top-right">
+                <button class="top-btn icon-btn" id="fs-btn" type="button" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
+            </div>
+        </header>
+
+        <main class="hub-stage">
+            <div class="scene-decor" aria-hidden="true">
+                <span class="sun"></span>
+                <span class="cloud cloud-1"></span>
+                <span class="cloud cloud-2"></span>
+                <span class="hill hill-1"></span>
+                <span class="hill hill-2"></span>
+            </div>
+
+            <section class="hub-hero">
+                <div class="hub-copy">
+                    <p class="hub-kicker">🍽️ Food &amp; polite offers</p>
+                    <h1>Would you like…?</h1>
+                    <p class="hub-sub">Yes, please. · No, thank you.</p>
+                    <div class="hub-chips">
+                        <span class="hub-chip">a banana</span>
+                        <span class="hub-chip">an apple</span>
+                        <span class="hub-chip">some bread</span>
+                        <span class="hub-chip">some grapes</span>
+                    </div>
+                </div>
+                <div class="hub-plate" aria-hidden="true">
+                    <div class="hub-food-row" id="hub-food-row"></div>
+                </div>
+            </section>
+
+            <section class="hub-games" aria-label="Choose a game">
+                <a class="hub-game-card picnic" href="picnic.html">
+                    <div class="hg-icon" id="hg-icon-picnic" aria-hidden="true"></div>
+                    <div class="hg-body">
+                        <h2>Build Your Picnic Basket</h2>
+                        <p>Offer food and answer politely.</p>
+                        <span class="hg-phrase">“Would you like a banana?”</span>
+                        <span class="hg-go">PLAY ▶</span>
+                    </div>
+                </a>
+
+                <a class="hub-game-card articles" href="articles.html">
+                    <div class="hg-icon" id="hg-icon-articles" aria-hidden="true"></div>
+                    <div class="hg-body">
+                        <h2>A, AN or SOME?</h2>
+                        <p>Choose the right word for every food.</p>
+                        <span class="hg-phrase">“Would you like an apple?”</span>
+                        <span class="hg-go">PLAY ▶</span>
+                    </div>
+                </a>
+            </section>
+
+            <p class="hub-note">👩‍🏫 Teacher controls the tablet · Students discuss and answer aloud</p>
+        </main>
+    </div>
+
+    <script src="food-data.js"></script>
+    <script>
+        (function () {
+            'use strict';
+            var row = document.getElementById('hub-food-row');
+            ['banana', 'apple', 'bread', 'grapes'].forEach(function (id) {
+                var food = window.getFood(id);
+                if (!food || !row) return;
+                var wrap = document.createElement('div');
+                wrap.className = 'hub-food';
+                wrap.appendChild(window.createFoodSprite(food, { decorative: true }));
+                row.appendChild(wrap);
+            });
+
+            var picnicIcon = document.getElementById('hg-icon-picnic');
+            var articlesIcon = document.getElementById('hg-icon-articles');
+            var banana = window.getFood('banana');
+            var apple = window.getFood('apple');
+            if (picnicIcon && banana) picnicIcon.appendChild(window.createFoodSprite(banana, { decorative: true }));
+            if (articlesIcon && apple) articlesIcon.appendChild(window.createFoodSprite(apple, { decorative: true }));
+
+            var fsBtn = document.getElementById('fs-btn');
+            if (fsBtn) {
+                fsBtn.addEventListener('click', function () {
+                    if (!document.fullscreenElement) {
+                        document.documentElement.requestFullscreen().catch(function () {});
+                    } else {
+                        document.exitFullscreen();
+                    }
+                });
+            }
+        })();
+    </script>
+    <script src="../../version-display.js"></script>
+</body>
+</html>

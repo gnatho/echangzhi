@@ -142,6 +142,15 @@ PHONICS GAME/
 - Landscape only: a portrait rotate-warning overlay covers the page. Emoji visual size (`--s` scale per item, baseline-aligned, container-height capped) makes size/height differences answerable from the pictures; price tags (£) make expensive/cheaper objective. Ranking order questions reveal letter sequences and number badges (no drag-and-drop); Quiz Show opinion questions show a sample "I think …" sentence and mark nothing wrong.
 - Registered in `sw.js` precache (version bumped), `version-registry.json`, and `version-display.js` as `comparatives-games`.
 
+### Super Minds 2 · Page 47 — Food Games (`books/sm2-p47/`)
+
+- Two teacher-operated food games for Grade 3–4, reached from **Books → Super Minds 2 → Page 47** (`Would You Like…?` tile in `books/index.html`). They intentionally do **not** appear in the Games hub (`games/index.html`).
+- `index.html` is the Page 47 landing page with both games; `picnic.html` is **Build Your Picnic Basket** (20 foods in row-major order, YES PLEASE / NO THANK YOU, flying-food animation into the basket, end-of-picnic overview); `articles.html` is **A, AN or SOME?** (20 foods in the fixed mixed order `FOOD_ARTICLE_ORDER`, pick A/AN/SOME, REVEAL ANSWER, full question speech bubble, short “Use AN before apple.” explanation, finish screen with the three rules).
+- Shared files: `food-common.css` (top bar, buttons, speech bubbles, FoodSprite, rotate warning, static picnic scene), `food-data.js` (20-food data with article/category/emoji/row/col plus `createFoodSprite`), and `assets/food/food-spritesheet.png` (the supplied 5×4 sheet, used by both games as the primary illustration source).
+- To replace the graphics later, overwrite `assets/food/food-spritesheet.png` with another 5×4 sheet in the documented row-major order. `FoodSprite` crops each cell with CSS and shows the food emoji as a fallback if the image fails to load.
+- Landscape only with a portrait rotate warning; no TTS/audio, scoring, points, timers or student accounts. Teacher taps the controls; students discuss and answer aloud.
+- Registered in `sw.js` precache (bump `VERSION`), `version-registry.json`, and `version-display.js` as `sm2-p47-games`; `books` version bumped to 1.0.2.
+
 ### Reading Explorer (`reading_explorer/`)
 
 - Reached from the main hub (`index.html`) via the **🧩 Extras** button, which opens an Extras screen whose only tile for now is Reading Explorer (add future extras as more tiles on that screen). Live URL: `https://gnatho.github.io/echangzhi/reading_explorer/`

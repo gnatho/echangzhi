@@ -39,7 +39,8 @@
     "predictions-game":{"n":"Predictions","v":"1.0.0","d":"2026-12-12"},
     "reading-explorer":{"n":"Reading Explorer","v":"1.0.2","d":"2026-12-13"},
     "do-that-story":{"n":"Do That! Story Games","v":"1.0.4","d":"2026-12-13"},
-    "books":{"n":"Books — Super Minds","v":"1.0.1","d":"2026-12-13"},
+    "books":{"n":"Books — Super Minds","v":"1.0.2","d":"2026-12-18"},
+    "sm2-p47-games":{"n":"Super Minds 2 · Page 47 — Food Games","v":"1.0.0","d":"2026-12-18"},
     "comparatives-games":{"n":"Comparatives & Superlatives","v":"1.0.0","d":"2026-12-18"}
   };
 

@@ -1,5 +1,5 @@
 /* Phonics Game Service Worker — offline support */
-const VERSION = '1.3.16';
+const VERSION = '1.3.17';
 const PRECACHE = 'phonics-precache-' + VERSION;
 const RUNTIME  = 'phonics-runtime-' + VERSION;
 const AUDIO    = 'phonics-audio-' + VERSION;
@@ -74,6 +74,16 @@ const PRECACHE_URLS = [
   'books/sm2-p32/images/panel-4.jpg',
   'books/sm2-p32/images/panel-5.jpg',
   'books/sm2-p32/images/panel-6.jpg',
+  'books/sm2-p47/index.html',
+  'books/sm2-p47/food-common.css',
+  'books/sm2-p47/food-data.js',
+  'books/sm2-p47/picnic.html',
+  'books/sm2-p47/picnic.css',
+  'books/sm2-p47/picnic.js',
+  'books/sm2-p47/articles.html',
+  'books/sm2-p47/articles.css',
+  'books/sm2-p47/articles.js',
+  'assets/food/food-spritesheet.png',
   'games/town/index.html',
   'games/town/town.js',
   'games/town/town.css',

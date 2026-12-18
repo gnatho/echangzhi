@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-component="sm2-p47-games">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="color-scheme" content="light">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍎</text></svg>">
+    <title>A, AN or SOME? — Super Minds 2, Page 47</title>
+    <link rel="stylesheet" href="food-common.css">
+    <link rel="stylesheet" href="articles.css">
+    <link rel="stylesheet" href="../../static/performance.css">
+</head>
+<body class="articles-page">
+
+    <!-- Landscape only -->
+    <div id="rotate-warning" aria-live="polite">
+        <div class="rotate-emoji">🍎🔄</div>
+        <p>Please turn your tablet sideways!</p>
+        <div class="rotate-sub">Turn it round and play in landscape ↻</div>
+    </div>
+
+    <!-- ═══ Question screen ═══ -->
+    <div class="screen active" id="play-screen">
+        <header class="topbar">
+            <a class="top-btn" href="index.html">← Menu</a>
+            <div class="title-pill">🍎 A, AN or SOME?</div>
+            <div class="top-right">
+                <span class="counter" id="counter">Question 1 / 20</span>
+                <button class="top-btn icon-btn" id="fs-btn-play" type="button" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
+            </div>
+        </header>
+
+        <main class="article-stage">
+            <div class="scene-decor" aria-hidden="true">
+                <span class="sun"></span>
+                <span class="cloud cloud-1"></span>
+                <span class="cloud cloud-2"></span>
+                <span class="hill hill-1"></span>
+                <span class="hill hill-2"></span>
+            </div>
+
+            <section class="food-side" aria-label="Food picture">
+                <div class="food-card" id="food-card">
+                    <div class="food-card-head">
+                        <span class="food-tag">Look at the food:</span>
+                        <span class="food-word" id="food-word">apple</span>
+                    </div>
+                    <div class="plate-area">
+                        <div class="plate" aria-hidden="true"></div>
+                        <div class="food-sprite-wrap" id="food-sprite-wrap"></div>
+                    </div>
+                    <div class="friend-offer" id="friend-offer" hidden>
+                        <span class="friend-emoji" aria-hidden="true">🧑‍🍳</span>
+                        <span class="friend-say">Here you are!</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="quiz-side" aria-label="Question and choices">
+                <div class="bubble-wrap">
+                    <div class="speech-bubble bubble-tail-left question-bubble" id="question-bubble">
+                        <p class="bubble-kicker" id="bubble-kicker">👩‍🏫 Finish the question:</p>
+                        <h1 class="question-text" id="question-text"></h1>
+                    </div>
+                </div>
+
+                <div class="choices" id="choices" role="group" aria-label="Choose A, AN or SOME">
+                    <button class="article-choice choice-a" data-article="a" type="button" aria-pressed="false">A</button>
+                    <button class="article-choice choice-an" data-article="an" type="button" aria-pressed="false">AN</button>
+                    <button class="article-choice choice-some" data-article="some" type="button" aria-pressed="false">SOME</button>
+                </div>
+
+                <div class="answer-support" id="answer-support" hidden>
+                    <span class="support-chip yes">😊 Yes, please!</span>
+                    <span class="support-chip no">🙅 No, thank you!</span>
+                </div>
+
+                <div class="explanation" id="explanation" aria-live="polite">👩‍🏫 Talk together… then tap REVEAL ANSWER.</div>
+            </section>
+        </main>
+
+        <footer class="teacher-bar">
+            <button class="t-btn grow" id="prev-btn" type="button">◀ Previous</button>
+            <button class="t-btn primary grow-more" id="reveal-btn" type="button">👁️ REVEAL ANSWER</button>
+            <button class="t-btn go grow" id="next-btn" type="button">Next question ▶</button>
+            <button class="t-btn reset" id="restart-btn" type="button">↺ Restart</button>
+            <a class="t-btn menu" href="index.html">🏠 Back to menu</a>
+        </footer>
+    </div>
+
+    <!-- ═══ Finish screen ═══ -->
+    <div class="screen" id="finish-screen">
+        <header class="topbar">
+            <a class="top-btn" href="index.html">← Menu</a>
+            <div class="title-pill">🎉 Well done!</div>
+            <div class="top-right">
+                <button class="top-btn icon-btn" id="fs-btn-finish" type="button" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
+            </div>
+        </header>
+
+        <main class="finish-stage">
+            <div class="finish-hero">
+                <div class="finish-emoji" aria-hidden="true">🎉</div>
+                <h1>Well done!</h1>
+                <p>You used <b>A</b>, <b>AN</b> and <b>SOME</b>.</p>
+            </div>
+
+            <div class="rule-cards">
+                <div class="rule-card rule-a">
+                    <span class="rc-big">A</span>
+                    <span class="rc-text">+ one thing</span>
+                    <div class="rc-example"><span class="rc-sprite" id="rc-sprite-a"></span><span>a banana</span></div>
+                </div>
+                <div class="rule-card rule-an">
+                    <span class="rc-big">AN</span>
+                    <span class="rc-text">+ one thing</span>
+                    <div class="rc-example"><span class="rc-sprite" id="rc-sprite-an"></span><span>an apple</span></div>
+                </div>
+                <div class="rule-card rule-some">
+                    <span class="rc-big">SOME</span>
+                    <span class="rc-text">+ many things, or food we can’t count</span>
+                    <div class="rc-example">
+                        <span class="rc-sprite" id="rc-sprite-some-1"></span>
+                        <span class="rc-sprite" id="rc-sprite-some-2"></span>
+                        <span>some grapes · some bread</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="finish-actions">
+                <button class="big-action restart" id="finish-restart" type="button">↺ Play again</button>
+                <a class="big-action menu" href="index.html">🏠 Back to menu</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="food-data.js"></script>
+    <script src="articles.js"></script>
+    <script src="../../version-display.js"></script>
+</body>
+</html>

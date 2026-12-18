@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-component="sm2-p47-games">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="color-scheme" content="light">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧺</text></svg>">
+    <title>Build Your Picnic Basket — Super Minds 2, Page 47</title>
+    <link rel="stylesheet" href="food-common.css">
+    <link rel="stylesheet" href="picnic.css">
+    <link rel="stylesheet" href="../../static/performance.css">
+</head>
+<body class="picnic-page">
+
+    <!-- Landscape only -->
+    <div id="rotate-warning" aria-live="polite">
+        <div class="rotate-emoji">🧺🔄</div>
+        <p>Please turn your tablet sideways!</p>
+        <div class="rotate-sub">Turn it round and play in landscape ↻</div>
+    </div>
+
+    <!-- ═══ Play screen ═══ -->
+    <div class="screen active" id="play-screen">
+        <header class="topbar">
+            <a class="top-btn" href="index.html">← Menu</a>
+            <div class="title-pill">🧺 Build Your Picnic Basket</div>
+            <div class="top-right">
+                <span class="counter" id="counter">Food 1 / 20</span>
+                <button class="top-btn icon-btn" id="fs-btn-play" type="button" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
+            </div>
+        </header>
+
+        <main class="picnic-stage">
+            <div class="scene-decor" aria-hidden="true">
+                <span class="sun"></span>
+                <span class="cloud cloud-1"></span>
+                <span class="cloud cloud-2"></span>
+                <span class="hill hill-1"></span>
+                <span class="hill hill-2"></span>
+            </div>
+
+            <section class="basket-panel" aria-label="Our picnic basket">
+                <div class="basket-head">
+                    <div class="basket-title"><span aria-hidden="true">🧺</span> Our picnic basket</div>
+                    <span class="basket-count" id="basket-count">0 foods</span>
+                </div>
+                <div class="basket-visual" id="basket-visual">
+                    <div class="basket-handle" aria-hidden="true"></div>
+                    <div class="basket-rim" aria-hidden="true"></div>
+                    <div class="basket-grid" id="basket-grid"></div>
+                    <div class="basket-empty" id="basket-empty">
+                        <span class="be-emoji" aria-hidden="true">🧺</span>
+                        <span class="be-title">Our basket is empty.</span>
+                        <small>Say “Yes, please!” to add food.</small>
+                    </div>
+                </div>
+                <p class="basket-hint" id="basket-hint">Say “Yes, please!” to fill the basket.</p>
+            </section>
+
+            <section class="food-panel" aria-label="Food question">
+                <div class="speech-bubble bubble-tail-down question-bubble">
+                    <p class="bubble-kicker">👩‍🏫 Ask the question:</p>
+                    <h1 class="question-text" id="question">Would you like a banana?</h1>
+                </div>
+
+                <div class="food-showcase" id="food-showcase">
+                    <div class="plate-shadow" aria-hidden="true"></div>
+                    <div class="food-sprite-wrap" id="food-sprite-wrap"></div>
+                    <div class="food-phrase" id="food-phrase">a banana</div>
+                </div>
+
+                <div class="response-row">
+                    <button class="response-btn yes" id="yes-btn" type="button">
+                        <span class="rb-text">YES, PLEASE!</span>
+                        <span class="rb-emoji" aria-hidden="true">😊</span>
+                    </button>
+                    <button class="response-btn no" id="no-btn" type="button">
+                        <span class="rb-text">NO, THANK YOU!</span>
+                        <span class="rb-emoji" aria-hidden="true">🙅</span>
+                    </button>
+                </div>
+
+                <div class="feedback" id="feedback" aria-live="polite">👩‍🏫 Ask the question. Then tap YES or NO.</div>
+            </section>
+        </main>
+
+        <footer class="teacher-bar">
+            <button class="t-btn grow" id="prev-btn" type="button">◀ Previous food</button>
+            <button class="t-btn go grow-more" id="next-btn" type="button">Next food ▶</button>
+            <button class="t-btn reset" id="reset-btn" type="button">↺ Reset picnic</button>
+            <a class="t-btn menu" href="index.html">🏠 Back to menu</a>
+        </footer>
+    </div>
+
+    <!-- ═══ End screen ═══ -->
+    <div class="screen" id="end-screen">
+        <header class="topbar">
+            <a class="top-btn" href="index.html">← Menu</a>
+            <div class="title-pill">🧺 This is our picnic!</div>
+            <div class="top-right">
+                <button class="top-btn icon-btn" id="fs-btn-end" type="button" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
+            </div>
+        </header>
+
+        <main class="end-stage">
+            <section class="end-basket-panel">
+                <div class="end-heading">
+                    <h1>This is our picnic! 🎉</h1>
+                    <p id="end-summary">We chose 0 foods.</p>
+                </div>
+                <div class="end-basket">
+                    <div class="end-basket-grid" id="end-basket-grid"></div>
+                    <div class="end-empty" id="end-empty" hidden>
+                        <span class="ee-emoji" aria-hidden="true">🧺</span>
+                        <p>Our basket is empty.</p>
+                        <small>Go back and say “Yes, please!” to some food.</small>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="end-side">
+                <div class="end-list-card no-card">
+                    <h2>🙅 No, thank you</h2>
+                    <div class="end-list" id="end-no-list"></div>
+                    <p class="end-list-empty" id="end-no-empty">Nobody said “No, thank you.”</p>
+                </div>
+
+                <div class="end-list-card end-not-chosen" id="end-not-chosen-card" hidden>
+                    <h2>🤔 Not chosen</h2>
+                    <div class="end-list" id="end-not-list"></div>
+                </div>
+
+                <div class="end-actions">
+                    <button class="big-action restart" id="end-restart" type="button">↺ Restart picnic</button>
+                    <a class="big-action menu" href="index.html">🏠 Back to menu</a>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="food-data.js"></script>
+    <script src="picnic.js"></script>
+    <script src="../../version-display.js"></script>
+</body>
+</html>
