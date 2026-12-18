@@ -138,7 +138,7 @@ PHONICS GAME/
 ### Comparatives & Superlatives (`games/comparatives/`)
 
 - Six teacher-operated grammar games for Grade 3–4 on the shared landscape tablet: Comparison Challenge, True or False?, Fix the Sentence, The Ranking Game, Superlative Quiz Show, and Comparative or Superlative?. Students answer aloud; the teacher only taps REVEAL / PREVIOUS / NEXT / RESTART / MENU — no scoring, timers, TTS or audio.
-- One page serves all six: `index.html` (menu + game screens, `?game=<id>` deep links), `comparatives.js` (shared engine), `data.js` (question banks, 14–15 per game, kept separate from presentation), `comparatives.css` (linked before `static/performance.css`). Six tiles at the top of `games/index.html` deep-link into each game.
+- One page serves all six as a single hub entry: `index.html` (internal menu + game screens, optional `?game=<id>` deep links), `comparatives.js` (shared engine), `data.js` (question banks, 14–15 per game, kept separate from presentation), `comparatives.css` (linked before `static/performance.css`). Exactly one tile ("Comparatives & Superlatives") at the top of `games/index.html` opens the internal menu — do not add six separate hub tiles.
 - Landscape only: a portrait rotate-warning overlay covers the page. Emoji visual size (`--s` scale per item, baseline-aligned, container-height capped) makes size/height differences answerable from the pictures; price tags (£) make expensive/cheaper objective. Ranking order questions reveal letter sequences and number badges (no drag-and-drop); Quiz Show opinion questions show a sample "I think …" sentence and mark nothing wrong.
 - Registered in `sw.js` precache (version bumped), `version-registry.json`, and `version-display.js` as `comparatives-games`.
 
