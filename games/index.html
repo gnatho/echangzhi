@@ -144,6 +144,14 @@
         .card-icon.jobs img { max-width: 42%; max-height: 72%; object-fit: contain; }
         .card-icon.duel { background: linear-gradient(135deg, #1d4ed8, #7c3aed 52%, #f97316); }
         .card-icon.predictions { background: linear-gradient(135deg, #38bdf8, #1d7fb8); }
+        .card-icon.comp1 { background: linear-gradient(135deg, #4facfe, #667eea); }
+        .card-icon.comp2 { background: linear-gradient(135deg, #11998e, #38ef7d); }
+        .card-icon.comp3 { background: linear-gradient(135deg, #f7971e, #f5576c); }
+        .card-icon.comp4 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .card-icon.comp5 { background: linear-gradient(135deg, #141e46, #8b5cf6); }
+        .card-icon.comp6 { background: linear-gradient(135deg, #2193b0, #6dd5ed); }
+        .card-icon.comp1, .card-icon.comp2, .card-icon.comp3,
+        .card-icon.comp4, .card-icon.comp5, .card-icon.comp6 { font-size: clamp(1.8rem, 5.5vmin, 3.4rem); }
 
         .card-label {
             position: absolute;
@@ -173,6 +181,36 @@
     <a class="back-btn" href="../index.html">← Back</a>
 
     <div class="games-grid">
+        <a class="game-card" href="comparatives/index.html?game=comparison">
+            <div class="card-icon comp1">🐘🐭</div>
+            <div class="card-label">Comparison Challenge</div>
+        </a>
+
+        <a class="game-card" href="comparatives/index.html?game=true-false">
+            <div class="card-icon comp2">✅❌</div>
+            <div class="card-label">True or False?</div>
+        </a>
+
+        <a class="game-card" href="comparatives/index.html?game=fix">
+            <div class="card-icon comp3">✏️</div>
+            <div class="card-label">Fix the Sentence</div>
+        </a>
+
+        <a class="game-card" href="comparatives/index.html?game=ranking">
+            <div class="card-icon comp4">🏅🦒</div>
+            <div class="card-label">Ranking Game</div>
+        </a>
+
+        <a class="game-card" href="comparatives/index.html?game=quiz-show">
+            <div class="card-icon comp5">🏆👹</div>
+            <div class="card-label">Superlative Quiz Show</div>
+        </a>
+
+        <a class="game-card" href="comparatives/index.html?game=comp-vs-super">
+            <div class="card-icon comp6">⚖️</div>
+            <div class="card-label">Comparative or Superlative?</div>
+        </a>
+
         <a class="game-card" href="predictions/index.html">
             <div class="card-icon predictions">🔮</div>
             <div class="card-label">Predictions</div>

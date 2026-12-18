@@ -87,8 +87,8 @@
   },
   "games-hub": {
     "name": "Games Hub",
-    "version": "1.0.1",
-    "date": "2026-12-13",
+    "version": "1.0.2",
+    "date": "2026-12-18",
     "files": [
       "games/index.html"
     ]
@@ -401,6 +401,17 @@
     "date": "2026-12-13",
     "files": [
       "books/index.html"
+    ]
+  },
+  "comparatives-games": {
+    "name": "Comparatives & Superlatives",
+    "version": "1.0.0",
+    "date": "2026-12-18",
+    "files": [
+      "games/comparatives/index.html",
+      "games/comparatives/comparatives.css",
+      "games/comparatives/data.js",
+      "games/comparatives/comparatives.js"
     ]
   }
 }

@@ -10,7 +10,7 @@
     "key-tester":{"n":"Key Tester","v":"1.0.0","d":"2026-05-07"},
     "pair-selector-uni":{"n":"Student Pair Selector (Uni)","v":"1.0.0","d":"2026-05-07"},
     "pair-selector-mid":{"n":"Student Pair Selector (Mid)","v":"1.0.0","d":"2026-05-07"},
-    "games-hub":{"n":"Games Hub","v":"1.0.1","d":"2026-12-13"},
+    "games-hub":{"n":"Games Hub","v":"1.0.2","d":"2026-12-18"},
     "car-game":{"n":"Arcade Bumpers","v":"1.0.0","d":"2026-05-07"},
     "chooser-game":{"n":"Word Chooser","v":"1.0.0","d":"2026-05-07"},
     "memory-game":{"n":"Memory Game","v":"1.0.0","d":"2026-05-07"},
@@ -39,7 +39,8 @@
     "predictions-game":{"n":"Predictions","v":"1.0.0","d":"2026-12-12"},
     "reading-explorer":{"n":"Reading Explorer","v":"1.0.2","d":"2026-12-13"},
     "do-that-story":{"n":"Do That! Story Games","v":"1.0.4","d":"2026-12-13"},
-    "books":{"n":"Books — Super Minds","v":"1.0.1","d":"2026-12-13"}
+    "books":{"n":"Books — Super Minds","v":"1.0.1","d":"2026-12-13"},
+    "comparatives-games":{"n":"Comparatives & Superlatives","v":"1.0.0","d":"2026-12-18"}
   };
 
   function init() {

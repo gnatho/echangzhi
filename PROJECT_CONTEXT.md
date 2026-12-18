@@ -135,6 +135,13 @@ PHONICS GAME/
 - Question MP3s are preloaded from `games/town/data/audio/{place-id}.mp3`. Browser speech synthesis is the fallback when a clip is unavailable.
 - To generate or refresh the ten clips, set `INWORLD_API_KEY` to the Basic credential from the Inworld portal and run `python games/town/data/generate_questions.py`. The generator uses Inworld TTS-2 with Nate, English (`en-US`), speed `0.9`, stable delivery, and MP3 audio at 22.05 kHz. It writes the MP3s and `games/town/data/questions.json`; pass `--force` to regenerate existing clips. Keep API keys out of the repository.
 
+### Comparatives & Superlatives (`games/comparatives/`)
+
+- Six teacher-operated grammar games for Grade 3–4 on the shared landscape tablet: Comparison Challenge, True or False?, Fix the Sentence, The Ranking Game, Superlative Quiz Show, and Comparative or Superlative?. Students answer aloud; the teacher only taps REVEAL / PREVIOUS / NEXT / RESTART / MENU — no scoring, timers, TTS or audio.
+- One page serves all six: `index.html` (menu + game screens, `?game=<id>` deep links), `comparatives.js` (shared engine), `data.js` (question banks, 14–15 per game, kept separate from presentation), `comparatives.css` (linked before `static/performance.css`). Six tiles at the top of `games/index.html` deep-link into each game.
+- Landscape only: a portrait rotate-warning overlay covers the page. Emoji visual size (`--s` scale per item, baseline-aligned, container-height capped) makes size/height differences answerable from the pictures; price tags (£) make expensive/cheaper objective. Ranking order questions reveal letter sequences and number badges (no drag-and-drop); Quiz Show opinion questions show a sample "I think …" sentence and mark nothing wrong.
+- Registered in `sw.js` precache (version bumped), `version-registry.json`, and `version-display.js` as `comparatives-games`.
+
 ### Reading Explorer (`reading_explorer/`)
 
 - Reached from the main hub (`index.html`) via the **🧩 Extras** button, which opens an Extras screen whose only tile for now is Reading Explorer (add future extras as more tiles on that screen). Live URL: `https://gnatho.github.io/echangzhi/reading_explorer/`

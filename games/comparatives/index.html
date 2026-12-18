@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-component="comparatives-games">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="color-scheme" content="light">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+    <title>Comparatives &amp; Superlatives</title>
+    <link rel="stylesheet" href="comparatives.css">
+    <link rel="stylesheet" href="../../static/performance.css">
+</head>
+<body data-accent="comparison">
+
+    <!-- Landscape only -->
+    <div id="rotate-warning" aria-live="polite">
+        <div class="rotate-emoji">📱🔄</div>
+        <p>Please turn your tablet sideways!</p>
+        <div class="rotate-sub">Turn it round and play in landscape ↻</div>
+    </div>
+
+    <!-- ═══ Menu: the six games ═══ -->
+    <div class="screen active" id="menu-screen">
+        <div class="topbar">
+            <a class="top-btn" href="../index.html">← Games</a>
+            <div class="game-title-pill">⚖️ Comparatives &amp; Superlatives</div>
+            <button class="top-btn" id="fs-btn-menu" type="button" title="Fullscreen">⛶</button>
+        </div>
+
+        <header class="menu-hero">
+            <h1 class="menu-title">Bigger! 👑 Biggest!</h1>
+            <p class="menu-sub">👩‍🏫 Teacher taps REVEAL · 👧👦 Shout your answer together!</p>
+        </header>
+
+        <main class="menu-grid" id="menu-grid"></main>
+
+        <footer class="menu-foot">big → bigger → the biggest · funny → funnier → the funniest 🎉</footer>
+    </div>
+
+    <!-- ═══ Game screen (shared by all six games) ═══ -->
+    <div class="screen" id="game-screen">
+        <div class="topbar">
+            <button class="top-btn" id="fs-btn-game" type="button" title="Fullscreen">⛶</button>
+            <div class="game-title-pill" id="game-title-pill">Game</div>
+            <span class="q-counter" id="q-counter">1 / 14</span>
+        </div>
+
+        <main class="stage" id="stage">
+            <h1 class="question-text" id="question-text"></h1>
+
+            <div class="statement-box" id="statement-box" hidden></div>
+
+            <section class="items-row" id="items-row" aria-label="Pictures"></section>
+
+            <section class="choices" id="choices-row" aria-label="Answer choices"></section>
+
+            <div class="order-strip" id="order-strip" hidden></div>
+            <div class="sample-line" id="sample-line" hidden></div>
+
+            <div class="explanation-bar" id="explanation-bar" aria-live="polite"></div>
+
+            <div id="celebration" aria-hidden="true"></div>
+        </main>
+
+        <footer class="teacher-bar">
+            <button class="t-btn" id="prev-btn" type="button">◀ Previous</button>
+            <button class="t-btn reveal-btn" id="reveal-btn" type="button">👁️ REVEAL ANSWER</button>
+            <button class="t-btn" id="next-btn" type="button">Next ▶</button>
+            <button class="t-btn" id="restart-btn" type="button">↺ Restart</button>
+            <button class="t-btn" id="menu-btn" type="button">🏠 Menu</button>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="comparatives.js"></script>
+    <script src="../../version-display.js"></script>
+</body>
+</html>

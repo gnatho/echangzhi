@@ -1,5 +1,5 @@
 /* Phonics Game Service Worker — offline support */
-const VERSION = '1.3.14';
+const VERSION = '1.3.15';
 const PRECACHE = 'phonics-precache-' + VERSION;
 const RUNTIME  = 'phonics-runtime-' + VERSION;
 const AUDIO    = 'phonics-audio-' + VERSION;
@@ -63,6 +63,10 @@ const PRECACHE_URLS = [
   'games/predictions/index.html',
   'games/predictions/style.css',
   'games/predictions/game.js',
+  'games/comparatives/index.html',
+  'games/comparatives/comparatives.css',
+  'games/comparatives/data.js',
+  'games/comparatives/comparatives.js',
   'books/sm2-p32/index.html',
   'books/sm2-p32/images/panel-1.jpg',
   'books/sm2-p32/images/panel-2.jpg',
