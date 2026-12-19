@@ -151,6 +151,18 @@ PHONICS GAME/
 - Landscape only with a portrait rotate warning; no TTS/audio, scoring, points, timers or student accounts. Teacher taps the controls; students discuss and answer aloud.
 - Registered in `sw.js` precache (bump `VERSION`), `version-registry.json`, and `version-display.js` as `sm2-p47-games`; `books` version bumped to 1.0.2.
 
+### Super Minds 5 · Page 35 — BE GOING TO Adventure Games (`books/sm5-p35/`)
+
+- Three teacher-operated adventure games for ages 12–14, reached from **Books → Super Minds 5 → Be Going To — Adventure Games** (`books/index.html`). They intentionally do **not** appear in the Games hub (`games/index.html`).
+- `index.html` (with `going-hub.css`) is the landing page with three hero cards: **The Mystery Mission** (purple + jungle green), **Survive the Island** (tropical blue + green) and **The Travel Challenge** (orange + sky blue). All three run through the single `play.html?game=mystery|island|travel` shell.
+- Shared files: `going-common.css` (theme palettes, shells, rotate warning, top bar, teacher buttons, reduced motion), `going-play.css` (question layout, clue widgets, finish screens), `going-to-data.js` (42 questions: 3 games × 14, four stages each — Recognition, Understanding, Application, Challenge — plus finish metadata), `goingToAssets.js` (central asset manifest + `get`/`createImage` helpers), `going-to-engine.js` (presentation state machine: question rendering, pick/reveal/prev/next/restart, widget builders, finish screens).
+- Controls on every question: `PREVIOUS`, `NEXT`, `REVEAL ANSWER`, `RESTART`, `BACK TO MENU`. Before reveal nothing marks the correct option. After reveal the correct choice turns green (`✓ Correct`), a wrong pick is flagged, other options dim, a concise explanation appears, and the illustration + question stay visible. No auto-advance. No TTS/audio, scoring, points, timers or accounts.
+- Clue widgets rendered from data: `teamBar`, `routeMap`, `clueCard`, `brokenSentence`, `wordTiles` (seeded deterministic shuffle that never matches the authored order), `itemGrid` (uses `items` or `travelItems` sprites), `islandMap`, `destinations` (city emoji fallback), `itinerary`. Markup is plain DOM built by the engine.
+- Finish screens: Mystery = `mysteryTempleDetail` + inline SVG golden chest/treasure badge; Island = `islandSettingDetail` + safe-camp badge; Travel = boarding-pass style trip board built from `finish.trip` (5 stops, 3 legs) with travel-document sprites, plus three speaking prompts in `finish.prompts`.
+- Graphics: sliced from `assets/source/going-to/be-going-to-master-sheet.jpg` (2000×1333, not served/precached) by `scripts/slice_going_to_assets.py` into 11 borderless panels (`assets/images/going-to/*.png`) and 16 `--split-items` sprites (`items/` ×9, `travel-items/` ×7). `scripts/preview_crops.png` is the labelled verification contact sheet. To upgrade artwork later, replace the PNGs or edit `books/sm5-p35/goingToAssets.js`; `travelFinish`, `destinations.*` and `mysteryTreasureReveal` are optional high-res swap slots with graceful fallbacks.
+- Landscape-first; portrait shows a rotate-device warning via CSS media query (no orientation-lock APIs). `static/performance.css` is linked last on `index.html` and `play.html`; animations are finite `transform`/`opacity` only.
+- Registered in `sw.js` precache (`VERSION` bumped to 1.3.18), `version-registry.json`, and `version-display.js` as `sm5-p35-games`; `books` version bumped to 1.0.3.
+
 ### Reading Explorer (`reading_explorer/`)
 
 - Reached from the main hub (`index.html`) via the **🧩 Extras** button, which opens an Extras screen whose only tile for now is Reading Explorer (add future extras as more tiles on that screen). Live URL: `https://gnatho.github.io/echangzhi/reading_explorer/`

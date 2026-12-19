@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-component="sm5-p35-games">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="color-scheme" content="light">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+    <title>Be Going To Adventure — Super Minds 5, Page 35</title>
+    <link rel="stylesheet" href="going-common.css">
+    <link rel="stylesheet" href="going-play.css">
+    <link rel="stylesheet" href="../../static/performance.css">
+</head>
+<body class="play-page">
+
+    <!-- Landscape only -->
+    <div id="rotate-warning" aria-live="polite">
+        <div class="rotate-emoji">🧭🔄</div>
+        <p>Please turn your tablet sideways!</p>
+        <div class="rotate-sub">Turn it round and play in landscape ↻</div>
+    </div>
+
+    <!-- ═══ Question screen ═══ -->
+    <div class="screen active" id="play-screen">
+        <header class="topbar">
+            <a class="top-btn" href="index.html">← Menu</a>
+            <div class="title-pill" id="game-pill">Be Going To Adventure</div>
+            <div class="top-right">
+                <span class="counter" id="counter">Challenge 1 / 14</span>
+                <button class="top-btn icon-btn js-fs" type="button" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
+            </div>
+        </header>
+
+        <main class="game-stage" id="game-stage">
+            <section class="visual-col" aria-label="Illustration and clue">
+                <div class="art-card" id="art-card">
+                    <img class="main-art" id="main-art" alt="" draggable="false">
+                    <div class="art-fallback" id="art-fallback" hidden>Illustration unavailable</div>
+                </div>
+                <div class="widget-card" id="widget-card" hidden></div>
+            </section>
+
+            <section class="quiz-panel" id="quiz-panel" aria-label="Question and answer choices">
+                <div class="meta-row" id="meta-row"></div>
+                <h1 class="question-heading" id="question-heading"></h1>
+                <div class="scenario-box" id="scenario-box">
+                    <span class="scenario-icon" id="scenario-icon" aria-hidden="true"></span>
+                    <p class="scenario-text" id="scenario-text"></p>
+                </div>
+                <div class="choices" id="choices" role="group" aria-label="Answer choices"></div>
+                <div class="explanation" id="explanation" aria-live="polite"></div>
+            </section>
+        </main>
+
+        <footer class="teacher-bar" aria-label="Teacher controls">
+            <button class="t-btn grow" id="prev-btn" type="button">◀ Previous</button>
+            <button class="t-btn primary grow-more" id="reveal-btn" type="button">👁 Reveal Answer</button>
+            <button class="t-btn go grow" id="next-btn" type="button">Next ▶</button>
+            <button class="t-btn reset" id="restart-btn" type="button">↺ Restart</button>
+            <a class="t-btn menu" href="index.html">🏠 Back to Menu</a>
+        </footer>
+    </div>
+
+    <!-- ═══ Finish screen ═══ -->
+    <div class="screen" id="finish-screen">
+        <header class="topbar">
+            <a class="top-btn" href="index.html">← Menu</a>
+            <div class="title-pill" id="finish-pill">Adventure Complete</div>
+            <div class="top-right">
+                <button class="top-btn icon-btn js-fs" type="button" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
+            </div>
+        </header>
+        <main class="finish-stage" id="finish-stage"></main>
+    </div>
+
+    <script src="goingToAssets.js"></script>
+    <script src="going-to-data.js"></script>
+    <script src="going-to-engine.js"></script>
+    <script src="../../version-display.js"></script>
+</body>
+</html>

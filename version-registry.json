@@ -397,8 +397,8 @@
   },
   "books": {
     "name": "Books — Super Minds",
-    "version": "1.0.2",
-    "date": "2026-12-18",
+    "version": "1.0.3",
+    "date": "2026-12-19",
     "files": [
       "books/index.html"
     ]
@@ -418,6 +418,21 @@
       "books/sm2-p47/articles.css",
       "books/sm2-p47/articles.js",
       "assets/food/food-spritesheet.png"
+    ]
+  },
+  "sm5-p35-games": {
+    "name": "Super Minds 5 · Page 35 — Be Going To Adventure Games",
+    "version": "1.0.0",
+    "date": "2026-12-19",
+    "files": [
+      "books/sm5-p35/index.html",
+      "books/sm5-p35/play.html",
+      "books/sm5-p35/going-common.css",
+      "books/sm5-p35/going-hub.css",
+      "books/sm5-p35/going-play.css",
+      "books/sm5-p35/goingToAssets.js",
+      "books/sm5-p35/going-to-data.js",
+      "books/sm5-p35/going-to-engine.js"
     ]
   },
   "comparatives-games": {
