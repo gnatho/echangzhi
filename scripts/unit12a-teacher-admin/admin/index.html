@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0F172A" />
-  <title>Unit 12A · Teacher Answers</title>
+  <title>Teacher Answers · Multi-unit dashboard</title>
   <link rel="stylesheet" href="admin.css" />
   <script src="admin.js" defer></script>
 </head>
@@ -15,8 +15,8 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"></span>
         <div>
-          <p class="eyebrow">Reading Explorer · Level 3 · Unit 12A</p>
-          <h1>Defying Gravity <span>Teacher Answers</span></h1>
+          <p class="eyebrow" id="dashboard-eyebrow">Multi-unit teacher dashboard</p>
+          <h1><span id="unit-title">Teacher Answers</span> <span class="title-tail">Live submissions</span></h1>
         </div>
       </div>
       <div class="live-status" id="live-status" data-state="connecting" role="status" aria-live="polite">
@@ -27,10 +27,25 @@
   </header>
 
   <main class="page">
+    <section class="picker" aria-label="Choose a unit and class session">
+      <div class="picker-field">
+        <label for="unit-select">Unit</label>
+        <select id="unit-select" aria-label="Unit"></select>
+      </div>
+      <div class="picker-field">
+        <label for="session-select">Class session</label>
+        <select id="session-select" aria-label="Class session"></select>
+      </div>
+      <div class="picker-context">
+        <p id="unit-description"></p>
+        <p id="capacity-hint" class="capacity-hint"></p>
+      </div>
+    </section>
+
     <section class="overview" aria-label="Submission overview">
       <div class="stat">
         <span class="stat-label">Students</span>
-        <strong id="student-count">– / 4</strong>
+        <strong id="student-count">–</strong>
       </div>
       <div class="stat">
         <span class="stat-label">Answers checked</span>
@@ -44,17 +59,28 @@
     </section>
 
     <p class="legend">
-      Answers appear here after a student clicks <strong>Check Answers</strong>. Each checked part locks on the student’s device.
-      <span class="legend-correct">Green</span> means correct; <span class="legend-wrong">red</span> means the student’s answer needs review.
+      Answers appear here after a student checks a section. <span class="legend-correct">Green</span> means correct;
+      <span class="legend-wrong">red</span> needs review. Open responses are not scored.
     </p>
 
     <div id="notice" class="notice" role="alert" hidden></div>
 
+    <section id="mistakes-panel" class="mistakes-panel" aria-labelledby="mistakes-title" hidden>
+      <div class="mistakes-head">
+        <div>
+          <p class="eyebrow mistakes-eyebrow">Class snapshot</p>
+          <h2 id="mistakes-title">Common mistakes</h2>
+        </div>
+        <span id="mistakes-note" class="mistakes-note"></span>
+      </div>
+      <div id="mistakes-list" class="mistakes-list"></div>
+    </section>
+
     <section id="empty-state" class="empty-state" hidden>
       <div class="empty-orbit" aria-hidden="true"><span></span></div>
-      <h2>Waiting for the first submission</h2>
-      <p>As soon as a student types their name and clicks <strong>Check Answers</strong>, their work will appear here automatically.</p>
-      <p class="empty-small">Up to four students can submit at the same time.</p>
+      <h2 id="empty-title">Waiting for the first submission</h2>
+      <p id="empty-text">As soon as a student types their name and checks answers, their work will appear here automatically.</p>
+      <p class="empty-small" id="empty-small"></p>
     </section>
 
     <section id="students-grid" class="students-grid" aria-label="Student submissions"></section>

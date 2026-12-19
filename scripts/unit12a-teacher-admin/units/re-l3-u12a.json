@@ -1,0 +1,209 @@
+{
+  "unitId": "re-l3-u12a",
+  "title": "Reading Explorer Level 3 · Unit 12A · Defying Gravity",
+  "description": "Reading comprehension, phrasal verbs, vocabulary and the critical-thinking reflection.",
+  "maxStudents": 4,
+  "sessionMaxStudents": {
+    "default": 4
+  },
+  "sessionLabels": {
+    "default": "Default class"
+  },
+  "totalItems": 38,
+  "exercises": {
+    "mc": {
+      "type": "choice",
+      "label": "Multiple Choice",
+      "group": "Reading Comprehension",
+      "part": "Part A",
+      "items": {
+        "1": {
+          "answer": "d",
+          "expected": "d",
+          "prompt": "What caused Luca Parmitano’s helmet to fill with water?",
+          "options": {
+            "a": "There was a crack in his helmet, which caused a leak.",
+            "b": "A bag with drinking water inside his suit began to leak.",
+            "c": "No one knows why it filled with water.",
+            "d": "There was a problem with his suit’s liquid cooling system."
+          }
+        },
+        "2": {
+          "answer": "c",
+          "expected": "c",
+          "prompt": "Who was the first person to go on a spacewalk?",
+          "options": {
+            "a": "Luca Parmitano",
+            "b": "Sunita Williams",
+            "c": "Alexei Leonov",
+            "d": "Misha Tyurin"
+          }
+        },
+        "3": {
+          "answer": "c",
+          "expected": "c",
+          "prompt": "How long does an astronaut need to practice in the water to prepare for a two-hour spacewalk?",
+          "options": {
+            "a": "10 hours",
+            "b": "30 hours",
+            "c": "20 hours",
+            "d": "hundreds of hours"
+          }
+        },
+        "4": {
+          "answer": "b",
+          "expected": "b",
+          "prompt": "What does “it” refer to in the last sentence of paragraph E?",
+          "options": {
+            "a": "the walk",
+            "b": "the jetpack",
+            "c": "the spacecraft",
+            "d": "the spacesuit"
+          }
+        },
+        "5": {
+          "answer": "a",
+          "expected": "a",
+          "prompt": "What would Sunita Williams say was the most challenging aspect of her first spacewalk?",
+          "options": {
+            "a": "the fear of falling from the solar array",
+            "b": "the poor visibility through her helmet",
+            "c": "the confusion caused by the northern lights",
+            "d": "the difficulty of fixing the solar panels"
+          }
+        }
+      }
+    },
+    "scan": {
+      "type": "text",
+      "label": "Scanning Chart",
+      "group": "Reading Comprehension",
+      "part": "Part B",
+      "items": {
+        "1": "floating",
+        "2": "weightlessness",
+        "3": {
+          "answer": ["route", "path"],
+          "expected": "route / path"
+        },
+        "4": "monitor",
+        "5": {
+          "answer": ["overheat", "overheating"],
+          "expected": "overheat / overheating"
+        },
+        "6": "jetpack"
+      }
+    },
+    "pvDef": {
+      "type": "text",
+      "label": "Phrasal Verb Definitions",
+      "group": "Reading Skill",
+      "part": "Part A",
+      "items": {
+        "1": {
+          "answer": ["took off", "take off"],
+          "expected": "took off"
+        },
+        "2": {
+          "answer": ["found out", "find out"],
+          "expected": "found out"
+        },
+        "3": {
+          "answer": ["carried out", "carry out"],
+          "expected": "carried out"
+        },
+        "4": "deal with",
+        "5": "go over",
+        "6": "pass out",
+        "7": {
+          "answer": ["grew up", "grow up"],
+          "expected": "grew up"
+        }
+      }
+    },
+    "pvComp": {
+      "type": "choice",
+      "label": "Phrasal Verb Completion",
+      "group": "Reading Skill",
+      "part": "Part B",
+      "items": {
+        "1": "in",
+        "2": "with",
+        "3": "off",
+        "4": "on",
+        "5": "up",
+        "6": "up"
+      }
+    },
+    "vocabA": {
+      "type": "text",
+      "label": "Vocabulary Completion",
+      "group": "Vocabulary Practice",
+      "part": "Part A",
+      "items": {
+        "1": "venture",
+        "2": "demanding",
+        "3": "internal",
+        "4": "familiarize",
+        "5": "accumulated"
+      }
+    },
+    "vocabB": {
+      "type": "text",
+      "label": "Vocabulary Definitions",
+      "group": "Vocabulary Practice",
+      "part": "Part B",
+      "items": {
+        "1": "impressive",
+        "2": "pioneer",
+        "3": "detached",
+        "4": "concerns",
+        "5": {
+          "answer": "consciousness",
+          "expected": "Consciousness"
+        }
+      }
+    },
+    "vocabC": {
+      "type": "text",
+      "label": "Word Parts (-ize)",
+      "group": "Vocabulary Practice",
+      "part": "Part C",
+      "items": {
+        "1": {
+          "answer": ["socialize", "socialise"],
+          "expected": "socialize"
+        },
+        "2": {
+          "answer": ["hospitalized", "hospitalised"],
+          "expected": "hospitalized"
+        },
+        "3": {
+          "answer": ["modernize", "modernise"],
+          "expected": "modernize"
+        },
+        "4": {
+          "answer": ["popularize", "popularise"],
+          "expected": "popularize"
+        }
+      }
+    },
+    "ctChips": {
+      "type": "open_chips",
+      "label": "Critical Thinking",
+      "group": "Critical Thinking",
+      "part": "",
+      "prompt": "Choose the ideas you want to include in your reflection.",
+      "maxItems": 20,
+      "maxLength": 100
+    },
+    "ctNotes": {
+      "type": "open_text",
+      "label": "Reflection notes",
+      "group": "Critical Thinking",
+      "part": "",
+      "prompt": "Write your reflection. This is stored and shown to your teacher, but it is not scored.",
+      "maxLength": 1000
+    }
+  }
+}

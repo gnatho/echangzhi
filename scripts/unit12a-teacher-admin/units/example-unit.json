@@ -1,0 +1,140 @@
+{
+  "unitId": "example-unit",
+  "title": "Example Unit · Grammar and Reflection Builder",
+  "description": "A complete reference unit showing every supported exercise type, two extra class sessions and a 30-student default cap.",
+  "maxStudents": 30,
+  "sessionMaxStudents": {
+    "morning": 20,
+    "evening": 40
+  },
+  "sessionLabels": {
+    "default": "Default class",
+    "morning": "Morning class",
+    "evening": "Evening class"
+  },
+  "exercises": {
+    "choicePractice": {
+      "type": "choice",
+      "label": "Choose the best verb",
+      "group": "Grammar",
+      "part": "Part A",
+      "items": {
+        "1": {
+          "answer": "b",
+          "prompt": "She ___ to school every day.",
+          "options": {
+            "a": "go",
+            "b": "goes",
+            "c": "went"
+          }
+        },
+        "2": {
+          "answer": "went",
+          "prompt": "We ___ home after the lesson."
+        }
+      }
+    },
+    "inlinePractice": {
+      "type": "inline_pill",
+      "label": "Preposition pills",
+      "group": "Grammar",
+      "part": "Part A",
+      "items": {
+        "1": "in",
+        "2": "on"
+      }
+    },
+    "multiSelect": {
+      "type": "multi_choice",
+      "label": "Select all that apply",
+      "group": "Grammar",
+      "part": "Part B",
+      "items": {
+        "1": ["a", "c"],
+        "2": {
+          "answer": ["b", "d"],
+          "prompt": "Which two options are polite requests?",
+          "options": {
+            "a": "Give me that.",
+            "b": "Could you pass the book, please?",
+            "c": "I want it now.",
+            "d": "Would you mind helping me?"
+          }
+        }
+      }
+    },
+    "gapFill": {
+      "type": "text",
+      "label": "Gap fill",
+      "group": "Vocabulary",
+      "part": "Part A",
+      "stripPunctuation": true,
+      "items": {
+        "1": {
+          "answer": ["colour", "color"],
+          "expected": "colour / color",
+          "prompt": "Write the British or American spelling of the word for red, blue, green, etc.",
+          "maxLength": 300
+        },
+        "2": {
+          "answer": ["took off", "take off"],
+          "expected": "took off",
+          "prompt": "The plane ___ at noon."
+        },
+        "3": {
+          "answer": ["socialise", "socialize"],
+          "expected": "socialise / socialize",
+          "prompt": "Spend time with other people (verb)."
+        }
+      }
+    },
+    "sentenceOrder": {
+      "type": "order",
+      "label": "Sentence order",
+      "group": "Writing",
+      "part": "Part B",
+      "ignorePunctuation": true,
+      "items": {
+        "1": {
+          "answer": "The quick brown fox jumps over the lazy dog.",
+          "prompt": "Put the words in order to make a sentence."
+        },
+        "2": ["Today", "we", "review", "the", "present", "perfect."]
+      }
+    },
+    "brainstorm": {
+      "type": "open_chips",
+      "label": "Brainstorm",
+      "group": "Critical Thinking",
+      "part": "",
+      "prompt": "Add short ideas you could include in a paragraph.",
+      "maxItems": 20,
+      "maxLength": 100
+    },
+    "keywords": {
+      "type": "open_chips",
+      "label": "Keywords",
+      "group": "Critical Thinking",
+      "part": "",
+      "prompt": "Add vocabulary you want to use.",
+      "maxItems": 10,
+      "maxLength": 60
+    },
+    "reflection": {
+      "type": "open_text",
+      "label": "Reflection",
+      "group": "Critical Thinking",
+      "part": "",
+      "prompt": "Write a paragraph explaining your answer. This is not scored.",
+      "maxLength": 2500
+    },
+    "justification": {
+      "type": "open_text",
+      "label": "Justification",
+      "group": "Critical Thinking",
+      "part": "",
+      "prompt": "Give one reason for your choice.",
+      "maxLength": 500
+    }
+  }
+}
