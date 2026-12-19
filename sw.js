@@ -1,5 +1,5 @@
 /* Phonics Game Service Worker — offline support */
-const VERSION = '1.3.18';
+const VERSION = '1.3.19';
 const PRECACHE = 'phonics-precache-' + VERSION;
 const RUNTIME  = 'phonics-runtime-' + VERSION;
 const AUDIO    = 'phonics-audio-' + VERSION;
@@ -145,7 +145,8 @@ const PRECACHE_URLS = [
   'reading_explorer/level-3/index.html',
   'reading_explorer/level-4/index.html',
   'reading_explorer/level-5/index.html',
-  'reading_explorer/level-3/unit-12a/index.html'
+  'reading_explorer/level-3/unit-12a/index.html',
+  'reading_explorer/level-4/unit-1a/index.html'
 ];
 
 self.addEventListener('install', (event) => {

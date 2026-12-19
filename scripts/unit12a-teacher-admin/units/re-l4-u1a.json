@@ -1,0 +1,384 @@
+{
+  "unitId": "re-l4-u1a",
+  "title": "Reading Explorer Level 4 · Unit 1A · The Visual Village",
+  "description": "Reading comprehension, understanding words with multiple meanings, vocabulary in context, and critical-thinking notes on using filters for serious news images.",
+  "totalItems": 35,
+  "exercises": {
+    "rcMc": {
+      "type": "choice",
+      "label": "Multiple Choice",
+      "group": "Reading Comprehension",
+      "part": "Part A",
+      "prompt": "Choose the best answer for each question. Tap an option to select your answer, then check your answers below.",
+      "items": {
+        "1": {
+          "answer": "d",
+          "prompt": "MAIN IDEA — According to the author, why are there fewer memorable photographs today?",
+          "options": {
+            "a": "because the quality of many images is very poor",
+            "b": "because most images are not interesting to a global audience",
+            "c": "because traditional media refuse to publish amateur photos",
+            "d": "because there are so many good images these days"
+          }
+        },
+        "2": {
+          "answer": "a",
+          "prompt": "DETAIL — What kinds of images does the author think matter most these days?",
+          "options": {
+            "a": "images that are important to people and can be shared quickly",
+            "b": "high-quality images that help show dramatic events",
+            "c": "images presented in a traditional way that reflect reality",
+            "d": "images that can be altered to improve one’s sense of reality"
+          }
+        },
+        "3": {
+          "answer": "c",
+          "prompt": "PURPOSE — Why does the author put the word “improved” in quotation marks in paragraph F?",
+          "options": {
+            "a": "The writer is using the exact word from another source.",
+            "b": "The writer wants to stress that the picture of reality is greatly improved.",
+            "c": "The writer feels it is questionable whether the picture is truly improved.",
+            "d": "The writer is not sure the reader understands the word, so draws attention to it."
+          }
+        },
+        "4": {
+          "answer": "b",
+          "prompt": "INFERENCE — Who does the author criticize in paragraph J?",
+          "options": {
+            "a": "citizen journalists",
+            "b": "government leaders",
+            "c": "Big Brother",
+            "d": "people who alter photos"
+          }
+        },
+        "5": {
+          "answer": "d",
+          "prompt": "PARAPHRASE — When referring to visual language, what does the author mean by “as with any language, there will be those who produce poetry and those who make shopping lists” (paragraph K)?",
+          "options": {
+            "a": "It will be most useful for shopping and for writing beautiful poetry.",
+            "b": "It will be better because it can be used for a variety of things.",
+            "c": "Visual language has certain limitations compared to written language.",
+            "d": "Some people will use it for everyday things, and others for more creative things."
+          }
+        }
+      }
+    },
+    "rcMatch": {
+      "type": "choice",
+      "label": "Paragraph Main Idea Matching",
+      "group": "Reading Comprehension",
+      "part": "Part B",
+      "prompt": "Match each paragraph with its main idea (a–e). Read the five statements below, then tap the matching letter for each paragraph.",
+      "items": {
+        "1": {
+          "answer": "e",
+          "prompt": "Paragraph A",
+          "options": {
+            "a": "More photojournalists are taking smartphone images now and uploading them to social media sites.",
+            "b": "The effect on us of the increasing number of photographs is still uncertain.",
+            "c": "When there are big or dramatic news stories, amateur photographers often share the first images with the public.",
+            "d": "Altering photos with camera apps can give viewers a misleading impression about serious events such as wars.",
+            "e": "Anyone can be an amateur photographer now because photos taken on smartphones are almost as good as photos taken on digital cameras."
+          }
+        },
+        "2": {
+          "answer": "a",
+          "prompt": "Paragraph C",
+          "options": {
+            "a": "More photojournalists are taking smartphone images now and uploading them to social media sites.",
+            "b": "The effect on us of the increasing number of photographs is still uncertain.",
+            "c": "When there are big or dramatic news stories, amateur photographers often share the first images with the public.",
+            "d": "Altering photos with camera apps can give viewers a misleading impression about serious events such as wars.",
+            "e": "Anyone can be an amateur photographer now because photos taken on smartphones are almost as good as photos taken on digital cameras."
+          }
+        },
+        "3": {
+          "answer": "c",
+          "prompt": "Paragraph E",
+          "options": {
+            "a": "More photojournalists are taking smartphone images now and uploading them to social media sites.",
+            "b": "The effect on us of the increasing number of photographs is still uncertain.",
+            "c": "When there are big or dramatic news stories, amateur photographers often share the first images with the public.",
+            "d": "Altering photos with camera apps can give viewers a misleading impression about serious events such as wars.",
+            "e": "Anyone can be an amateur photographer now because photos taken on smartphones are almost as good as photos taken on digital cameras."
+          }
+        },
+        "4": {
+          "answer": "d",
+          "prompt": "Paragraph G",
+          "options": {
+            "a": "More photojournalists are taking smartphone images now and uploading them to social media sites.",
+            "b": "The effect on us of the increasing number of photographs is still uncertain.",
+            "c": "When there are big or dramatic news stories, amateur photographers often share the first images with the public.",
+            "d": "Altering photos with camera apps can give viewers a misleading impression about serious events such as wars.",
+            "e": "Anyone can be an amateur photographer now because photos taken on smartphones are almost as good as photos taken on digital cameras."
+          }
+        },
+        "5": {
+          "answer": "b",
+          "prompt": "Paragraph L",
+          "options": {
+            "a": "More photojournalists are taking smartphone images now and uploading them to social media sites.",
+            "b": "The effect on us of the increasing number of photographs is still uncertain.",
+            "c": "When there are big or dramatic news stories, amateur photographers often share the first images with the public.",
+            "d": "Altering photos with camera apps can give viewers a misleading impression about serious events such as wars.",
+            "e": "Anyone can be an amateur photographer now because photos taken on smartphones are almost as good as photos taken on digital cameras."
+          }
+        }
+      }
+    },
+    "rsMcA": {
+      "type": "choice",
+      "label": "Identifying Meaning",
+      "group": "Reading Skill",
+      "part": "Part A",
+      "prompt": "Scan paragraphs A–D in Reading A to find the words in bold below (1–6). Then choose the correct meaning (a or b) for each. Look at how each word is used in context before choosing.",
+      "items": {
+        "1": {
+          "answer": "a",
+          "prompt": "PARAGRAPH A — age (“Before the age of the smartphone…”)",
+          "options": {
+            "a": "a period in history",
+            "b": "how old someone is"
+          }
+        },
+        "2": {
+          "answer": "a",
+          "prompt": "PARAGRAPH A — pretty (“And pretty good ones, too…”)",
+          "options": {
+            "a": "quite",
+            "b": "attractive"
+          }
+        },
+        "3": {
+          "answer": "b",
+          "prompt": "PARAGRAPH B — appetite (“…a tremendous appetite for capturing…”)",
+          "options": {
+            "a": "physical hunger",
+            "b": "a strong desire"
+          }
+        },
+        "4": {
+          "answer": "b",
+          "prompt": "PARAGRAPH C — act (“They can now act as their own publishers…”)",
+          "options": {
+            "a": "an action",
+            "b": "to behave"
+          }
+        },
+        "5": {
+          "answer": "a",
+          "prompt": "PARAGRAPH C — second (“…within a second of being uploaded.”)",
+          "options": {
+            "a": "a 60th of a minute",
+            "b": "number two in a series"
+          }
+        },
+        "6": {
+          "answer": "b",
+          "prompt": "PARAGRAPH D — course (“…even the course of history.”)",
+          "options": {
+            "a": "a class",
+            "b": "the direction"
+          }
+        }
+      }
+    },
+    "rsMcB": {
+      "type": "choice",
+      "label": "Analyzing",
+      "group": "Reading Skill",
+      "part": "Part B",
+      "prompt": "Read each of these excerpts from Reading A (1–4). Choose the sentence in which the underlined word has the same meaning as the bold word. Compare part of speech and meaning carefully.",
+      "items": {
+        "1": {
+          "answer": "a",
+          "prompt": "PARAGRAPH C — “… makes it easier to capture unguarded moments.”",
+          "options": {
+            "a": "NASA is using space telescopes to help capture images of distant planets.",
+            "b": "The capture of the gang’s leader should lead to less crime in the city."
+          }
+        },
+        "2": {
+          "answer": "a",
+          "prompt": "PARAGRAPH G — “Photojournalists using camera apps to cover wars …”",
+          "options": {
+            "a": "The local media will cover the results of the election.",
+            "b": "His photo appeared on the cover of a magazine."
+          }
+        },
+        "3": {
+          "answer": "a",
+          "prompt": "PARAGRAPH H — “… a result of a series of decisions …”",
+          "options": {
+            "a": "There has been an unusual series of events.",
+            "b": "What is the most popular comic book series?"
+          }
+        },
+        "4": {
+          "answer": "b",
+          "prompt": "PARAGRAPH H — “… and what to leave in or out of the frame.”",
+          "options": {
+            "a": "It looked like somebody was trying to frame him for the theft.",
+            "b": "Look in the camera frame and tell me what you see."
+          }
+        }
+      }
+    },
+    "vocabA": {
+      "type": "inline_pill",
+      "label": "Complete the Paragraph",
+      "group": "Vocabulary Practice",
+      "part": "Part A",
+      "prompt": "Tap the correct words to complete the paragraph below. Select one word inside each pill group (1–5).",
+      "items": {
+        "1": {
+          "answer": "dramatic",
+          "prompt": "Recent years have seen some _____ changes in photography.",
+          "options": {
+            "relevant": "relevant",
+            "dramatic": "dramatic"
+          }
+        },
+        "2": {
+          "answer": "embrace",
+          "prompt": "The availability of cell phones has allowed millions of people to _____ photography as a hobby.",
+          "options": {
+            "embrace": "embrace",
+            "represent": "represent"
+          }
+        },
+        "3": {
+          "answer": "instantly",
+          "prompt": "Image-sharing apps allow anyone to share photos _____ with friends and followers online.",
+          "options": {
+            "instantly": "instantly",
+            "profoundly": "profoundly"
+          }
+        },
+        "4": {
+          "answer": "obsessed",
+          "prompt": "Some people become _____ with capturing and documenting every detail of their lives.",
+          "options": {
+            "tremendous": "tremendous",
+            "obsessed": "obsessed"
+          }
+        },
+        "5": {
+          "answer": "controversial",
+          "prompt": "However, the popularity of image-sharing sites has also raised some _____ issues—for example, when images of an individual are widely shared without the person’s knowledge.",
+          "options": {
+            "obsessive": "obsessive",
+            "controversial": "controversial"
+          }
+        }
+      }
+    },
+    "vocabB": {
+      "type": "choice",
+      "label": "Words in Context",
+      "group": "Vocabulary Practice",
+      "part": "Part B",
+      "prompt": "Complete each sentence with the correct answer (a or b). Tap the best option for each sentence (1–6).",
+      "items": {
+        "1": {
+          "answer": "b",
+          "prompt": "A controversy involves ________ among people.",
+          "options": {
+            "a": "agreement",
+            "b": "disagreement"
+          }
+        },
+        "2": {
+          "answer": "a",
+          "prompt": "If a photo represents a place, it ________ what the place is like.",
+          "options": {
+            "a": "shows",
+            "b": "doesn’t show"
+          }
+        },
+        "3": {
+          "answer": "a",
+          "prompt": "In a democracy, citizens ________ the right to vote.",
+          "options": {
+            "a": "have",
+            "b": "don’t have"
+          }
+        },
+        "4": {
+          "answer": "b",
+          "prompt": "If the ideas in an old book are relevant today, they ________ matter.",
+          "options": {
+            "a": "no longer",
+            "b": "still"
+          }
+        },
+        "5": {
+          "answer": "a",
+          "prompt": "If you feel a tremendous amount of pressure, you feel ________ of pressure.",
+          "options": {
+            "a": "a lot",
+            "b": "a little bit"
+          }
+        },
+        "6": {
+          "answer": "b",
+          "prompt": "Something that is profound is felt or experienced very ________.",
+          "options": {
+            "a": "briefly",
+            "b": "strongly"
+          }
+        }
+      }
+    },
+    "vocabC": {
+      "type": "text",
+      "label": "Word Forms (-tic)",
+      "group": "Vocabulary Practice",
+      "part": "Part C",
+      "prompt": "Complete each sentence using the adjectives in the box: athletic, democratic, dramatic, genetic. Enter the correct word for each numbered blank.",
+      "items": {
+        "1": {
+          "answer": ["athletic"],
+          "prompt": "A person’s [blank 1] ability—for example, their speed and strength—may be partly affected by [blank 2] factors."
+        },
+        "2": {
+          "answer": ["genetic"],
+          "prompt": "A person’s [blank 1] ability—for example, their speed and strength—may be partly affected by [blank 2] factors."
+        },
+        "3": {
+          "answer": ["democratic"],
+          "prompt": "In the 20th century, many countries held their first [blank 3] elections."
+        },
+        "4": {
+          "answer": ["dramatic"],
+          "prompt": "In 2011, Amy Weston took a(n) [blank 4] photo of a woman leaping to safety from a burning building."
+        }
+      }
+    },
+    "ctPros": {
+      "type": "open_text",
+      "label": "Pros",
+      "group": "Critical Thinking",
+      "part": "Evaluating Pros and Cons",
+      "prompt": "Do you think news photographers should be allowed to use filters when publishing images of serious subjects (e.g., wars)? List arguments in favor of allowing filters. These notes are not scored.",
+      "maxLength": 1000
+    },
+    "ctCons": {
+      "type": "open_text",
+      "label": "Cons",
+      "group": "Critical Thinking",
+      "part": "Evaluating Pros and Cons",
+      "prompt": "Do you think news photographers should be allowed to use filters when publishing images of serious subjects (e.g., wars)? List arguments against allowing filters. These notes are not scored.",
+      "maxLength": 1000
+    },
+    "ctOpinion": {
+      "type": "open_text",
+      "label": "Your Opinion",
+      "group": "Critical Thinking",
+      "part": "Evaluating Pros and Cons",
+      "prompt": "Do you think news photographers should be allowed to use filters when publishing images of serious subjects (e.g., wars)? Explain your view and give a reason or example. These notes are not scored.",
+      "maxLength": 1500
+    }
+  }
+}

@@ -367,8 +367,8 @@
   },
   "reading-explorer": {
     "name": "Reading Explorer",
-    "version": "1.0.2",
-    "date": "2026-12-13",
+    "version": "1.0.3",
+    "date": "2026-12-20",
     "files": [
       "reading_explorer/index.html",
       "reading_explorer/reading-explorer.css",
@@ -378,7 +378,8 @@
       "reading_explorer/level-3/index.html",
       "reading_explorer/level-4/index.html",
       "reading_explorer/level-5/index.html",
-      "reading_explorer/level-3/unit-12a/index.html"
+      "reading_explorer/level-3/unit-12a/index.html",
+      "reading_explorer/level-4/unit-1a/index.html"
     ]
   },
   "do-that-story": {

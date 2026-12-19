@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="Reading Explorer Level 4, Unit 1A: The Visual Village — interactive reading passage, comprehension, reading skill and vocabulary exercises (pages 9-14)." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="icon" type="image/svg+xml" href="../../../static/imgs/icon.svg" />
+  <link rel="apple-touch-icon" href="../../../static/imgs/icon.svg" />
+  <title>Level 4 · Unit 1A: The Visual Village | Reading Explorer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather for warm editorial readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    window.tailwind = window.tailwind || {};
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FAF9F6',
+            space: '#0F172A',
+            natgeo: '#FBBF24',
+            natgeoDark: '#D97706',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Mobile-First Reset & Smooth Scrolling */
+    html, body {
+      background-color: #FAF9F6;
+      color: #1E293B;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+
+    /* Hide scrollbars cleanly for horizontal tab bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Discreet Dotted Underline for Intermediate & Advanced Words */
+    .vocab-word {
+      border-bottom: 1.5px dotted #64748B;
+      cursor: pointer;
+      border-radius: 3px;
+      padding: 0 1px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    /* Highlighted textbook target words (Vocabulary Practice) */
+    .vocab-word.vocab-target {
+      color: #BE123C;
+      font-weight: 600;
+      border-bottom-color: #FB7185;
+    }
+
+    .vocab-word:hover,
+    .vocab-word:focus {
+      background-color: rgba(251, 191, 36, 0.22);
+      border-bottom-color: #B45309;
+      outline: none;
+    }
+
+    .vocab-word.active-word {
+      background-color: #FDE68A;
+      border-bottom: 2px solid #D97706;
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    /* Toggle state when Vocab Underlines are turned OFF */
+    body.hide-vocab-hints .vocab-word {
+      border-bottom-color: transparent;
+    }
+    body.hide-vocab-hints .vocab-word.vocab-target {
+      color: inherit;
+      font-weight: 400;
+    }
+    body.hide-vocab-hints .vocab-word.active-word {
+      background-color: #FDE68A;
+      border-bottom: 2px solid #D97706;
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    /* Reading Serif Typography */
+    .reading-prose p {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.03rem;
+      line-height: 1.82;
+      color: #1E293B;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Floating / Bottom-Anchored Vocab Popover Animation */
+    #vocab-popover {
+      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #vocab-popover.hidden-popover {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.98);
+    }
+    #vocab-popover.visible-popover {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Inline Choice Pills (Vocab Part A) */
+    .inline-pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      background: #F1F5F9;
+      padding: 2px 6px;
+      border-radius: 9999px;
+      border: 1px solid #CBD5E1;
+      vertical-align: baseline;
+      margin: 2px 1px;
+    }
+    .inline-pill {
+      padding: 2px 10px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .inline-pill.selected {
+      background-color: #0F172A;
+      color: #FFFFFF;
+    }
+    .inline-pill.correct {
+      background-color: #16A34A !important;
+      color: #FFFFFF !important;
+    }
+    .inline-pill.incorrect {
+      background-color: #DC2626 !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Match Pill Buttons (Comprehension Part B) */
+    .match-pill {
+      min-width: 2.15rem;
+      height: 2.15rem;
+      padding: 0 0.5rem;
+      border-radius: 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      border: 1.5px solid #CBD5E1;
+      background-color: #FFFFFF;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .match-pill.selected {
+      background-color: #0F172A;
+      border-color: #0F172A;
+      color: #FFFFFF;
+    }
+    .match-pill.correct {
+      background-color: #16A34A !important;
+      border-color: #16A34A !important;
+      color: #FFFFFF !important;
+    }
+    .match-pill.incorrect {
+      background-color: #DC2626 !important;
+      border-color: #DC2626 !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Custom subtle card shadow */
+    .editorial-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Locked-answer styling */
+    .answer-locked,
+    button:disabled,
+    .inline-pill:disabled,
+    .match-pill:disabled {
+      cursor: default !important;
+    }
+    #vocab-c-bank button:disabled {
+      opacity: 0.5;
+    }
+    .check-btn.is-locked {
+      background-color: #334155 !important;
+      color: #E2E8F0 !important;
+      box-shadow: none !important;
+    }
+    #student-name::placeholder {
+      color: #94A3B8;
+    }
+    #sync-dot[data-tone="ok"] { background-color: #10B981; }
+    #sync-dot[data-tone="busy"] { background-color: #F59E0B; }
+    #sync-dot[data-tone="error"] { background-color: #FB7185; }
+    #sync-dot[data-tone="idle"] { background-color: #94A3B8; }
+    #sync-status[data-tone="ok"] { color: #047857; }
+    #sync-status[data-tone="busy"] { color: #B45309; }
+    #sync-status[data-tone="error"] { color: #BE123C; }
+    #sync-status[data-tone="idle"] { color: #64748B; }
+  </style>
+  <link rel="stylesheet" href="../../../static/performance.css" />
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- =====================================================================
+       STICKY TOP HEADER & SEGMENTED TAB BAR
+  ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-space text-white shadow-md">
+    <div class="max-w-2xl mx-auto px-4 pt-3 pb-2.5">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 mb-2">
+        <a href="../../" class="text-amber-300 hover:text-amber-200">Reading Explorer</a>
+        <span aria-hidden="true">/</span>
+        <a href="../" class="text-amber-300 hover:text-amber-200">Level 4</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" class="text-slate-200">Unit 1A: The Visual Village</span>
+      </nav>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-block w-2.5 h-6 bg-natgeo rounded-sm shrink-0"></span>
+          <div class="truncate">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-amber-400 leading-none">Reading Explorer · Level 4 · Unit 1A</p>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate mt-0.5">The Visual Village</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="session-badge" class="hidden text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2 py-1 rounded-full"></span>
+          <span class="text-[11px] font-medium bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 rounded-full">
+            Pages 9–14
+          </span>
+        </div>
+      </div>
+
+      <!-- Student identity & Clear All -->
+      <div class="mt-3 flex items-center gap-2">
+        <label for="student-name" class="shrink-0 text-[11px] font-bold uppercase tracking-wider text-slate-400">Name</label>
+        <input id="student-name" name="student-name" type="text" maxlength="50" autocomplete="name" spellcheck="false"
+               placeholder="Type your name" aria-describedby="name-error"
+               class="min-w-0 flex-1 px-2.5 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs sm:text-sm font-semibold text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/60" />
+        <button id="clear-all-btn" type="button" onclick="confirmClearAll()"
+                class="shrink-0 whitespace-nowrap px-2 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-rose-200 hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 transition">
+          Clear All Answers
+        </button>
+      </div>
+      <p id="name-error" class="hidden mt-1.5 text-[11px] font-semibold text-rose-300" role="alert">
+        Please type your name before checking your answers.
+      </p>
+
+      <!-- Horizontally Scrollable Tab Bar -->
+      <nav aria-label="Lesson Sections" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-3 pb-0.5">
+        <button type="button" data-tab="reading" class="tab-btn active-tab flex-1 min-w-[84px] py-2 px-3 rounded-xl text-xs font-bold tracking-wide transition-all bg-natgeo text-space shadow-sm">
+          1. Reading
+        </button>
+        <button type="button" data-tab="comprehension" class="tab-btn flex-1 min-w-[112px] py-2 px-3 rounded-xl text-xs font-bold tracking-wide transition-all bg-slate-800/90 text-slate-300 hover:bg-slate-700">
+          2. Comprehension
+        </button>
+        <button type="button" data-tab="skill" class="tab-btn flex-1 min-w-[104px] py-2 px-3 rounded-xl text-xs font-bold tracking-wide transition-all bg-slate-800/90 text-slate-300 hover:bg-slate-700">
+          3. Reading Skill
+        </button>
+        <button type="button" data-tab="vocabulary" class="tab-btn flex-1 min-w-[96px] py-2 px-3 rounded-xl text-xs font-bold tracking-wide transition-all bg-slate-800/90 text-slate-300 hover:bg-slate-700">
+          4. Vocabulary
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+  ===================================================================== -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-4">
+
+    <!-- ===================================================================
+         TAB 1: READING PASSAGE
+    =================================================================== -->
+    <section id="tab-reading" class="tab-panel space-y-5">
+
+      <!-- Vocabulary Hints Control Banner -->
+      <div class="editorial-card rounded-2xl p-3.5 flex items-center justify-between gap-3 bg-gradient-to-r from-amber-50/90 to-white border-amber-200/80">
+        <div class="flex items-start gap-2.5">
+          <span class="mt-0.5 flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold shrink-0">Aa</span>
+          <div>
+            <p class="text-xs font-bold text-slate-800">Interactive Vocabulary Helper</p>
+            <p class="text-[11px] text-slate-600 leading-snug mt-0.5">
+              Tap any <span class="border-b border-dotted border-slate-500 font-medium text-slate-800">dotted-underlined</span> word for IPA, pronunciation audio, and simple English &amp; Chinese context meanings.
+            </p>
+          </div>
+        </div>
+        <button id="toggle-hints-btn" type="button" aria-pressed="true" class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-space text-white text-xs font-bold shadow-sm active:scale-95 transition">
+          <span id="toggle-hints-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="toggle-hints-label">Hints: ON</span>
+        </button>
+      </div>
+
+      <!-- Article: THE VISUAL VILLAGE -->
+      <article class="editorial-card rounded-2xl p-5 sm:p-6">
+        <div class="mb-4 pb-3 border-b border-slate-100">
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-amber-700 bg-amber-100/80 px-2.5 py-0.5 rounded-md mb-2">
+            Reading Passage • Pages 9–11
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            THE <span class="text-rose-700">VISUAL</span>
+            <span class="block text-rose-700">VILLAGE</span>
+          </h2>
+        </div>
+
+        <div class="reading-prose" id="reading-content">
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">A</span>
+            Before the age of the smartphone, <span class="vocab-word" data-vocab="aspiring">aspiring</span> photographers had to learn how to use <span class="vocab-word" data-vocab="high-tech">high-tech</span> cameras and photographic <span class="vocab-word" data-vocab="techniques">techniques</span>. Not everyone had cameras, and it took skill and a good eye to <span class="vocab-word" data-vocab="capture">capture</span> and create a great photograph. Today, with the huge range of camera apps on our smartphones, we are all <span class="vocab-word" data-vocab="amateur">amateur</span> photographers. And pretty good ones, too: The quality of smartphone images now nearly <span class="vocab-word" data-vocab="equals">equals</span> that of digital cameras.
+          </p>
+
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">B</span>
+            The new ease of photography has given us a <span class="vocab-word vocab-target" data-vocab="tremendous">tremendous</span> <span class="vocab-word" data-vocab="appetite">appetite</span> for capturing the magical and the ordinary. We are <span class="vocab-word vocab-target" data-vocab="obsessed">obsessed</span> with <span class="vocab-word" data-vocab="documenting">documenting</span> everyday moments, whether it’s a shot of our breakfast, our cat—or our cat’s breakfast. And rather than collect pictures in <span class="vocab-word" data-vocab="scrapbooks">scrapbooks</span>, we share, like, and comment on them with friends and strangers around the <span class="vocab-word" data-vocab="globe">globe</span>.
+          </p>
+
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">C</span>
+            Even <span class="vocab-word" data-vocab="photojournalists">photojournalists</span> are <span class="vocab-word" data-vocab="experimenting">experimenting</span> with cell phones because their near <span class="vocab-word" data-vocab="invisibility">invisibility</span> makes it easier to capture <span class="vocab-word" data-vocab="unguarded">unguarded</span> moments.<sup class="text-xs font-sans font-bold text-amber-700 ml-0.5">1</sup> The Internet also allows photojournalists to avoid <span class="vocab-word" data-vocab="traditional media">traditional media</span>. They can now act as their own <span class="vocab-word" data-vocab="publishers">publishers</span>—reaching huge <span class="vocab-word" data-vocab="audiences">audiences</span> <span class="vocab-word" data-vocab="via">via</span> social media sites such as Instagram. A photograph taken in New York can get a response from someone in Lagos within a second of being uploaded.
+          </p>
+
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">D</span>
+            In the past, magazines published <span class="vocab-word" data-vocab="unforgettable">unforgettable</span> photos of important people and global events that captured our imaginations. These photos had the power to change <span class="vocab-word" data-vocab="public opinion">public opinion</span>—even the <span class="vocab-word" data-vocab="course">course</span> of history. But if there are fewer <span class="vocab-word" data-vocab="memorable">memorable</span> images today, it’s not because there are fewer good images: It’s because there are so many. No one image gets to be special for long.
+          </p>
+
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">E</span>
+            Cameras are everywhere—a situation that is <span class="vocab-word" data-vocab="transforming">transforming</span> the way we experience <span class="vocab-word vocab-target" data-vocab="dramatic">dramatic</span> events. When there are major <span class="vocab-word" data-vocab="political">political</span> events or natural <span class="vocab-word" data-vocab="disasters">disasters</span>, it is <span class="vocab-word" data-vocab="ordinary">ordinary</span> citizens with cell phones—not photojournalists—who often provide the first news images. Quality still matters, but it’s less important than what’s <span class="vocab-word vocab-target" data-vocab="instantly">instantly</span> shared.
+          </p>
+
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">F</span>
+            As people everywhere <span class="vocab-word vocab-target" data-vocab="embrace">embrace</span> photography and the media make use of <span class="vocab-word" data-vocab="citizen journalists">citizen journalists</span>, professional <span class="vocab-word" data-vocab="standards">standards</span> appear to be <span class="vocab-word" data-vocab="shifting">shifting</span>. In the past, most people trusted photojournalists to <span class="vocab-word" data-vocab="accurately">accurately</span> <span class="vocab-word vocab-target" data-vocab="represent">represent</span> reality. Today, however, digital images can be <span class="vocab-word" data-vocab="altered">altered</span> in ways <span class="vocab-word" data-vocab="naked eye">the naked eye</span> might never notice. Any image can be altered to create an “improved” picture of reality. The average viewer is left with no way to <span class="vocab-word" data-vocab="assess">assess</span> the <span class="vocab-word" data-vocab="accuracy">accuracy</span> of an image except through trust in a news organization or photographer.
+          </p>
+
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">G</span>
+            The question of the accuracy of images gets even <span class="vocab-word" data-vocab="trickier">trickier</span> when photojournalists start experimenting with camera apps—like Flickr or Instagram—which encourage the use of <span class="vocab-word" data-vocab="filters">filters</span>. Images can be colored, brightened, <span class="vocab-word" data-vocab="faded">faded</span>, and scratched to make photographs more <span class="vocab-word" data-vocab="artistic">artistic</span>, or to give them an <span class="vocab-word" data-vocab="antique">antique</span> look. Photojournalists using camera apps to <span class="vocab-word" data-vocab="cover">cover</span> wars and <span class="vocab-word" data-vocab="conflicts">conflicts</span> have created powerful images—but also <span class="vocab-word vocab-target" data-vocab="controversy">controversy</span>. <span class="vocab-word" data-vocab="critics">Critics</span> worry that antique-looking photographs <span class="vocab-word" data-vocab="romanticize">romanticize</span> war, while <span class="vocab-word" data-vocab="distancing">distancing</span> us from those who fight in them.
+          </p>
+
+          <div class="my-4 p-3.5 rounded-xl bg-amber-50/70 border-l-4 border-natgeo font-sans text-xs text-slate-600 leading-relaxed">
+            <strong class="text-amber-800 uppercase tracking-wider text-[10px] block mb-0.5">Photo Caption (pp. 10–11)</strong>
+            A taxi driver in Kolkata, India, <span class="vocab-word" data-vocab="catches up on">catches up on</span> the news before starting his day (photographed by Annapurna Mellor).
+          </div>
+
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">H</span>
+            Yet, photography has always been more <span class="vocab-word" data-vocab="subjective">subjective</span> than we <span class="vocab-word" data-vocab="assume">assume</span>. Each picture is a result of a <span class="vocab-word" data-vocab="series">series</span> of decisions—where to stand, what <span class="vocab-word" data-vocab="lens">lens</span><sup class="text-xs font-sans font-bold text-amber-700 ml-0.5">2</sup> to use, and what to leave in or out of the <span class="vocab-word" data-vocab="frame">frame</span>. Does altering photographs with camera app filters make them less true?
+          </p>
+
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">I</span>
+            There’s something powerful and exciting about the experiment that the <span class="vocab-word" data-vocab="digital age">digital age</span> has forced upon us. These new tools make it easier to tell our own stories, and they give others the power to do the same. Many members of the media get stuck on the same stories, focusing on <span class="vocab-word" data-vocab="elections">elections</span>, governments, wars, and disasters. In the process, they miss out on the less dramatic images of daily life that can be just as <span class="vocab-word" data-vocab="revealing">revealing</span> and <span class="vocab-word vocab-target" data-vocab="relevant">relevant</span>.
+          </p>
+
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">J</span>
+            The increase in the number of photographs and photographers might even be good for <span class="vocab-word vocab-target" data-vocab="democracy">democracy</span> itself. Hundreds of millions of <span class="vocab-word" data-vocab="potential">potential</span> citizen journalists make the world smaller and help keep leaders honest. People can now show what they are <span class="vocab-word" data-vocab="up against">up against</span>, making it <span class="vocab-word" data-vocab="increasingly">increasingly</span> difficult for governments to hide their actions. If everyone has a camera, <span class="vocab-word" data-vocab="big brother">Big Brother</span><sup class="text-xs font-sans font-bold text-amber-700 ml-0.5">3</sup> isn’t the only one watching.
+          </p>
+
+          <p>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">K</span>
+            Who knows? Our <span class="vocab-word" data-vocab="obsession">obsession</span> with <span class="vocab-word" data-vocab="documentation">documentation</span> and <span class="vocab-word" data-vocab="constantly">constantly</span> being connected could lead to a <span class="vocab-word" data-vocab="radical">radical</span> change in our way of being. Perhaps we are <span class="vocab-word" data-vocab="witnessing">witnessing</span> the development of a <span class="vocab-word" data-vocab="universal">universal</span> <span class="vocab-word" data-vocab="visual language">visual language</span>. It’s one that could change the way we <span class="vocab-word" data-vocab="relate to">relate to</span> each other and the world. Of course, as with any language, there will be those who produce poetry and those who make shopping lists.
+          </p>
+
+          <p class="!mb-0">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-sans text-xs font-bold mr-1.5 align-middle">L</span>
+            It’s not clear whether this <span class="vocab-word" data-vocab="flowering">flowering</span> of image-making will lead to a public that better <span class="vocab-word" data-vocab="appreciates">appreciates</span> and understands images. Or will it simply <span class="vocab-word" data-vocab="numb">numb</span><sup class="text-xs font-sans font-bold text-amber-700 ml-0.5">4</sup> us to the <span class="vocab-word vocab-target" data-vocab="profound">profound</span> effects a well-made image can have? <span class="vocab-word" data-vocab="regardless">Regardless</span>, the change is <span class="vocab-word" data-vocab="irreversible">irreversible</span>. Let’s hope the millions of new photographs made today help us see what we all have <span class="vocab-word" data-vocab="in common">in common</span>, rather than what <span class="vocab-word" data-vocab="sets us apart">sets us apart</span>.
+          </p>
+        </div>
+
+        <!-- Footnotes 1-4 -->
+        <div class="mt-5 pt-4 border-t border-slate-200 space-y-1.5 text-xs text-slate-600 bg-slate-50/80 p-3.5 rounded-xl">
+          <p><strong class="text-amber-700">1</strong> <em>(Footnote 1 was outside the scanned crop of p. 9.)</em> <strong>Unguarded moments</strong> are natural, candid moments when people are relaxed and do not realize they are being photographed.</p>
+          <p><strong class="text-amber-700">2</strong> A <strong>lens</strong> is a thin, curved piece of glass or plastic used in things such as cameras.</p>
+          <p><strong class="text-amber-700">3</strong> <strong>Big Brother</strong> refers to a person or organization exercising total control over people’s lives; the phrase <span class="vocab-word" data-vocab="originates">originates</span> from George Orwell’s novel <em>1984</em>.</p>
+          <p><strong class="text-amber-700">4</strong> If an event or experience <strong>numbs</strong> you, you are not able to feel any emotions or think clearly.</p>
+        </div>
+      </article>
+
+      <!-- Quick Next Button -->
+      <div class="flex justify-end pt-1">
+        <button type="button" onclick="switchTab('comprehension')" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-space text-white font-bold text-sm shadow-md hover:bg-slate-800 active:scale-[0.99] transition flex items-center justify-center gap-2">
+          <span>Continue to Reading Comprehension</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: READING COMPREHENSION (PAGE 12)
+    =================================================================== -->
+    <section id="tab-comprehension" class="tab-panel hidden space-y-6">
+
+      <!-- Part A: Multiple Choice -->
+      <div class="editorial-card rounded-2xl p-5">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="px-2.5 py-0.5 rounded-md bg-natgeo text-space text-[11px] font-extrabold uppercase tracking-wider">Reading Comprehension</span>
+          <span class="text-xs text-slate-400 font-medium">Page 12</span>
+        </div>
+        <h2 class="text-lg font-extrabold text-slate-900 mb-1">A. Choose the best answer for each question.</h2>
+        <p class="text-xs text-slate-500 mb-4">Tap an option to select your answer, then check your answers below.</p>
+
+        <div id="rcMc-container" class="space-y-5"></div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" data-check="rcMc" onclick="checkChoiceSection('rcMc')" class="check-btn flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+            Check Answers (Part A)
+          </button>
+          <span id="rcMc-score-badge" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
+        </div>
+      </div>
+
+      <!-- Part B: Paragraph Main Idea Matching -->
+      <div class="editorial-card rounded-2xl p-5">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-md">Main Idea</span>
+          <span class="text-xs text-slate-400 font-medium">Match a–e</span>
+        </div>
+        <h2 class="text-lg font-extrabold text-slate-900 mb-1">B. Match each paragraph with its main idea (a–e).</h2>
+        <p class="text-xs text-slate-500 mb-4">Read the five statements below, then tap the matching letter for each paragraph.</p>
+
+        <div id="rcMatch-legend" class="mb-4 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2 text-xs sm:text-[13px] text-slate-800"></div>
+        <div id="rcMatch-container" class="space-y-3"></div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" data-check="rcMatch" onclick="checkMatchSection()" class="check-btn flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+            Check Answers (Part B)
+          </button>
+          <span id="rcMatch-score-badge" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: READING SKILL — MULTIPLE MEANINGS (PAGE 13)
+    =================================================================== -->
+    <section id="tab-skill" class="tab-panel hidden space-y-6">
+
+      <!-- Skill Explanation Box -->
+      <div class="editorial-card rounded-2xl p-5 bg-emerald-50/60 border-emerald-200">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-natgeo text-space text-[11px] font-extrabold uppercase tracking-wider">Reading Skill</span>
+          <span class="text-xs text-slate-500 font-medium">Page 13</span>
+        </div>
+        <h2 class="text-lg font-extrabold text-slate-900 mb-2">Understanding Words with Multiple Meanings</h2>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Many words have more than one meaning. In some cases, the words may be different parts of speech; for example, a noun and a verb. They may be different in meaning (e.g., <em>a slip</em> of paper, to <em>slip</em> on the ice), or similar (e.g., to score a <em>goal</em>, my <em>goal</em> in life). In each case, you may need to use a dictionary to understand a word’s exact meaning.
+        </p>
+      </div>
+
+      <!-- Part A: Identifying Meaning -->
+      <div class="editorial-card rounded-2xl p-5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-md">Identifying Meaning</span>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5 mb-1">A. Scan paragraphs A–D in Reading A to find the words in bold below (1–6). Then choose the correct meaning (a or b) for each.</h3>
+        <p class="text-xs text-slate-500 mb-4">Look at how each word is used in context before choosing.</p>
+
+        <div id="rsMcA-container" class="space-y-4"></div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" data-check="rsMcA" onclick="checkChoiceSection('rsMcA')" class="check-btn flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+            Check Answers (Part A)
+          </button>
+          <span id="rsMcA-score-badge" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
+        </div>
+      </div>
+
+      <!-- Part B: Analyzing -->
+      <div class="editorial-card rounded-2xl p-5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-md">Analyzing</span>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5 mb-1">B. Read each of these excerpts from Reading A (1–4). Choose the sentence in which the underlined word has the same meaning as the bold word.</h3>
+        <p class="text-xs text-slate-500 mb-4">Compare part of speech and meaning carefully.</p>
+
+        <div id="rsMcB-container" class="space-y-4"></div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" data-check="rsMcB" onclick="checkChoiceSection('rsMcB')" class="check-btn flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+            Check Answers (Part B)
+          </button>
+          <span id="rsMcB-score-badge" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
+        </div>
+      </div>
+
+      <!-- Critical Thinking Box (Multiple Open-Text Fields) -->
+      <div class="editorial-card rounded-2xl p-5 border-t-4 border-t-rose-600">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded bg-rose-600 text-white text-[11px] font-extrabold uppercase tracking-wider">Critical Thinking</span>
+          <span class="text-xs font-bold text-rose-700">Evaluating Pros and Cons</span>
+        </div>
+        <p class="text-sm font-semibold text-slate-800 mb-4 leading-snug">
+          Do you think news photographers should be allowed to use filters when publishing images of serious subjects (e.g., wars)? What are the pros and cons of doing so? Discuss with a partner and note your ideas.
+        </p>
+
+        <div class="space-y-3">
+          <div>
+            <label for="ct-pros" class="block text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1">Pros</label>
+            <textarea id="ct-pros" rows="2" maxlength="1000" placeholder="Arguments in favor of allowing filters..."
+                      class="ct-input w-full p-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-space focus:bg-white"></textarea>
+          </div>
+          <div>
+            <label for="ct-cons" class="block text-xs font-extrabold uppercase tracking-wider text-rose-800 mb-1">Cons</label>
+            <textarea id="ct-cons" rows="2" maxlength="1000" placeholder="Arguments against allowing filters..."
+                      class="ct-input w-full p-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-space focus:bg-white"></textarea>
+          </div>
+          <div>
+            <label for="ct-opinion" class="block text-xs font-extrabold uppercase tracking-wider text-sky-900 mb-1">Your Opinion</label>
+            <textarea id="ct-opinion" rows="3" maxlength="1500" placeholder="Explain your view and give a reason or example..."
+                      class="ct-input w-full p-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-space focus:bg-white"></textarea>
+          </div>
+        </div>
+        <p class="mt-2.5 text-[11px] text-slate-500">These notes are ungraded and shared with your teacher once at least one exercise is checked.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 4: VOCABULARY PRACTICE (PAGE 14)
+    =================================================================== -->
+    <section id="tab-vocabulary" class="tab-panel hidden space-y-6">
+
+      <!-- Part A: Inline Pill Completion -->
+      <div class="editorial-card rounded-2xl p-5">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="px-2.5 py-0.5 rounded-md bg-natgeo text-space text-[11px] font-extrabold uppercase tracking-wider">Vocabulary Practice</span>
+          <span class="text-xs text-slate-400 font-medium">Page 14</span>
+        </div>
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">A. Tap the correct words to complete the paragraph below.</h2>
+        <p class="text-xs text-slate-500 mb-4">Select one word inside each pill group (1–5).</p>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 text-sm sm:text-[15px] leading-[2.2] text-slate-800">
+          Recent years have seen some
+          <strong class="text-xs text-slate-400">1</strong>
+          <span class="inline-pill-group" data-va-group="1">
+            <button type="button" class="inline-pill" data-ex-btn="vocabA" data-val="relevant">relevant</button>
+            <button type="button" class="inline-pill" data-ex-btn="vocabA" data-val="dramatic">dramatic</button>
+          </span>
+          changes in photography. The availability of cell phones has allowed millions of people to
+          <strong class="text-xs text-slate-400">2</strong>
+          <span class="inline-pill-group" data-va-group="2">
+            <button type="button" class="inline-pill" data-ex-btn="vocabA" data-val="embrace">embrace</button>
+            <button type="button" class="inline-pill" data-ex-btn="vocabA" data-val="represent">represent</button>
+          </span>
+          photography as a hobby. Image-sharing apps allow anyone to share photos
+          <strong class="text-xs text-slate-400">3</strong>
+          <span class="inline-pill-group" data-va-group="3">
+            <button type="button" class="inline-pill" data-ex-btn="vocabA" data-val="instantly">instantly</button>
+            <button type="button" class="inline-pill" data-ex-btn="vocabA" data-val="profoundly">profoundly</button>
+          </span>
+          with friends and followers online; some people become
+          <strong class="text-xs text-slate-400">4</strong>
+          <span class="inline-pill-group" data-va-group="4">
+            <button type="button" class="inline-pill" data-ex-btn="vocabA" data-val="tremendous">tremendous</button>
+            <button type="button" class="inline-pill" data-ex-btn="vocabA" data-val="obsessed">obsessed</button>
+          </span>
+          with capturing and documenting every detail of their lives. However, the popularity of image-sharing sites has also raised some
+          <strong class="text-xs text-slate-400">5</strong>
+          <span class="inline-pill-group" data-va-group="5">
+            <button type="button" class="inline-pill" data-ex-btn="vocabA" data-val="obsessive">obsessive</button>
+            <button type="button" class="inline-pill" data-ex-btn="vocabA" data-val="controversial">controversial</button>
+          </span>
+          issues—for example, when images of an individual are widely shared without the person’s knowledge.
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" data-check="vocabA" onclick="checkVocabA()" class="check-btn flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+            Check Answers (Part A)
+          </button>
+          <span id="vocabA-score-badge" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
+        </div>
+      </div>
+
+      <!-- Part B: Words in Context -->
+      <div class="editorial-card rounded-2xl p-5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-md">Words in Context</span>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5 mb-1">B. Complete each sentence with the correct answer (a or b).</h3>
+        <p class="text-xs text-slate-500 mb-4">Tap the best option for each sentence (1–6).</p>
+
+        <div id="vocabB-container" class="space-y-4"></div>
+
+        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" data-check="vocabB" onclick="checkChoiceSection('vocabB')" class="check-btn flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+            Check Answers (Part B)
+          </button>
+          <span id="vocabB-score-badge" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
+        </div>
+      </div>
+
+      <!-- Part C: Word Forms (-tic) -->
+      <div class="editorial-card rounded-2xl p-5 bg-slate-100/70">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-md">Word Forms</span>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5 mb-1">
+          C. We can add <em>-tic</em> to some nouns to form adjectives (e.g., <em>drama</em> + <em>-tic</em> = <span class="text-rose-700">dramatic</span>).
+        </h3>
+        <p class="text-xs text-slate-600 mb-3">
+          Complete the sentences below using the adjectives in the box. Tap a blank, then tap a word (or type directly).
+        </p>
+
+        <!-- Word Box C -->
+        <div id="vocab-c-bank" class="flex flex-wrap gap-2 p-3 rounded-xl bg-white border border-slate-200 mb-4">
+          <button type="button" data-ex-btn="vocabC" data-word="athletic" class="vc-word px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs sm:text-sm font-bold text-slate-800 shadow-sm hover:bg-amber-50 active:scale-95 transition">athletic</button>
+          <button type="button" data-ex-btn="vocabC" data-word="democratic" class="vc-word px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs sm:text-sm font-bold text-slate-800 shadow-sm hover:bg-amber-50 active:scale-95 transition">democratic</button>
+          <button type="button" data-ex-btn="vocabC" data-word="dramatic" class="vc-word px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs sm:text-sm font-bold text-slate-800 shadow-sm hover:bg-amber-50 active:scale-95 transition">dramatic</button>
+          <button type="button" data-ex-btn="vocabC" data-word="genetic" class="vc-word px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs sm:text-sm font-bold text-slate-800 shadow-sm hover:bg-amber-50 active:scale-95 transition">genetic</button>
+        </div>
+
+        <div class="space-y-3 text-xs sm:text-sm text-slate-800 leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+            <span class="text-slate-400 font-bold mr-1">1.</span>
+            A person’s
+            <input id="vc-input-1" type="text" data-vc-id="1" placeholder="blank 1" autocomplete="off" autocapitalize="none" maxlength="80"
+                   class="vc-input w-28 sm:w-32 px-2 py-1 text-sm font-bold text-center bg-slate-50 border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space focus:bg-white" />
+            ability—for example, their speed and strength—may be partly affected by
+            <input id="vc-input-2" type="text" data-vc-id="2" placeholder="blank 2" autocomplete="off" autocapitalize="none" maxlength="80"
+                   class="vc-input w-28 sm:w-32 px-2 py-1 text-sm font-bold text-center bg-slate-50 border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space focus:bg-white" />
+            factors.
+            <div id="vc-fb-1" class="hidden mt-1.5 text-xs font-bold text-slate-600"></div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+            <span class="text-slate-400 font-bold mr-1">2.</span>
+            In the 20th century, many countries held their first
+            <input id="vc-input-3" type="text" data-vc-id="3" placeholder="blank 3" autocomplete="off" autocapitalize="none" maxlength="80"
+                   class="vc-input w-32 sm:w-36 px-2 py-1 text-sm font-bold text-center bg-slate-50 border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space focus:bg-white" />
+            elections.
+            <div id="vc-fb-2" class="hidden mt-1.5 text-xs font-bold text-slate-600"></div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-slate-200">
+            <span class="text-slate-400 font-bold mr-1">3.</span>
+            In 2011, Amy Weston took a(n)
+            <input id="vc-input-4" type="text" data-vc-id="4" placeholder="blank 4" autocomplete="none" autocapitalize="none" maxlength="80"
+                   class="vc-input w-28 sm:w-32 px-2 py-1 text-sm font-bold text-center bg-slate-50 border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space focus:bg-white" />
+            photo of a woman leaping to safety from a burning building.
+            <div id="vc-fb-3" class="hidden mt-1.5 text-xs font-bold text-slate-600"></div>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+          <button type="button" data-check="vocabC" onclick="checkVocabC()" class="check-btn flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+            Check Answers (Part C)
+          </button>
+          <span id="vocabC-score-badge" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-white text-slate-800"></span>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FLOATING / BOTTOM-ANCHORED VOCABULARY POPOVER (IPA + TTS)
+  ===================================================================== -->
+  <div id="vocab-backdrop" class="fixed inset-0 z-40 bg-slate-900/20 backdrop-blur-[1px] hidden" onclick="closeVocabPopover()"></div>
+
+  <aside id="vocab-popover" role="dialog" aria-live="polite" aria-label="Vocabulary Definition"
+         class="hidden-popover fixed z-50 left-3 right-3 bottom-20 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-full sm:max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-4">
+    <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-100">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h4 id="vp-word" class="text-lg font-extrabold text-slate-900 tracking-tight">tremendous</h4>
+          <span id="vp-pos" class="text-[11px] font-bold italic text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">adjective</span>
+          <span id="vp-level" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">B2</span>
+        </div>
+        <div class="flex items-center gap-2 mt-1 flex-wrap">
+          <span id="vp-ipa" class="text-xs font-mono text-slate-600">/trəˈmendəs/</span>
+          <button id="vp-speak-btn" type="button" onclick="speakActiveVocab()"
+                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700 active:scale-95 transition">
+            <span aria-hidden="true">🔊</span>
+            <span id="vp-speak-label">Listen</span>
+          </button>
+        </div>
+        <p id="vp-chinese" class="text-base font-bold text-sky-800 mt-1.5">巨大的；极大的</p>
+      </div>
+      <button type="button" onclick="closeVocabPopover()" aria-label="Close definition"
+              class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg shrink-0 transition">
+        ×
+      </button>
+    </div>
+
+    <div class="mt-2.5 space-y-2">
+      <div>
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">Simple English Meaning</span>
+        <p id="vp-definition" class="text-sm text-slate-800 font-medium leading-snug mt-0.5"></p>
+      </div>
+      <div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/70">
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 block">In This Context</span>
+        <p id="vp-context" class="text-xs text-slate-700 leading-relaxed mt-0.5"></p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       STICKY BOTTOM PROGRESS & SAVE-STATUS BAR
+  ===================================================================== -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-2.5 shadow-lg">
+    <div class="max-w-2xl mx-auto">
+      <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+        <span>Exercise Progress</span>
+        <span id="global-score-text" class="text-sky-800">0 / 35 Correct (0%)</span>
+      </div>
+      <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+        <div id="global-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+      <div class="mt-1.5 flex items-center justify-between gap-2 min-w-0">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span id="sync-dot" data-tone="idle" aria-hidden="true" class="w-1.5 h-1.5 rounded-full shrink-0"></span>
+          <span id="sync-status" data-tone="idle" role="status" aria-live="polite" class="text-[11px] font-medium truncate">Answers save automatically on this device.</span>
+        </div>
+        <button id="sync-retry-btn" type="button" onclick="retrySyncNow()"
+                class="hidden shrink-0 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700 transition">
+          Retry
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Non-Native Confirmation Modal -->
+  <div id="clear-modal" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title" class="fixed inset-0 z-50 bg-slate-900/50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl border border-slate-200 text-center space-y-4">
+      <h3 id="clear-modal-title" class="text-base font-extrabold text-slate-900">Clear All Answers?</h3>
+      <p class="text-xs text-slate-600">This removes every answer, reflection, and score from this device and from your teacher’s view. Your name will be kept.</p>
+      <div class="flex gap-2">
+        <button id="clear-cancel-btn" type="button" onclick="closeClearModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Keep Answers</button>
+        <button id="clear-confirm-btn" type="button" onclick="executeClearAll()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Yes, Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: DATA, VOCAB (WITH IPA + TTS) & MULTI-UNIT SYNC ENGINE
+  ===================================================================== -->
+  <script>
+    /* -----------------------------------------------------------------------
+       1. UNIT & MULTI-CLASS CONFIGURATION
+       Matches the multi-unit VPS API (unit-scoped POST/DELETE + ?session=).
+    ----------------------------------------------------------------------- */
+    const UNIT_ID = 're-l4-u1a';
+    const API_BASE = 'https://103.131.189.39.sslip.io/api';
+    const DEFAULT_SESSION_ID = 'default';
+    const SESSION_ID = resolveSessionId();
+    const STORAGE_KEY = SESSION_ID === DEFAULT_SESSION_ID
+      ? 'readingExplorer.level4.unit1a.v1'
+      : `readingExplorer.level4.unit1a.v1.${SESSION_ID}`;
+
+    const MAX_NAME_LENGTH = 50;
+    const MAX_STALE_RETRIES = 3;
+    const MAX_CLASS_FULL_RETRIES = 2;
+    const MAX_NETWORK_RETRIES = 5;
+
+    function resolveSessionId() {
+      try {
+        const raw = new URLSearchParams(window.location.search).get('session') || '';
+        const cleaned = raw.trim().toLowerCase();
+        if (/^[a-z0-9_-]{1,64}$/.test(cleaned)) return cleaned;
+      } catch (err) { /* ignore malformed URL */ }
+      return DEFAULT_SESSION_ID;
+    }
+
+    /* -----------------------------------------------------------------------
+       2. CONTEXTUAL VOCABULARY DICTIONARY (B2–C1 + Key Target Words)
+       Includes IPA & clean `speak` string for popover-only browser TTS.
+    ----------------------------------------------------------------------- */
+    const VOCAB_DB = {
+      "aspiring": {
+        word: "aspiring", speak: "aspiring", ipa: "/əˈspaɪərɪŋ/", pos: "adjective", level: "C1",
+        chinese: "有抱负的；渴望成为……的",
+        definition: "Wanting very much to become successful in a particular job or skill.",
+        context: "People hoping to become skilled photographers once had to buy expensive cameras and train hard."
+      },
+      "high-tech": {
+        word: "high-tech", speak: "high-tech", ipa: "/ˌhaɪˈtek/", pos: "adjective", level: "B2",
+        chinese: "高科技的",
+        definition: "Using the most advanced modern technology and equipment.",
+        context: "Earlier cameras required learning complex mechanical and technical controls."
+      },
+      "techniques": {
+        word: "techniques (technique)", speak: "technique", ipa: "/tekˈniːks/", pos: "noun", level: "B2",
+        chinese: "技巧；技法",
+        definition: "Specific skillful methods for doing a task or artistic activity.",
+        context: "Managing lighting, focus, and shutter speed were specialized photographic skills."
+      },
+      "capture": {
+        word: "capture", speak: "capture", ipa: "/ˈkæptʃər/", pos: "verb", level: "B2",
+        chinese: "捕捉；拍摄（画面或瞬间）",
+        definition: "To record a scene, image, or moment using a camera.",
+        context: "In photography, 'capture' means successfully recording a visual moment on film or digitally."
+      },
+      "amateur": {
+        word: "amateur", speak: "amateur", ipa: "/ˈæmətʃər/", pos: "adj. / noun", level: "B2",
+        chinese: "业余的（非专业的）",
+        definition: "Doing something for enjoyment rather than as a paid professional job.",
+        context: "Smartphones let everyday non-professionals take high-quality photos."
+      },
+      "equals": {
+        word: "equals (equal)", speak: "equal", ipa: "/ˈiːkwəlz/", pos: "verb", level: "B2",
+        chinese: "比得上；与……相当",
+        definition: "To be as good as or at the same level as something else.",
+        context: "Smartphone photo quality is now almost as good as standalone digital cameras."
+      },
+      "tremendous": {
+        word: "tremendous", speak: "tremendous", ipa: "/trəˈmendəs/", pos: "adjective", level: "B2",
+        chinese: "巨大的；极大的",
+        definition: "Very large in amount, degree, or strength.",
+        context: "Easy camera access created a huge desire to photograph everything around us."
+      },
+      "appetite": {
+        word: "appetite", speak: "appetite", ipa: "/ˈæpɪtaɪt/", pos: "noun", level: "C1",
+        chinese: "强烈欲望；渴求（此处非指食欲）",
+        definition: "A strong desire or enthusiasm for something.",
+        context: "Used figuratively here to mean a huge craving to take and share photographs."
+      },
+      "obsessed": {
+        word: "obsessed", speak: "obsessed", ipa: "/əbˈsest/", pos: "adjective", level: "B2",
+        chinese: "着迷的；痴迷的",
+        definition: "Thinking about or doing something constantly, often to an extreme degree.",
+        context: "People feel compelled to photograph even tiny routine moments like breakfast or pets."
+      },
+      "documenting": {
+        word: "documenting (document)", speak: "document", ipa: "/ˈdɒkjʊmentɪŋ/", pos: "verb", level: "B2",
+        chinese: "记录；用照片记载",
+        definition: "To record events or details carefully using photos, video, or writing.",
+        context: "Taking photos every day acts as a visual diary of ordinary life."
+      },
+      "scrapbooks": {
+        word: "scrapbooks (scrapbook)", speak: "scrapbook", ipa: "/ˈskræpbʊks/", pos: "noun", level: "B2",
+        chinese: "剪贴簿；相册本",
+        definition: "Blank albums where people stick photographs, tickets, or keepsakes.",
+        context: "Before social media, memories stayed in physical books instead of online feeds."
+      },
+      "globe": {
+        word: "globe", speak: "globe", ipa: "/ɡloʊb/", pos: "noun", level: "B2",
+        chinese: "全球；地球",
+        definition: "The whole world.",
+        context: "Photos uploaded online instantly reach viewers in every country."
+      },
+      "photojournalists": {
+        word: "photojournalists", speak: "photojournalist", ipa: "/ˌfoʊtoʊˈdʒɜːrnəlɪsts/", pos: "noun", level: "C1",
+        chinese: "新闻摄影记者",
+        definition: "Reporters who tell news stories mainly through photographs.",
+        context: "Even trained news photographers now sometimes shoot with phones instead of heavy gear."
+      },
+      "experimenting": {
+        word: "experimenting (experiment)", speak: "experiment", ipa: "/ɪkˈsperɪmentɪŋ/", pos: "verb", level: "B2",
+        chinese: "尝试；做试验",
+        definition: "To try out new tools, methods, or ideas to see how well they work.",
+        context: "Professionals are testing smartphones and mobile editing apps in the field."
+      },
+      "invisibility": {
+        word: "invisibility", speak: "invisibility", ipa: "/ɪnˌvɪzəˈbɪləti/", pos: "noun", level: "C1",
+        chinese: "不引人注目；隐蔽性",
+        definition: "The quality of not being easily noticed or seen.",
+        context: "A small phone attracts far less attention than a large professional camera lens."
+      },
+      "unguarded": {
+        word: "unguarded", speak: "unguarded", ipa: "/ʌnˈɡɑːrdɪd/", pos: "adjective", level: "C1",
+        chinese: "毫无防备的；自然流露的",
+        definition: "Natural, relaxed, and unposed because the person isn't expecting attention.",
+        context: "Because phones blend in, photographers catch real emotions before people pose."
+      },
+      "traditional media": {
+        word: "traditional media", speak: "traditional media", ipa: "/trəˈdɪʃənəl ˈmiːdiə/", pos: "noun phrase", level: "B2",
+        chinese: "传统媒体（报纸、杂志、电视等）",
+        definition: "Established news outlets such as printed newspapers, magazines, and TV stations.",
+        context: "Photographers no longer need an editor at a newspaper or magazine to share their work."
+      },
+      "publishers": {
+        word: "publishers (publisher)", speak: "publisher", ipa: "/ˈpʌblɪʃərz/", pos: "noun", level: "B2",
+        chinese: "发布者；出版商",
+        definition: "People or companies that release books, news, or images to the public.",
+        context: "Social media allows photographers to distribute photos directly without gatekeepers."
+      },
+      "audiences": {
+        word: "audiences (audience)", speak: "audience", ipa: "/ˈɔːdiənsɪz/", pos: "noun", level: "B2",
+        chinese: "观众；受众群体",
+        definition: "Groups of people who view, read, or follow media content.",
+        context: "One photographer on Instagram can reach millions of viewers globally."
+      },
+      "via": {
+        word: "via", speak: "via", ipa: "/ˈvaɪə/", pos: "preposition", level: "B2",
+        chinese: "通过；经由",
+        definition: "By way of, or using a particular tool or channel.",
+        context: "Photographers reach readers through social platforms like Instagram."
+      },
+      "unforgettable": {
+        word: "unforgettable", speak: "unforgettable", ipa: "/ˌʌnfərˈɡetəbəl/", pos: "adjective", level: "B2",
+        chinese: "令人难忘的",
+        definition: "So powerful or moving that you cannot forget it.",
+        context: "Classic magazine covers once stood out sharply in everyone's memory."
+      },
+      "public opinion": {
+        word: "public opinion", speak: "public opinion", ipa: "/ˌpʌblɪk əˈpɪnjən/", pos: "noun phrase", level: "B2",
+        chinese: "公众舆论；民意",
+        definition: "The views and beliefs shared by ordinary people in a society.",
+        context: "Iconic historical photos shaped how citizens felt about wars and social issues."
+      },
+      "course": {
+        word: "course", speak: "course", ipa: "/kɔːrs/", pos: "noun", level: "B2",
+        chinese: "进程；走向；方向",
+        definition: "The path, direction, or development of events over time.",
+        context: "'The course of history' means the direction in which historical events move."
+      },
+      "memorable": {
+        word: "memorable", speak: "memorable", ipa: "/ˈmemərəbəl/", pos: "adjective", level: "B2",
+        chinese: "值得铭记的；难忘的",
+        definition: "Easy to remember because it is special or powerful.",
+        context: "With billions of photos uploaded daily, fewer individual images stay in our minds."
+      },
+      "transforming": {
+        word: "transforming (transform)", speak: "transform", ipa: "/trænsˈfɔːrmɪŋ/", pos: "verb", level: "B2",
+        chinese: "彻底改变；转变",
+        definition: "To change the nature, appearance, or character of something completely.",
+        context: "Constant camera presence is changing how society witnesses major events."
+      },
+      "dramatic": {
+        word: "dramatic", speak: "dramatic", ipa: "/drəˈmætɪk/", pos: "adjective", level: "B2",
+        chinese: "引人注目的；戏剧性的；重大的",
+        definition: "Sudden, striking, intense, or very noticeable.",
+        context: "Refers both to shocking breaking news events and major changes in photography."
+      },
+      "political": {
+        word: "political", speak: "political", ipa: "/pəˈlɪtɪkəl/", pos: "adjective", level: "B2",
+        chinese: "政治的",
+        definition: "Connected with governments, leaders, power, or public policy.",
+        context: "Protests, elections, and government crises are often filmed first by bystanders."
+      },
+      "disasters": {
+        word: "disasters (disaster)", speak: "disaster", ipa: "/dɪˈzæstərz/", pos: "noun", level: "B2",
+        chinese: "灾难；灾害",
+        definition: "Sudden events causing serious damage, destruction, or loss of life.",
+        context: "Earthquakes, floods, and storms are quickly shared via citizen phone photos."
+      },
+      "ordinary": {
+        word: "ordinary", speak: "ordinary", ipa: "/ˈɔːrdɪneri/", pos: "adjective", level: "B2",
+        chinese: "普通的；平常的",
+        definition: "Normal and everyday; not special or unusual.",
+        context: "Everyday bystanders now break news stories before professional reporters arrive."
+      },
+      "instantly": {
+        word: "instantly", speak: "instantly", ipa: "/ˈɪnstəntli/", pos: "adverb", level: "B2",
+        chinese: "立刻；瞬间；马上",
+        definition: "Immediately, without any delay.",
+        context: "Modern news values speed of sharing over polished technical perfection."
+      },
+      "embrace": {
+        word: "embrace", speak: "embrace", ipa: "/ɪmˈbreɪs/", pos: "verb", level: "C1",
+        chinese: "欣然接受；拥抱（新事物）",
+        definition: "To eagerly accept and start using a new idea, activity, or technology.",
+        context: "People worldwide enthusiastically adopted smartphone photography."
+      },
+      "citizen journalists": {
+        word: "citizen journalists", speak: "citizen journalist", ipa: "/ˈsɪtɪzən ˈdʒɜːrnəlɪsts/", pos: "noun phrase", level: "C1",
+        chinese: "公民记者（普通民众拍摄报道）",
+        definition: "Ordinary members of the public who collect and share news online.",
+        context: "News networks increasingly rely on photos taken by witnesses at the scene."
+      },
+      "standards": {
+        word: "standards (standard)", speak: "standard", ipa: "/ˈstændərdz/", pos: "noun", level: "B2",
+        chinese: "标准；准则",
+        definition: "Accepted rules of quality, accuracy, or professional behavior.",
+        context: "Traditional rules about what counts as acceptable editing in journalism are changing."
+      },
+      "shifting": {
+        word: "shifting (shift)", speak: "shift", ipa: "/ˈʃɪftɪŋ/", pos: "verb", level: "B2",
+        chinese: "转变；转移；发生变化",
+        definition: "To change gradually in position, direction, or expectation.",
+        context: "Expectations around photo honesty and professionalism are moving."
+      },
+      "accurately": {
+        word: "accurately", speak: "accurately", ipa: "/ˈækjərətli/", pos: "adverb", level: "B2",
+        chinese: "准确地；真实无误地",
+        definition: "In a way that is exact, true, and free from mistakes or distortion.",
+        context: "Audiences used to rely on news photos to reflect reality faithfully."
+      },
+      "represent": {
+        word: "represent", speak: "represent", ipa: "/ˌreprɪˈzent/", pos: "verb", level: "B2",
+        chinese: "展现；表现；反映",
+        definition: "To show, describe, or depict something in a particular way.",
+        context: "Photojournalists are expected to depict real events honestly."
+      },
+      "altered": {
+        word: "altered (alter)", speak: "alter", ipa: "/ˈɔːltərd/", pos: "verb", level: "B2",
+        chinese: "修改；改动；编辑篡改",
+        definition: "To change or modify something, often subtly.",
+        context: "Digital software can remove objects or change lighting without leaving obvious clues."
+      },
+      "naked eye": {
+        word: "the naked eye", speak: "the naked eye", ipa: "/ðə ˈneɪkɪd aɪ/", pos: "idiom", level: "C1",
+        chinese: "肉眼（不借助检测工具）",
+        definition: "Normal human vision without microscopes, computers, or special tools.",
+        context: "Subtle digital edits can be impossible for ordinary viewers to spot just by looking."
+      },
+      "assess": {
+        word: "assess", speak: "assess", ipa: "/əˈses/", pos: "verb", level: "B2",
+        chinese: "评估；判断",
+        definition: "To carefully judge or evaluate the quality, truth, or value of something.",
+        context: "Viewers struggle to verify whether an online photo is genuine."
+      },
+      "accuracy": {
+        word: "accuracy", speak: "accuracy", ipa: "/ˈækjərəsi/", pos: "noun", level: "B2",
+        chinese: "准确性；真实性",
+        definition: "The quality of being exact, correct, and faithful to the facts.",
+        context: "Debate centers on how trustworthy altered news images really are."
+      },
+      "trickier": {
+        word: "trickier (tricky)", speak: "trickier", ipa: "/ˈtrɪkiər/", pos: "adjective", level: "B2",
+        chinese: "更棘手的；更难判断的",
+        definition: "More difficult to handle, decide, or solve accurately.",
+        context: "App filters blur the line between journalism and creative art."
+      },
+      "filters": {
+        word: "filters (filter)", speak: "filter", ipa: "/ˈfɪltərz/", pos: "noun", level: "B2",
+        chinese: "滤镜",
+        definition: "Digital effects applied to a photo to change its color, tone, or texture.",
+        context: "Apps like Instagram make it effortless to give real photos a stylized mood."
+      },
+      "faded": {
+        word: "faded", speak: "faded", ipa: "/ˈfeɪdɪd/", pos: "adjective", level: "B2",
+        chinese: "褪色的；色彩变淡的",
+        definition: "Having lost brightness or sharpness of color, as if old.",
+        context: "Some camera filters wash out colors to imitate vintage film."
+      },
+      "artistic": {
+        word: "artistic", speak: "artistic", ipa: "/ɑːrˈtɪstɪk/", pos: "adjective", level: "B2",
+        chinese: "有艺术感的；艺术的",
+        definition: "Showing creative skill, style, or aesthetic beauty.",
+        context: "Filters can turn harsh news shots into stylized art pieces."
+      },
+      "antique": {
+        word: "antique", speak: "antique", ipa: "/ænˈtiːk/", pos: "adjective", level: "B2",
+        chinese: "古旧的；复古做旧的",
+        definition: "Old-fashioned or made to look aged and from an earlier time.",
+        context: "Vintage filters make current wars look distant and historical."
+      },
+      "cover": {
+        word: "cover", speak: "cover", ipa: "/ˈkʌvər/", pos: "verb", level: "B2",
+        chinese: "报道（新闻事件）",
+        definition: "To report on or photograph an event for the media.",
+        context: "In journalism, 'cover wars' means photographing and reporting active conflicts."
+      },
+      "conflicts": {
+        word: "conflicts (conflict)", speak: "conflict", ipa: "/ˈkɒnflɪkts/", pos: "noun", level: "B2",
+        chinese: "冲突；武装争端",
+        definition: "Serious fights, struggles, or wars between groups or countries.",
+        context: "Photojournalists often document military conflicts in dangerous zones."
+      },
+      "controversy": {
+        word: "controversy", speak: "controversy", ipa: "/ˈkɒntrəvɜːrsi/", pos: "noun", level: "B2",
+        chinese: "争议；争论",
+        definition: "Strong public disagreement or heated debate over an issue.",
+        context: "Using decorative filters on war photos sparked fierce debate among journalists."
+      },
+      "critics": {
+        word: "critics (critic)", speak: "critic", ipa: "/ˈkrɪtɪks/", pos: "noun", level: "B2",
+        chinese: "批评者；评论家",
+        definition: "People who express disapproval or judge the flaws of an idea or practice.",
+        context: "Some media observers argue stylized filters mislead viewers."
+      },
+      "romanticize": {
+        word: "romanticize", speak: "romanticize", ipa: "/roʊˈmæntɪsaɪz/", pos: "verb", level: "C1",
+        chinese: "浪漫化；美化（使残酷事物显得动人）",
+        definition: "To make something seem more attractive, dramatic, or noble than it truly is.",
+        context: "Critics fear pretty vintage tones hide the true horror of war."
+      },
+      "distancing": {
+        word: "distancing (distance)", speak: "distance", ipa: "/ˈdɪstənsɪŋ/", pos: "verb", level: "C1",
+        chinese: "使疏离；拉开心理距离",
+        definition: "To make people feel emotionally separated or disconnected from something.",
+        context: "Old-fashioned filters make modern suffering feel far away in the past."
+      },
+      "catches up on": {
+        word: "catches up on", speak: "catch up on", ipa: "/ˈkætʃɪz ʌp ɒn/", pos: "phrasal verb", level: "B2",
+        chinese: "了解最新消息；补看",
+        definition: "To read or learn about recent news or events you have missed.",
+        context: "The taxi driver reads the morning paper to stay informed before his shift."
+      },
+      "subjective": {
+        word: "subjective", speak: "subjective", ipa: "/səbˈdʒektɪv/", pos: "adjective", level: "C1",
+        chinese: "主观的",
+        definition: "Shaped by personal opinions, choices, and feelings rather than pure neutral facts.",
+        context: "Even unedited photos reflect the photographer's personal viewpoint."
+      },
+      "assume": {
+        word: "assume", speak: "assume", ipa: "/əˈsuːm/", pos: "verb", level: "B2",
+        chinese: "假定；想当然地认为",
+        definition: "To accept something as true without questioning or checking it.",
+        context: "People often think a photograph is purely objective when it actually involves choices."
+      },
+      "series": {
+        word: "series", speak: "series", ipa: "/ˈsɪəriːz/", pos: "noun", level: "B2",
+        chinese: "一系列；一连串",
+        definition: "A number of related actions or events coming one after another.",
+        context: "Every photo comes from a chain of choices about angle, lens, and timing."
+      },
+      "lens": {
+        word: "lens", speak: "lens", ipa: "/lenz/", pos: "noun", level: "B1",
+        chinese: "镜头；透镜",
+        definition: "A curved piece of glass or plastic inside a camera that focuses light.",
+        context: "Different lenses change how wide, close, or dramatic a scene looks."
+      },
+      "frame": {
+        word: "frame", speak: "frame", ipa: "/freɪm/", pos: "noun", level: "B2",
+        chinese: "取景框；画面范围",
+        definition: "The rectangular boundary of the scene visible through a camera and shown in the photo.",
+        context: "Deciding what stays inside or outside the frame strongly shapes the story."
+      },
+      "digital age": {
+        word: "digital age", speak: "digital age", ipa: "/ˈdɪdʒɪtəl eɪdʒ/", pos: "noun phrase", level: "B2",
+        chinese: "数字时代",
+        definition: "The modern era shaped by computers, the Internet, and smartphones.",
+        context: "Modern digital tools have put publishing power in everyone's pocket."
+      },
+      "elections": {
+        word: "elections (election)", speak: "election", ipa: "/ɪˈlekʃənz/", pos: "noun", level: "B2",
+        chinese: "选举",
+        definition: "Formal processes in which citizens vote to choose political leaders.",
+        context: "Major media often focus only on big political events like elections."
+      },
+      "revealing": {
+        word: "revealing", speak: "revealing", ipa: "/rɪˈviːlɪŋ/", pos: "adjective", level: "C1",
+        chinese: "发人深省的；揭示真相的",
+        definition: "Showing important truth, insight, or hidden information.",
+        context: "Simple everyday photos can expose meaningful truths about society."
+      },
+      "relevant": {
+        word: "relevant", speak: "relevant", ipa: "/ˈreləvənt/", pos: "adjective", level: "B2",
+        chinese: "切题的；有现实意义的；相关的",
+        definition: "Closely connected to current life, issues, or what matters today.",
+        context: "Quiet daily-life images can matter just as much as dramatic headlines."
+      },
+      "democracy": {
+        word: "democracy", speak: "democracy", ipa: "/dɪˈmɒkrəsi/", pos: "noun", level: "B2",
+        chinese: "民主；民主制度",
+        definition: "A system of government where citizens hold power, typically through voting.",
+        context: "Citizen photography strengthens transparency and public accountability."
+      },
+      "potential": {
+        word: "potential", speak: "potential", ipa: "/pəˈtenʃəl/", pos: "adjective", level: "B2",
+        chinese: "潜在的；可能成为……的",
+        definition: "Capable of developing into or acting as something in the right situation.",
+        context: "Anyone carrying a smartphone can act as a witness journalist if news breaks."
+      },
+      "up against": {
+        word: "up against", speak: "up against", ipa: "/ʌp əˈɡenst/", pos: "phrasal idiom", level: "B2",
+        chinese: "面临；对抗（困难或强敌）",
+        definition: "Facing a serious problem, opponent, or difficult condition.",
+        context: "Citizens can visually expose hardships or abuses they are facing."
+      },
+      "increasingly": {
+        word: "increasingly", speak: "increasingly", ipa: "/ɪnˈkriːsɪŋli/", pos: "adverb", level: "B2",
+        chinese: "越来越；日益",
+        definition: "More and more over time.",
+        context: "It grows harder each year for officials to conceal actions when cameras are everywhere."
+      },
+      "big brother": {
+        word: "Big Brother", speak: "Big Brother", ipa: "/ˌbɪɡ ˈbrʌðər/", pos: "proper noun", level: "C1",
+        chinese: "“老大哥”（全面监控民众的强权机构）",
+        definition: "An authority or government exercising constant surveillance and control over people.",
+        context: "Borrowed from George Orwell's novel 1984—now ordinary citizens watch back."
+      },
+      "originates": {
+        word: "originates (originate)", speak: "originate", ipa: "/əˈrɪdʒɪneɪts/", pos: "verb", level: "C1",
+        chinese: "起源于；来自",
+        definition: "To come from or begin in a particular place, source, or time.",
+        context: "The phrase 'Big Brother' first came from Orwell's famous 1949 novel."
+      },
+      "obsession": {
+        word: "obsession", speak: "obsession", ipa: "/əbˈseʃən/", pos: "noun", level: "C1",
+        chinese: "痴迷；执念",
+        definition: "An intense, constant preoccupation with something.",
+        context: "Modern society's nonstop urge to photograph and stay online."
+      },
+      "documentation": {
+        word: "documentation", speak: "documentation", ipa: "/ˌdɒkjʊmenˈteɪʃən/", pos: "noun", level: "C1",
+        chinese: "记录；存档",
+        definition: "The act of recording events, evidence, or daily life in photos or records.",
+        context: "Capturing every meal, trip, and moment to keep a record."
+      },
+      "constantly": {
+        word: "constantly", speak: "constantly", ipa: "/ˈkɒnstəntli/", pos: "adverb", level: "B2",
+        chinese: "不断地；始终",
+        definition: "Happening all the time without stopping.",
+        context: "Smartphones keep us continuously plugged into visual feeds."
+      },
+      "radical": {
+        word: "radical", speak: "radical", ipa: "/ˈrædɪkəl/", pos: "adjective", level: "C1",
+        chinese: "根本性的；彻底的",
+        definition: "Very extreme, deep, or completely transforming how things work.",
+        context: "Visual sharing could fundamentally alter human communication and culture."
+      },
+      "witnessing": {
+        word: "witnessing (witness)", speak: "witness", ipa: "/ˈwɪtnəsɪŋ/", pos: "verb", level: "B2",
+        chinese: "见证；目睹",
+        definition: "To see an important event or change happen firsthand.",
+        context: "We may be watching a new shared visual language emerge right now."
+      },
+      "universal": {
+        word: "universal", speak: "universal", ipa: "/ˌjuːnɪˈvɜːrsəl/", pos: "adjective", level: "B2",
+        chinese: "普遍的；通用的；全世界的",
+        definition: "Shared, understood, or used by people everywhere regardless of nationality.",
+        context: "Unlike spoken languages, images can often be understood globally without translation."
+      },
+      "visual language": {
+        word: "visual language", speak: "visual language", ipa: "/ˈvɪʒuəl ˈlæŋɡwɪdʒ/", pos: "noun phrase", level: "B2",
+        chinese: "视觉语言",
+        definition: "Communicating ideas, feelings, and stories directly through pictures rather than words.",
+        context: "Photographs function like a shared language connecting people across borders."
+      },
+      "relate to": {
+        word: "relate to", speak: "relate to", ipa: "/rɪˈleɪt tuː/", pos: "phrasal verb", level: "B2",
+        chinese: "与……产生共鸣；理解；相处",
+        definition: "To understand, connect with, or interact with other people.",
+        context: "Seeing others' lives visually can reshape empathy and relationships."
+      },
+      "flowering": {
+        word: "flowering", speak: "flowering", ipa: "/ˈflaʊərɪŋ/", pos: "noun", level: "C1",
+        chinese: "蓬勃发展；繁荣兴盛",
+        definition: "A sudden period of rich growth, creativity, and widespread success.",
+        context: "A poetic metaphor describing the massive boom in global image-making."
+      },
+      "appreciates": {
+        word: "appreciates (appreciate)", speak: "appreciate", ipa: "/əˈpriːʃieɪts/", pos: "verb", level: "B2",
+        chinese: "欣赏；懂得鉴赏",
+        definition: "To fully recognize the value, skill, or beauty of something.",
+        context: "The author wonders if shooting more photos makes viewers value great imagery more."
+      },
+      "numb": {
+        word: "numb", speak: "numb", ipa: "/nʌm/", pos: "verb", level: "C1",
+        chinese: "使麻木；使失去感受力",
+        definition: "To make someone stop feeling strong emotions or reacting sensitively.",
+        context: "Too many shocking images might dull our emotional reaction to real suffering."
+      },
+      "profound": {
+        word: "profound", speak: "profound", ipa: "/prəˈfaʊnd/", pos: "adjective", level: "C1",
+        chinese: "深远的；强烈的；深刻的",
+        definition: "Very deep, intense, and deeply felt.",
+        context: "A great photograph can leave a lasting emotional and social impact."
+      },
+      "regardless": {
+        word: "regardless", speak: "regardless", ipa: "/rɪˈɡɑːrdləs/", pos: "adverb", level: "C1",
+        chinese: "不管怎样；无论如何",
+        definition: "In spite of everything; no matter what the outcome turns out to be.",
+        context: "Whether the effect is positive or negative, the shift cannot be undone."
+      },
+      "irreversible": {
+        word: "irreversible", speak: "irreversible", ipa: "/ˌɪrɪˈvɜːrsəbəl/", pos: "adjective", level: "C1",
+        chinese: "不可逆转的；无法挽回的",
+        definition: "Impossible to undo, stop, or return to the way things were before.",
+        context: "Society will never go back to a pre-smartphone visual culture."
+      },
+      "in common": {
+        word: "in common", speak: "in common", ipa: "/ɪn ˈkɒmən/", pos: "idiom", level: "B2",
+        chinese: "共同之处；共有",
+        definition: "Shared by two or more people or groups.",
+        context: "Hopefully photos emphasize our shared humanity across cultures."
+      },
+      "sets us apart": {
+        word: "sets us apart", speak: "set apart", ipa: "/sets ʌs əˈpɑːrt/", pos: "phrasal idiom", level: "C1",
+        chinese: "使我们彼此区别/分离",
+        definition: "Makes people different or separated from one another.",
+        context: "Contrasts shared human traits with divisions between cultures or nations."
+      }
+    };
+
+    /* -----------------------------------------------------------------------
+       3. EXERCISE DATA DEFINITIONS (TOTAL = 35 GRADED ITEMS)
+    ----------------------------------------------------------------------- */
+    const CHOICE_EXERCISES = {
+      rcMc: [
+        {
+          id: 1,
+          skill: "MAIN IDEA",
+          prompt: "According to the author, why are there fewer memorable photographs today?",
+          options: [
+            { key: "a", text: "because the quality of many images is very poor" },
+            { key: "b", text: "because most images are not interesting to a global audience" },
+            { key: "c", text: "because traditional media refuse to publish amateur photos" },
+            { key: "d", text: "because there are so many good images these days" }
+          ],
+          answer: "d",
+          explanation: "Paragraph D states: 'if there are fewer memorable images today, it’s not because there are fewer good images: It’s because there are so many.'"
+        },
+        {
+          id: 2,
+          skill: "DETAIL",
+          prompt: "What kinds of images does the author think matter most these days?",
+          options: [
+            { key: "a", text: "images that are important to people and can be shared quickly" },
+            { key: "b", text: "high-quality images that help show dramatic events" },
+            { key: "c", text: "images presented in a traditional way that reflect reality" },
+            { key: "d", text: "images that can be altered to improve one’s sense of reality" }
+          ],
+          answer: "a",
+          explanation: "Paragraph E explains: 'Quality still matters, but it’s less important than what’s instantly shared.'"
+        },
+        {
+          id: 3,
+          skill: "PURPOSE",
+          prompt: "Why does the author put the word <em>improved</em> in quotation marks in paragraph F?",
+          options: [
+            { key: "a", text: "The writer is using the exact word from another source." },
+            { key: "b", text: "The writer wants to stress that the picture of reality is greatly improved." },
+            { key: "c", text: "The writer feels it is questionable whether the picture is truly improved." },
+            { key: "d", text: "The writer is not sure the reader understands the word, so draws attention to it." }
+          ],
+          answer: "c",
+          explanation: "Scare quotes around 'improved' show skepticism about whether digitally altered news photos are genuinely better representations of reality."
+        },
+        {
+          id: 4,
+          skill: "INFERENCE",
+          prompt: "Who does the author criticize in paragraph J?",
+          options: [
+            { key: "a", text: "citizen journalists" },
+            { key: "b", text: "government leaders" },
+            { key: "c", text: "Big Brother" },
+            { key: "d", text: "people who alter photos" }
+          ],
+          answer: "b",
+          explanation: "Paragraph J notes cameras 'help keep leaders honest' and make it harder 'for governments to hide their actions.'"
+        },
+        {
+          id: 5,
+          skill: "PARAPHRASE",
+          prompt: "When referring to visual language, what does the author mean by <em>as with any language, there will be those who produce poetry and those who make shopping lists</em> (paragraph K)?",
+          options: [
+            { key: "a", text: "It will be most useful for shopping and for writing beautiful poetry." },
+            { key: "b", text: "It will be better because it can be used for a variety of things." },
+            { key: "c", text: "Visual language has certain limitations compared to written language." },
+            { key: "d", text: "Some people will use it for everyday things, and others for more creative things." }
+          ],
+          answer: "d",
+          explanation: "'Shopping lists' represents ordinary everyday photos, while 'poetry' represents artistic and creative visual storytelling."
+        }
+      ],
+      rsMcA: [
+        {
+          id: 1,
+          skill: "PARAGRAPH A",
+          prompt: "<strong>age</strong> <span class='font-normal text-slate-500 text-xs'>(“Before the age of the smartphone…”)</span>",
+          options: [
+            { key: "a", text: "a period in history" },
+            { key: "b", text: "how old someone is" }
+          ],
+          answer: "a",
+          explanation: "'Before the age of the smartphone' refers to the historical era before smartphones became common."
+        },
+        {
+          id: 2,
+          skill: "PARAGRAPH A",
+          prompt: "<strong>pretty</strong> <span class='font-normal text-slate-500 text-xs'>(“And pretty good ones, too…”)</span>",
+          options: [
+            { key: "a", text: "quite" },
+            { key: "b", text: "attractive" }
+          ],
+          answer: "a",
+          explanation: "Before an adjective ('good'), 'pretty' is an adverb meaning 'quite' or 'fairly.'"
+        },
+        {
+          id: 3,
+          skill: "PARAGRAPH B",
+          prompt: "<strong>appetite</strong> <span class='font-normal text-slate-500 text-xs'>(“…a tremendous appetite for capturing…”)</span>",
+          options: [
+            { key: "a", text: "physical hunger" },
+            { key: "b", text: "a strong desire" }
+          ],
+          answer: "b",
+          explanation: "Here 'appetite' is used figuratively for a strong desire to take and share photos."
+        },
+        {
+          id: 4,
+          skill: "PARAGRAPH C",
+          prompt: "<strong>act</strong> <span class='font-normal text-slate-500 text-xs'>(“They can now act as their own publishers…”)</span>",
+          options: [
+            { key: "a", text: "an action" },
+            { key: "b", text: "to behave" }
+          ],
+          answer: "b",
+          explanation: "'Act' is used as a verb here (to behave/function in the role of a publisher)."
+        },
+        {
+          id: 5,
+          skill: "PARAGRAPH C",
+          prompt: "<strong>second</strong> <span class='font-normal text-slate-500 text-xs'>(“…within a second of being uploaded.”)</span>",
+          options: [
+            { key: "a", text: "a 60th of a minute" },
+            { key: "b", text: "number two in a series" }
+          ],
+          answer: "a",
+          explanation: "'Within a second' measures time (one 60th of a minute)."
+        },
+        {
+          id: 6,
+          skill: "PARAGRAPH D",
+          prompt: "<strong>course</strong> <span class='font-normal text-slate-500 text-xs'>(“…even the course of history.”)</span>",
+          options: [
+            { key: "a", text: "a class" },
+            { key: "b", text: "the direction" }
+          ],
+          answer: "b",
+          explanation: "'The course of history' means the path or direction history takes."
+        }
+      ],
+      rsMcB: [
+        {
+          id: 1,
+          skill: "PARAGRAPH C",
+          prompt: "“… makes it easier to <strong>capture</strong> unguarded moments.”",
+          options: [
+            { key: "a", text: "NASA is using space telescopes to help <u>capture</u> images of distant planets." },
+            { key: "b", text: "The <u>capture</u> of the gang’s leader should lead to less crime in the city." }
+          ],
+          answer: "a",
+          explanation: "Both use 'capture' as a verb meaning to record an image or moment on a camera/telescope."
+        },
+        {
+          id: 2,
+          skill: "PARAGRAPH G",
+          prompt: "“Photojournalists using camera apps to <strong>cover</strong> wars …”",
+          options: [
+            { key: "a", text: "The local media will <u>cover</u> the results of the election." },
+            { key: "b", text: "His photo appeared on the <u>cover</u> of a magazine." }
+          ],
+          answer: "a",
+          explanation: "Both use 'cover' as a verb meaning to report on news events."
+        },
+        {
+          id: 3,
+          skill: "PARAGRAPH H",
+          prompt: "“… a result of a <strong>series</strong> of decisions …”",
+          options: [
+            { key: "a", text: "There has been an unusual <u>series</u> of events." },
+            { key: "b", text: "What is the most popular comic book <u>series</u>?" }
+          ],
+          answer: "a",
+          explanation: "Both mean a sequence of related events or actions occurring one after another."
+        },
+        {
+          id: 4,
+          skill: "PARAGRAPH H",
+          prompt: "“… and what to leave in or out of the <strong>frame</strong>.”",
+          options: [
+            { key: "a", text: "It looked like somebody was trying to <u>frame</u> him for the theft." },
+            { key: "b", text: "Look in the camera <u>frame</u> and tell me what you see." }
+          ],
+          answer: "b",
+          explanation: "Both use 'frame' as a noun referring to the visual border/area captured by a camera."
+        }
+      ],
+      vocabB: [
+        {
+          id: 1,
+          skill: "ITEM 1",
+          prompt: "A <span class='text-rose-700'>controversy</span> involves ________ among people.",
+          options: [
+            { key: "a", text: "agreement" },
+            { key: "b", text: "disagreement" }
+          ],
+          answer: "b",
+          explanation: "A controversy is strong public disagreement or debate."
+        },
+        {
+          id: 2,
+          skill: "ITEM 2",
+          prompt: "If a photo <span class='text-rose-700'>represents</span> a place, it ________ what the place is like.",
+          options: [
+            { key: "a", text: "shows" },
+            { key: "b", text: "doesn’t show" }
+          ],
+          answer: "a",
+          explanation: "To represent a place is to show or depict what it looks like."
+        },
+        {
+          id: 3,
+          skill: "ITEM 3",
+          prompt: "In a <span class='text-rose-700'>democracy</span>, citizens ________ the right to vote.",
+          options: [
+            { key: "a", text: "have" },
+            { key: "b", text: "don’t have" }
+          ],
+          answer: "a",
+          explanation: "In a democracy, citizens hold voting rights."
+        },
+        {
+          id: 4,
+          skill: "ITEM 4",
+          prompt: "If the ideas in an old book are <span class='text-rose-700'>relevant</span> today, they ________ matter.",
+          options: [
+            { key: "a", text: "no longer" },
+            { key: "b", text: "still" }
+          ],
+          answer: "b",
+          explanation: "Relevant ideas remain meaningful and connected to today."
+        },
+        {
+          id: 5,
+          skill: "ITEM 5",
+          prompt: "If you feel a <span class='text-rose-700'>tremendous</span> amount of pressure, you feel ________ of pressure.",
+          options: [
+            { key: "a", text: "a lot" },
+            { key: "b", text: "a little bit" }
+          ],
+          answer: "a",
+          explanation: "Tremendous means very large or great in amount."
+        },
+        {
+          id: 6,
+          skill: "ITEM 6",
+          prompt: "Something that is <span class='text-rose-700'>profound</span> is felt or experienced very ________.",
+          options: [
+            { key: "a", text: "briefly" },
+            { key: "b", text: "strongly" }
+          ],
+          answer: "b",
+          explanation: "Profound means deep, intense, and strongly felt."
+        }
+      ]
+    };
+
+    const RC_MATCH_OPTIONS = {
+      a: "More photojournalists are taking smartphone images now and uploading them to social media sites.",
+      b: "The effect on us of the increasing number of photographs is still uncertain.",
+      c: "When there are big or dramatic news stories, amateur photographers often share the first images with the public.",
+      d: "Altering photos with camera apps can give viewers a misleading impression about serious events such as wars.",
+      e: "Anyone can be an amateur photographer now because photos taken on smartphones are almost as good as photos taken on digital cameras."
+    };
+
+    const RC_MATCH_ITEMS = [
+      { id: 1, label: "Paragraph A", answer: "e" },
+      { id: 2, label: "Paragraph C", answer: "a" },
+      { id: 3, label: "Paragraph E", answer: "c" },
+      { id: 4, label: "Paragraph G", answer: "d" },
+      { id: 5, label: "Paragraph L", answer: "b" }
+    ];
+
+    const VOCAB_A_ANSWERS = {
+      1: "dramatic",
+      2: "embrace",
+      3: "instantly",
+      4: "obsessed",
+      5: "controversial"
+    };
+
+    const VOCAB_C_ANSWERS = {
+      1: "athletic",
+      2: "genetic",
+      3: "democratic",
+      4: "dramatic"
+    };
+
+    /* -----------------------------------------------------------------------
+       4. STATE MANAGEMENT
+    ----------------------------------------------------------------------- */
+    const EXERCISE_KEYS = ['rcMc', 'rcMatch', 'rsMcA', 'rsMcB', 'vocabA', 'vocabB', 'vocabC'];
+    const TOTAL_ITEMS = 35; // 5 + 5 + 6 + 4 + 5 + 6 + 4
+    const CHECK_LABELS = {
+      rcMc: 'Check Answers (Part A)',
+      rcMatch: 'Check Answers (Part B)',
+      rsMcA: 'Check Answers (Part A)',
+      rsMcB: 'Check Answers (Part B)',
+      vocabA: 'Check Answers (Part A)',
+      vocabB: 'Check Answers (Part B)',
+      vocabC: 'Check Answers (Part C)'
+    };
+
+    const state = {
+      activeTab: 'reading',
+      hintsEnabled: true,
+      activeVocabEl: null,
+      activeVocabEntry: null,
+      focusedVcInput: null,
+      studentId: '',
+      lastValidName: '',
+      storageOk: true,
+      checked: {
+        rcMc: false, rcMatch: false, rsMcA: false, rsMcB: false,
+        vocabA: false, vocabB: false, vocabC: false
+      },
+      selected: {
+        rcMc: {}, rcMatch: {}, rsMcA: {}, rsMcB: {}, vocabA: {}, vocabB: {}
+      },
+      scores: {
+        rcMc: 0, rcMatch: 0, rsMcA: 0, rsMcB: 0, vocabA: 0, vocabB: 0, vocabC: 0
+      },
+      sync: {
+        dirty: false,
+        needsDelete: false,
+        saving: false,
+        status: 'idle',
+        lastError: '',
+        lastSyncedAt: null,
+        clientSeq: 0,
+        maxStudents: 60,
+        staleRetries: 0,
+        classFullRetries: 0,
+        netRetries: 0,
+        manualRetryRequired: false
+      }
+    };
+
+    let localChangeSeq = 0;
+    let syncDebounceTimer = null;
+    let syncRetryTimer = null;
+    let deleteInFlight = false;
+    let modalReturnFocus = null;
+
+    /* -----------------------------------------------------------------------
+       5. INITIALIZATION & DOM RENDERING
+    ----------------------------------------------------------------------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      if (SESSION_ID !== DEFAULT_SESSION_ID) {
+        const badge = document.getElementById('session-badge');
+        badge.textContent = `Class: ${SESSION_ID}`;
+        badge.classList.remove('hidden');
+      }
+
+      Object.keys(CHOICE_EXERCISES).forEach(renderChoiceSection);
+      renderMatchSection();
+      setupTabs();
+      setupVocabListeners();
+      setupInlinePills();
+      setupVocabCHelpers();
+      setupPersistenceUI();
+      restoreSavedState();
+      restoreCheckedAnswers();
+      applyLocks();
+      updateGlobalScore();
+      updateSyncStatus();
+
+      if (state.sync.needsDelete) {
+        processSyncQueue();
+      } else if (state.sync.dirty && hasAnyChecked()) {
+        requestSync(250);
+      }
+    });
+
+    function setupTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      closeVocabPopover();
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        if (isActive) {
+          btn.classList.remove('bg-slate-800/90', 'text-slate-300', 'hover:bg-slate-700');
+          btn.classList.add('bg-natgeo', 'text-space', 'shadow-sm');
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+          btn.classList.remove('bg-natgeo', 'text-space', 'shadow-sm');
+          btn.classList.add('bg-slate-800/90', 'text-slate-300', 'hover:bg-slate-700');
+        }
+      });
+
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -----------------------------------------------------------------------
+       6. LOCAL PERSISTENCE, ANSWER LOCKS & MULTI-UNIT SYNC
+    ----------------------------------------------------------------------- */
+    function normalizeName(value) {
+      return String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+    }
+
+    function readPlainObject(value) {
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    }
+
+    function hasAnyChecked() {
+      return EXERCISE_KEYS.some(key => state.checked[key]);
+    }
+
+    function getVocabCValues(trimValues) {
+      const values = {};
+      document.querySelectorAll('.vc-input').forEach(inp => {
+        const id = inp.dataset.vcId;
+        if (!id) return;
+        values[id] = trimValues ? inp.value.trim().slice(0, 200) : inp.value.slice(0, 200);
+      });
+      return values;
+    }
+
+    function getOpenValues() {
+      return {
+        ctPros: (document.getElementById('ct-pros') || {}).value || '',
+        ctCons: (document.getElementById('ct-cons') || {}).value || '',
+        ctOpinion: (document.getElementById('ct-opinion') || {}).value || ''
+      };
+    }
+
+    function generateStudentId() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+      }
+      const bytes = new Uint8Array(18);
+      if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        window.crypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      return 's_' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function buildLocalSnapshot() {
+      const nameInput = document.getElementById('student-name');
+      const typedName = nameInput ? nameInput.value.slice(0, MAX_NAME_LENGTH) : '';
+      const savedName = hasAnyChecked() && !typedName.trim() ? state.lastValidName : typedName;
+      const open = getOpenValues();
+
+      return {
+        version: 1,
+        unitId: UNIT_ID,
+        sessionId: SESSION_ID,
+        studentId: state.studentId,
+        name: savedName.slice(0, MAX_NAME_LENGTH),
+        checked: Object.assign({}, state.checked),
+        selected: {
+          rcMc: Object.assign({}, state.selected.rcMc),
+          rcMatch: Object.assign({}, state.selected.rcMatch),
+          rsMcA: Object.assign({}, state.selected.rsMcA),
+          rsMcB: Object.assign({}, state.selected.rsMcB),
+          vocabA: Object.assign({}, state.selected.vocabA),
+          vocabB: Object.assign({}, state.selected.vocabB)
+        },
+        vocabC: getVocabCValues(false),
+        open: {
+          ctPros: open.ctPros.slice(0, 1000),
+          ctCons: open.ctCons.slice(0, 1000),
+          ctOpinion: open.ctOpinion.slice(0, 1500)
+        },
+        sync: {
+          dirty: state.sync.dirty === true,
+          needsDelete: state.sync.needsDelete === true,
+          lastSyncedAt: state.sync.lastSyncedAt || null,
+          clientSeq: state.sync.clientSeq || 0
+        }
+      };
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(buildLocalSnapshot()));
+        state.storageOk = true;
+      } catch (err) {
+        state.storageOk = false;
+      }
+    }
+
+    function restoreSavedState() {
+      let saved = null;
+      state.storageOk = true;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (err) {
+        saved = null;
+        state.storageOk = false;
+      }
+
+      if (!saved || typeof saved !== 'object' || Array.isArray(saved) ||
+          !/^[A-Za-z0-9_-]{16,64}$/.test(saved.studentId || '')) {
+        state.studentId = generateStudentId();
+        saveLocalState();
+        return;
+      }
+
+      state.studentId = saved.studentId;
+
+      const nameInput = document.getElementById('student-name');
+      const savedName = typeof saved.name === 'string' ? saved.name.slice(0, MAX_NAME_LENGTH) : '';
+      nameInput.value = savedName;
+      state.lastValidName = normalizeName(savedName);
+
+      const savedChecked = readPlainObject(saved.checked);
+      EXERCISE_KEYS.forEach(key => { state.checked[key] = savedChecked[key] === true; });
+
+      const savedSelected = readPlainObject(saved.selected);
+      Object.keys(CHOICE_EXERCISES).forEach(key => {
+        const src = readPlainObject(savedSelected[key]);
+        state.selected[key] = {};
+        CHOICE_EXERCISES[key].forEach(q => {
+          const val = src[q.id];
+          if (typeof val === 'string' && q.options.some(o => o.key === val)) {
+            state.selected[key][q.id] = val;
+          }
+        });
+      });
+
+      state.selected.rcMatch = {};
+      const srcMatch = readPlainObject(savedSelected.rcMatch);
+      RC_MATCH_ITEMS.forEach(item => {
+        const val = srcMatch[item.id];
+        if (typeof val === 'string' && Object.prototype.hasOwnProperty.call(RC_MATCH_OPTIONS, val)) {
+          state.selected.rcMatch[item.id] = val;
+        }
+      });
+
+      state.selected.vocabA = {};
+      const srcVa = readPlainObject(savedSelected.vocabA);
+      Object.keys(VOCAB_A_ANSWERS).forEach(id => {
+        const val = srcVa[id];
+        if (typeof val !== 'string' || val.length > 40) return;
+        const group = document.querySelector(`.inline-pill-group[data-va-group="${id}"]`);
+        if (group && Array.from(group.querySelectorAll('.inline-pill')).some(p => p.dataset.val === val)) {
+          state.selected.vocabA[id] = val;
+        }
+      });
+
+      const savedVc = readPlainObject(saved.vocabC);
+      document.querySelectorAll('.vc-input').forEach(inp => {
+        const val = savedVc[inp.dataset.vcId];
+        inp.value = typeof val === 'string' ? val.slice(0, 200) : '';
+      });
+
+      const savedOpen = readPlainObject(saved.open);
+      document.getElementById('ct-pros').value = typeof savedOpen.ctPros === 'string' ? savedOpen.ctPros.slice(0, 1000) : '';
+      document.getElementById('ct-cons').value = typeof savedOpen.ctCons === 'string' ? savedOpen.ctCons.slice(0, 1000) : '';
+      document.getElementById('ct-opinion').value = typeof savedOpen.ctOpinion === 'string' ? savedOpen.ctOpinion.slice(0, 1500) : '';
+
+      const savedSync = readPlainObject(saved.sync);
+      state.sync.dirty = savedSync.dirty === true;
+      state.sync.needsDelete = savedSync.needsDelete === true;
+      state.sync.lastSyncedAt = typeof savedSync.lastSyncedAt === 'string' ? savedSync.lastSyncedAt : null;
+      state.sync.clientSeq = Number.isInteger(savedSync.clientSeq) && savedSync.clientSeq >= 0 ? savedSync.clientSeq : 0;
+      state.sync.lastError = '';
+      state.sync.saving = false;
+      state.sync.manualRetryRequired = false;
+
+      if (state.sync.needsDelete) state.sync.status = 'deleting';
+      else if (state.sync.dirty && hasAnyChecked()) state.sync.status = 'pending';
+      else if (hasAnyChecked()) state.sync.status = state.sync.lastSyncedAt ? 'saved' : 'pending';
+      else state.sync.status = 'idle';
+
+      saveLocalState();
+    }
+
+    function restoreCheckedAnswers() {
+      Object.keys(CHOICE_EXERCISES).forEach(key => {
+        CHOICE_EXERCISES[key].forEach(q => {
+          if (state.selected[key][q.id]) selectChoice(key, q.id, state.selected[key][q.id], { restore: true });
+        });
+      });
+
+      RC_MATCH_ITEMS.forEach(item => {
+        if (state.selected.rcMatch[item.id]) selectMatchOption(item.id, state.selected.rcMatch[item.id], { restore: true });
+      });
+
+      document.querySelectorAll('.inline-pill-group').forEach(group => {
+        const chosen = state.selected.vocabA[group.dataset.vaGroup];
+        if (!chosen) return;
+        group.querySelectorAll('.inline-pill').forEach(pill => {
+          if (pill.dataset.val === chosen) pill.classList.add('selected');
+        });
+      });
+
+      Object.keys(CHOICE_EXERCISES).forEach(key => {
+        if (state.checked[key]) checkChoiceSection(key, { restore: true });
+      });
+      if (state.checked.rcMatch) checkMatchSection({ restore: true });
+      if (state.checked.vocabA) checkVocabA({ restore: true });
+      if (state.checked.vocabC) checkVocabC({ restore: true });
+    }
+
+    function showNameError(show) {
+      const input = document.getElementById('student-name');
+      document.getElementById('name-error').classList.toggle('hidden', !show);
+      if (show) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+
+    function validateNameForCheck() {
+      const input = document.getElementById('student-name');
+      const clean = normalizeName(input.value);
+      if (!clean) {
+        showNameError(true);
+        input.focus();
+        return false;
+      }
+      if (input.value !== clean) input.value = clean;
+      state.lastValidName = clean;
+      showNameError(false);
+      saveLocalState();
+      return true;
+    }
+
+    function beginCheck(key) {
+      if (state.checked[key]) return false;
+      return validateNameForCheck();
+    }
+
+    function finishCheck(key, options) {
+      state.checked[key] = true;
+      if (!options || !options.restore) {
+        resetRetryBudget();
+        localChangeSeq++;
+        state.sync.clientSeq++;
+        state.sync.dirty = true;
+        applyLocks();
+        saveLocalState();
+        updateSyncStatus();
+        requestSync(0);
+      }
+    }
+
+    function resetRetryBudget() {
+      state.sync.staleRetries = 0;
+      state.sync.classFullRetries = 0;
+      state.sync.netRetries = 0;
+      state.sync.manualRetryRequired = false;
+    }
+
+    function buildSubmissionPayload() {
+      const nameInput = document.getElementById('student-name');
+      const open = getOpenValues();
+      const payload = {
+        studentId: state.studentId,
+        sessionId: SESSION_ID,
+        clientSeq: state.sync.clientSeq,
+        name: normalizeName(nameInput.value),
+        checked: {},
+        responses: {}
+      };
+
+      EXERCISE_KEYS.forEach(key => {
+        if (!state.checked[key]) return;
+        payload.checked[key] = true;
+        if (key === 'vocabC') {
+          payload.responses.vocabC = getVocabCValues(true);
+        } else {
+          payload.responses[key] = Object.assign({}, state.selected[key]);
+        }
+      });
+
+      payload.responses.ctPros = open.ctPros.trim().slice(0, 1000);
+      payload.responses.ctCons = open.ctCons.trim().slice(0, 1000);
+      payload.responses.ctOpinion = open.ctOpinion.trim().slice(0, 1500);
+      return payload;
+    }
+
+    function applyLocks() {
+      EXERCISE_KEYS.forEach(key => {
+        const locked = state.checked[key] === true;
+        document.querySelectorAll(`[data-ex-btn="${key}"]`).forEach(btn => {
+          btn.disabled = locked;
+        });
+        if (key === 'vocabC') {
+          document.querySelectorAll('.vc-input').forEach(inp => {
+            inp.readOnly = locked;
+            if (locked) inp.setAttribute('aria-readonly', 'true');
+            else inp.removeAttribute('aria-readonly');
+            inp.classList.toggle('answer-locked', locked);
+          });
+        }
+        const checkBtn = document.querySelector(`[data-check="${key}"]`);
+        if (checkBtn) {
+          checkBtn.disabled = locked;
+          checkBtn.classList.toggle('is-locked', locked);
+          checkBtn.textContent = locked ? 'Answers Locked' : CHECK_LABELS[key];
+        }
+      });
+    }
+
+    function retrySyncNow() {
+      resetRetryBudget();
+      if (syncRetryTimer) {
+        clearTimeout(syncRetryTimer);
+        syncRetryTimer = null;
+      }
+      processSyncQueue();
+    }
+
+    function requestSync(delay) {
+      const nameInput = document.getElementById('student-name');
+      if (!hasAnyChecked() || !normalizeName(nameInput.value)) {
+        updateSyncStatus();
+        return;
+      }
+      if (syncDebounceTimer) {
+        clearTimeout(syncDebounceTimer);
+        syncDebounceTimer = null;
+      }
+      if (delay > 0) {
+        syncDebounceTimer = setTimeout(() => {
+          syncDebounceTimer = null;
+          processSyncQueue();
+        }, delay);
+      } else if (!state.sync.saving) {
+        processSyncQueue();
+      }
+    }
+
+    function scheduleSyncRetry(delay) {
+      if (syncRetryTimer || state.sync.manualRetryRequired) return;
+      syncRetryTimer = setTimeout(() => {
+        syncRetryTimer = null;
+        processSyncQueue();
+      }, delay);
+    }
+
+    async function dispatchDelete() {
+      if (deleteInFlight || !state.sync.needsDelete) return;
+      deleteInFlight = true;
+      if (syncRetryTimer) {
+        clearTimeout(syncRetryTimer);
+        syncRetryTimer = null;
+      }
+
+      const studentId = state.studentId;
+      const deleteSeq = state.sync.clientSeq;
+      state.sync.status = 'deleting';
+      state.sync.lastError = '';
+      updateSyncStatus();
+
+      try {
+        const url = `${API_BASE}/units/${encodeURIComponent(UNIT_ID)}/submissions/${encodeURIComponent(studentId)}?session=${encodeURIComponent(SESSION_ID)}`;
+        const resp = await fetch(url, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ clientSeq: deleteSeq, sessionId: SESSION_ID }),
+          cache: 'no-store',
+          keepalive: true
+        });
+        let data = null;
+        try { data = await resp.json(); } catch (err) { data = null; }
+
+        if (resp.ok) {
+          if (state.studentId === studentId) {
+            state.sync.needsDelete = false;
+            state.sync.lastError = '';
+            resetRetryBudget();
+            if (state.sync.dirty && hasAnyChecked()) {
+              state.sync.status = 'pending';
+            } else {
+              state.sync.lastSyncedAt = null;
+              state.sync.status = 'cleared';
+            }
+          }
+        } else if (data && data.error === 'stale_operation') {
+          if (Number.isInteger(data.currentSeq) && state.sync.staleRetries < MAX_STALE_RETRIES) {
+            state.sync.staleRetries++;
+            state.sync.clientSeq = Math.max(state.sync.clientSeq, data.currentSeq) + 1;
+            state.sync.status = 'deleting';
+            state.sync.lastError = '';
+          } else {
+            state.sync.status = 'delete_error';
+            state.sync.lastError = 'stale_operation';
+            state.sync.manualRetryRequired = true;
+          }
+        } else if (data && data.error === 'unknown_unit') {
+          state.sync.status = 'unknown_unit';
+          state.sync.lastError = 'unknown_unit';
+          state.sync.manualRetryRequired = true;
+        } else {
+          throw new Error('delete_' + resp.status);
+        }
+      } catch (err) {
+        state.sync.netRetries++;
+        state.sync.status = 'delete_error';
+        state.sync.lastError = 'network';
+        if (state.sync.netRetries >= MAX_NETWORK_RETRIES) {
+          state.sync.manualRetryRequired = true;
+        }
+      } finally {
+        deleteInFlight = false;
+        saveLocalState();
+        updateSyncStatus();
+        if (state.sync.needsDelete && !state.sync.manualRetryRequired) {
+          const delay = state.sync.lastError === '' ? 350 : Math.min(30000, 5000 * Math.max(1, state.sync.netRetries));
+          scheduleSyncRetry(delay);
+        } else if (!state.sync.needsDelete && state.sync.dirty && hasAnyChecked()) {
+          requestSync(0);
+        }
+      }
+    }
+
+    async function processSyncQueue() {
+      if (state.sync.needsDelete) {
+        dispatchDelete();
+        return;
+      }
+      if (state.sync.saving) return;
+      if (!state.sync.dirty) {
+        updateSyncStatus();
+        return;
+      }
+      if (!hasAnyChecked()) {
+        state.sync.dirty = false;
+        saveLocalState();
+        updateSyncStatus();
+        return;
+      }
+
+      const name = normalizeName(document.getElementById('student-name').value);
+      if (!name) {
+        state.sync.status = 'invalid_name';
+        state.sync.lastError = 'invalid_name';
+        state.sync.manualRetryRequired = true;
+        updateSyncStatus();
+        return;
+      }
+
+      state.sync.saving = true;
+      if (syncRetryTimer) {
+        clearTimeout(syncRetryTimer);
+        syncRetryTimer = null;
+      }
+      const seq = localChangeSeq;
+      const clientSeq = state.sync.clientSeq;
+      state.sync.status = 'saving';
+      state.sync.lastError = '';
+      updateSyncStatus();
+
+      try {
+        const url = `${API_BASE}/units/${encodeURIComponent(UNIT_ID)}/submissions`;
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(buildSubmissionPayload()),
+          cache: 'no-store',
+          keepalive: true
+        });
+        let data = null;
+        try { data = await resp.json(); } catch (err) { data = null; }
+
+        if (!resp.ok) {
+          const syncError = new Error('sync_' + resp.status);
+          syncError.code = data && typeof data.error === 'string' ? data.error : 'sync_' + resp.status;
+          syncError.payload = data;
+          throw syncError;
+        }
+
+        if (clientSeq === state.sync.clientSeq) {
+          state.sync.lastSyncedAt = (data && data.updatedAt) || new Date().toISOString();
+          state.sync.lastError = '';
+          resetRetryBudget();
+          if (seq === localChangeSeq) {
+            state.sync.dirty = false;
+            state.sync.status = 'saved';
+          } else {
+            state.sync.status = 'pending';
+          }
+        }
+      } catch (err) {
+        if (clientSeq === state.sync.clientSeq) {
+          const data = err.payload || null;
+          if (err.code === 'stale_operation') {
+            if (data && Number.isInteger(data.currentSeq) && state.sync.staleRetries < MAX_STALE_RETRIES) {
+              state.sync.staleRetries++;
+              state.sync.clientSeq = Math.max(state.sync.clientSeq, data.currentSeq) + 1;
+              state.sync.status = 'pending';
+              state.sync.lastError = 'stale_retry';
+            } else {
+              state.sync.status = 'sync_error';
+              state.sync.lastError = 'stale_operation';
+              state.sync.manualRetryRequired = true;
+            }
+          } else if (err.code === 'class_full') {
+            if (data && Number.isInteger(data.maxStudents)) state.sync.maxStudents = data.maxStudents;
+            state.sync.classFullRetries++;
+            state.sync.status = 'class_full';
+            state.sync.lastError = 'class_full';
+            if (state.sync.classFullRetries >= MAX_CLASS_FULL_RETRIES) {
+              state.sync.manualRetryRequired = true;
+            }
+          } else if (err.code === 'unknown_unit') {
+            state.sync.status = 'unknown_unit';
+            state.sync.lastError = 'unknown_unit';
+            state.sync.manualRetryRequired = true;
+          } else if (err.code === 'invalid_name' || err.code === 'name_required') {
+            state.sync.status = 'invalid_name';
+            state.sync.lastError = err.code;
+            state.sync.manualRetryRequired = true;
+          } else if (err.code && err.code !== 'network') {
+            state.sync.status = 'sync_error';
+            state.sync.lastError = err.code;
+            state.sync.manualRetryRequired = true;
+          } else {
+            state.sync.netRetries++;
+            state.sync.status = 'sync_error';
+            state.sync.lastError = 'network';
+            if (state.sync.netRetries >= MAX_NETWORK_RETRIES) {
+              state.sync.manualRetryRequired = true;
+            }
+          }
+        }
+      } finally {
+        state.sync.saving = false;
+        saveLocalState();
+        updateSyncStatus();
+        if (state.sync.needsDelete) {
+          if (!deleteInFlight && !syncRetryTimer && !state.sync.manualRetryRequired) dispatchDelete();
+        } else if (state.sync.dirty && hasAnyChecked() && !state.sync.manualRetryRequired) {
+          if (state.sync.lastError === 'stale_retry') {
+            scheduleSyncRetry(350);
+          } else if (state.sync.status === 'class_full') {
+            scheduleSyncRetry(8000);
+          } else if (state.sync.status === 'sync_error') {
+            scheduleSyncRetry(Math.min(30000, 5000 * Math.max(1, state.sync.netRetries)));
+          } else {
+            setTimeout(() => processSyncQueue(), 0);
+          }
+        }
+      }
+    }
+
+    function updateSyncStatus() {
+      const statusEl = document.getElementById('sync-status');
+      const dotEl = document.getElementById('sync-dot');
+      const retryBtn = document.getElementById('sync-retry-btn');
+      if (!statusEl || !dotEl || !retryBtn) return;
+
+      let tone = 'idle';
+      let text = 'Answers save automatically on this device.';
+      let showRetry = false;
+
+      if (state.storageOk === false) {
+        tone = 'error';
+        text = 'This browser could not save your answers. Keep this tab open.';
+      } else {
+        switch (state.sync.status) {
+          case 'saving':
+            tone = 'busy'; text = 'Submitting answers to your teacher…'; break;
+          case 'saved':
+            tone = 'ok'; text = 'Submitted to teacher ✓ · Saved on this device'; break;
+          case 'pending':
+            tone = 'busy'; text = 'Waiting to submit answers…'; break;
+          case 'sync_error':
+            tone = 'error';
+            text = state.sync.manualRetryRequired
+              ? 'Saved on this device · Could not submit right now.'
+              : 'Saved on this device · Not submitted yet — retrying…';
+            showRetry = state.sync.manualRetryRequired;
+            break;
+          case 'class_full':
+            tone = 'error';
+            text = `Saved on this device · Class is full (${state.sync.maxStudents} students).`;
+            showRetry = state.sync.manualRetryRequired;
+            break;
+          case 'unknown_unit':
+            tone = 'error';
+            text = 'Saved on this device · Unit config not ready on server.';
+            showRetry = true;
+            break;
+          case 'invalid_name':
+            tone = 'error'; text = 'Enter your name to submit.'; break;
+          case 'deleting':
+            tone = 'busy'; text = 'Clearing your answers from the teacher view…'; break;
+          case 'delete_error':
+            tone = 'error';
+            text = state.sync.manualRetryRequired
+              ? 'Cleared on this device · Could not remove from teacher view.'
+              : 'Cleared on this device · Still removing from teacher view…';
+            showRetry = state.sync.manualRetryRequired;
+            break;
+          case 'cleared':
+            tone = 'ok'; text = 'All answers cleared.'; break;
+          default:
+            tone = 'idle'; text = 'Answers save automatically on this device.';
+        }
+      }
+
+      statusEl.dataset.tone = tone;
+      dotEl.dataset.tone = tone;
+      statusEl.textContent = text;
+      statusEl.title = state.sync.lastSyncedAt ? `Last submitted: ${new Date(state.sync.lastSyncedAt).toLocaleString()}` : '';
+      retryBtn.classList.toggle('hidden', !showRetry);
+    }
+
+    function setupPersistenceUI() {
+      const nameInput = document.getElementById('student-name');
+
+      nameInput.addEventListener('input', () => {
+        const clean = normalizeName(nameInput.value);
+        if (clean) {
+          state.lastValidName = clean;
+          showNameError(false);
+        }
+        if (hasAnyChecked() && clean) {
+          resetRetryBudget();
+          localChangeSeq++;
+          state.sync.clientSeq++;
+          state.sync.dirty = true;
+          saveLocalState();
+          updateSyncStatus();
+          requestSync(550);
+        } else {
+          saveLocalState();
+          updateSyncStatus();
+        }
+      });
+
+      nameInput.addEventListener('blur', () => {
+        const clean = normalizeName(nameInput.value);
+        if (clean) {
+          if (nameInput.value !== clean) nameInput.value = clean;
+          state.lastValidName = clean;
+          showNameError(false);
+          saveLocalState();
+        } else if (hasAnyChecked() && state.lastValidName) {
+          nameInput.value = state.lastValidName;
+          showNameError(false);
+          saveLocalState();
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        const target = e.target;
+        if (!target) return;
+        if (target.matches('.ct-input')) {
+          if (hasAnyChecked()) {
+            resetRetryBudget();
+            localChangeSeq++;
+            state.sync.clientSeq++;
+            state.sync.dirty = true;
+            saveLocalState();
+            updateSyncStatus();
+            requestSync(600);
+          } else {
+            saveLocalState();
+          }
+          return;
+        }
+        if (target.matches('.vc-input')) {
+          saveLocalState();
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        if (e.target && e.target.matches('.vc-input, .ct-input')) saveLocalState();
+      });
+
+      window.addEventListener('online', () => {
+        if (state.sync.needsDelete || state.sync.dirty) {
+          resetRetryBudget();
+          processSyncQueue();
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && !state.sync.saving && !state.sync.manualRetryRequired && (state.sync.needsDelete || state.sync.dirty)) {
+          processSyncQueue();
+        }
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY && typeof e.newValue === 'string') window.location.reload();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!document.getElementById('clear-modal').classList.contains('hidden')) {
+            closeClearModal();
+          } else if (state.activeVocabEl) {
+            closeVocabPopover();
+          }
+        }
+      });
+    }
+
+    /* -----------------------------------------------------------------------
+       7. INTERACTIVE VOCABULARY POPOVER (IPA + UNDERLINED-ONLY BROWSER TTS)
+    ----------------------------------------------------------------------- */
+    function setupVocabListeners() {
+      const toggleBtn = document.getElementById('toggle-hints-btn');
+      const toggleDot = document.getElementById('toggle-hints-dot');
+      const toggleLabel = document.getElementById('toggle-hints-label');
+
+      toggleBtn.addEventListener('click', () => {
+        state.hintsEnabled = !state.hintsEnabled;
+        document.body.classList.toggle('hide-vocab-hints', !state.hintsEnabled);
+        toggleBtn.setAttribute('aria-pressed', String(state.hintsEnabled));
+        toggleLabel.textContent = state.hintsEnabled ? 'Hints: ON' : 'Hints: OFF';
+        toggleDot.className = state.hintsEnabled
+          ? 'w-2 h-2 rounded-full bg-emerald-400'
+          : 'w-2 h-2 rounded-full bg-slate-500';
+      });
+
+      document.querySelectorAll('.vocab-word').forEach(el => {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+      });
+
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('.vocab-word');
+        if (target) {
+          e.stopPropagation();
+          openVocabPopover(target, target.dataset.vocab);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('vocab-word')) {
+          e.preventDefault();
+          openVocabPopover(e.target, e.target.dataset.vocab);
+        }
+      });
+    }
+
+    function stopSpeech() {
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (err) { /* ignore */ }
+      const lbl = document.getElementById('vp-speak-label');
+      if (lbl) lbl.textContent = 'Listen';
+    }
+
+    function openVocabPopover(el, key) {
+      const entry = VOCAB_DB[key];
+      if (!entry) return;
+
+      stopSpeech();
+      if (state.activeVocabEl) state.activeVocabEl.classList.remove('active-word');
+      state.activeVocabEl = el;
+      state.activeVocabEntry = entry;
+      el.classList.add('active-word');
+
+      document.getElementById('vp-word').textContent = entry.word;
+      document.getElementById('vp-pos').textContent = entry.pos;
+      document.getElementById('vp-level').textContent = entry.level;
+      document.getElementById('vp-ipa').textContent = entry.ipa;
+      document.getElementById('vp-chinese').textContent = entry.chinese;
+      document.getElementById('vp-definition').textContent = entry.definition;
+      document.getElementById('vp-context').textContent = entry.context;
+
+      const speakBtn = document.getElementById('vp-speak-btn');
+      const ttsAvailable = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
+      speakBtn.classList.toggle('hidden', !ttsAvailable);
+      document.getElementById('vp-speak-label').textContent = 'Listen';
+
+      const popover = document.getElementById('vocab-popover');
+      const backdrop = document.getElementById('vocab-backdrop');
+      backdrop.classList.remove('hidden');
+      popover.classList.remove('hidden-popover');
+      popover.classList.add('visible-popover');
+    }
+
+    function closeVocabPopover() {
+      stopSpeech();
+      if (state.activeVocabEl) {
+        state.activeVocabEl.classList.remove('active-word');
+        state.activeVocabEl = null;
+      }
+      state.activeVocabEntry = null;
+      document.getElementById('vocab-popover').classList.remove('visible-popover');
+      document.getElementById('vocab-popover').classList.add('hidden-popover');
+      document.getElementById('vocab-backdrop').classList.add('hidden');
+    }
+
+    function speakActiveVocab() {
+      const entry = state.activeVocabEntry;
+      if (!entry || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance !== 'function') return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(entry.speak || entry.word);
+        utter.lang = 'en-US';
+        utter.rate = 0.9;
+        const lbl = document.getElementById('vp-speak-label');
+        utter.onstart = () => { if (lbl) lbl.textContent = 'Playing…'; };
+        utter.onend = () => { if (lbl) lbl.textContent = 'Listen'; };
+        utter.onerror = () => { if (lbl) lbl.textContent = 'Listen'; };
+        window.speechSynthesis.speak(utter);
+      } catch (err) { /* ignore speech errors */ }
+    }
+
+    /* -----------------------------------------------------------------------
+       8. GENERIC CHOICE EXERCISES (rcMc, rsMcA, rsMcB, vocabB)
+    ----------------------------------------------------------------------- */
+    function renderChoiceSection(key) {
+      const container = document.getElementById(`${key}-container`);
+      const items = CHOICE_EXERCISES[key];
+      container.innerHTML = items.map(q => `
+        <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/90" id="${key}-card-${q.id}">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-2 py-0.5 rounded">${q.skill}</span>
+            <span class="text-xs font-bold text-slate-400">Item ${q.id}</span>
+          </div>
+          <p class="text-sm font-bold text-slate-900 mb-3 leading-snug">${q.id}. ${q.prompt}</p>
+          <div class="space-y-2">
+            ${q.options.map(opt => `
+              <button type="button"
+                      onclick="selectChoice('${key}', ${q.id}, '${opt.key}')"
+                      data-ex-btn="${key}"
+                      data-choice-key="${key}"
+                      data-choice-q="${q.id}"
+                      data-choice-opt="${opt.key}"
+                      class="choice-opt-btn w-full text-left p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm text-slate-800 flex items-start gap-2.5 transition active:scale-[0.99]">
+                <span class="choice-letter w-6 h-6 rounded-full border border-slate-300 flex items-center justify-center text-xs font-extrabold uppercase shrink-0 mt-0.5">${opt.key}</span>
+                <span class="leading-snug">${opt.text}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="${key}-exp-${q.id}" class="hidden mt-3 p-3 rounded-xl text-xs leading-relaxed"></div>
+        </div>
+      `).join('');
+    }
+
+    function selectChoice(key, qId, optKey, options = {}) {
+      if (state.checked[key] && !options.restore) return;
+      state.selected[key][qId] = optKey;
+      document.querySelectorAll(`[data-choice-key="${key}"][data-choice-q="${qId}"]`).forEach(btn => {
+        const isSelected = btn.dataset.choiceOpt === optKey;
+        btn.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        btn.classList.toggle('border-space', isSelected);
+        btn.classList.toggle('bg-slate-100', isSelected);
+        btn.classList.toggle('border-slate-200', !isSelected);
+        const badge = btn.querySelector('.choice-letter');
+        badge.classList.toggle('bg-space', isSelected);
+        badge.classList.toggle('text-white', isSelected);
+        badge.classList.toggle('border-space', isSelected);
+      });
+      document.getElementById(`${key}-exp-${qId}`).classList.add('hidden');
+      if (!options.restore) saveLocalState();
+    }
+
+    function checkChoiceSection(key, options = {}) {
+      if (!options.restore && !beginCheck(key)) return;
+      const items = CHOICE_EXERCISES[key];
+      let correctCount = 0;
+
+      items.forEach(q => {
+        const chosen = state.selected[key][q.id];
+        const expEl = document.getElementById(`${key}-exp-${q.id}`);
+        expEl.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200', 'border');
+
+        document.querySelectorAll(`[data-choice-key="${key}"][data-choice-q="${q.id}"]`).forEach(btn => {
+          const opt = btn.dataset.choiceOpt;
+          btn.classList.remove('border-space', 'bg-slate-100');
+          if (opt === q.answer) {
+            btn.classList.add('border-emerald-500', 'bg-emerald-50');
+          } else if (opt === chosen && chosen !== q.answer) {
+            btn.classList.add('border-rose-500', 'bg-rose-50');
+          }
+        });
+
+        if (chosen === q.answer) {
+          correctCount++;
+          expEl.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+          expEl.innerHTML = `<strong>✓ Correct!</strong> ${q.explanation}`;
+        } else {
+          expEl.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
+          expEl.innerHTML = `<strong>✗ Answer: (${q.answer})</strong> — ${q.explanation}`;
+        }
+      });
+
+      state.scores[key] = correctCount;
+      const badge = document.getElementById(`${key}-score-badge`);
+      badge.textContent = `${correctCount} / ${items.length}`;
+      badge.classList.remove('hidden');
+      updateGlobalScore();
+      finishCheck(key, options);
+    }
+
+    /* -----------------------------------------------------------------------
+       9. COMPREHENSION PART B: PARAGRAPH MATCHING (rcMatch)
+    ----------------------------------------------------------------------- */
+    function renderMatchSection() {
+      const legend = document.getElementById('rcMatch-legend');
+      legend.innerHTML = Object.entries(RC_MATCH_OPTIONS).map(([letter, text]) => `
+        <p class="leading-snug"><strong class="inline-block w-5 uppercase text-amber-800">${letter}.</strong> ${text}</p>
+      `).join('');
+
+      const container = document.getElementById('rcMatch-container');
+      const letters = Object.keys(RC_MATCH_OPTIONS);
+      container.innerHTML = RC_MATCH_ITEMS.map(item => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2" id="match-card-${item.id}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-extrabold text-slate-900">
+              <span class="text-slate-400 mr-1">${item.id}.</span> ${item.label}
+            </span>
+            <div class="flex items-center gap-1.5" role="group" aria-label="${item.label} matching choices">
+              ${letters.map(l => `
+                <button type="button"
+                        data-ex-btn="rcMatch"
+                        data-match-id="${item.id}"
+                        data-match-val="${l}"
+                        onclick="selectMatchOption(${item.id}, '${l}')"
+                        class="match-pill">${l}</button>
+              `).join('')}
+            </div>
+          </div>
+          <p id="match-preview-${item.id}" class="text-xs text-slate-500 italic hidden"></p>
+          <p id="match-fb-${item.id}" class="text-xs font-bold hidden"></p>
+        </div>
+      `).join('');
+    }
+
+    function selectMatchOption(itemId, val, options = {}) {
+      if (state.checked.rcMatch && !options.restore) return;
+      state.selected.rcMatch[itemId] = val;
+      document.querySelectorAll(`[data-match-id="${itemId}"]`).forEach(btn => {
+        btn.classList.remove('correct', 'incorrect');
+        btn.classList.toggle('selected', btn.dataset.matchVal === val);
+      });
+      const preview = document.getElementById(`match-preview-${itemId}`);
+      preview.textContent = `Selected ${val.toUpperCase()}: ${RC_MATCH_OPTIONS[val]}`;
+      preview.classList.remove('hidden');
+      if (!options.restore) saveLocalState();
+    }
+
+    function checkMatchSection(options = {}) {
+      if (!options.restore && !beginCheck('rcMatch')) return;
+      let score = 0;
+
+      RC_MATCH_ITEMS.forEach(item => {
+        const chosen = state.selected.rcMatch[item.id];
+        const isCorrect = chosen === item.answer;
+        if (isCorrect) score++;
+
+        document.querySelectorAll(`[data-match-id="${item.id}"]`).forEach(btn => {
+          btn.classList.remove('selected', 'correct', 'incorrect');
+          if (btn.dataset.matchVal === item.answer) btn.classList.add('correct');
+          else if (btn.dataset.matchVal === chosen && !isCorrect) btn.classList.add('incorrect');
+        });
+
+        const fb = document.getElementById(`match-fb-${item.id}`);
+        fb.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+        if (isCorrect) {
+          fb.classList.add('text-emerald-700');
+          fb.textContent = `✓ Correct (${item.answer.toUpperCase()})`;
+        } else {
+          fb.classList.add('text-rose-700');
+          fb.textContent = `✗ Answer: ${item.answer.toUpperCase()} — ${RC_MATCH_OPTIONS[item.answer]}`;
+        }
+      });
+
+      state.scores.rcMatch = score;
+      const badge = document.getElementById('rcMatch-score-badge');
+      badge.textContent = `${score} / ${RC_MATCH_ITEMS.length}`;
+      badge.classList.remove('hidden');
+      updateGlobalScore();
+      finishCheck('rcMatch', options);
+    }
+
+    /* -----------------------------------------------------------------------
+       10. VOCABULARY PRACTICE PART A (INLINE PILLS) & PART C (-tic TEXT)
+    ----------------------------------------------------------------------- */
+    function setupInlinePills() {
+      document.querySelectorAll('.inline-pill-group').forEach(group => {
+        const groupId = group.dataset.vaGroup;
+        group.querySelectorAll('.inline-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            if (state.checked.vocabA) return;
+            state.selected.vocabA[groupId] = pill.dataset.val;
+            group.querySelectorAll('.inline-pill').forEach(p => p.classList.remove('selected', 'correct', 'incorrect'));
+            pill.classList.add('selected');
+            saveLocalState();
+          });
+        });
+      });
+    }
+
+    function checkVocabA(options = {}) {
+      if (!options.restore && !beginCheck('vocabA')) return;
+      let score = 0;
+
+      Object.entries(VOCAB_A_ANSWERS).forEach(([groupId, correctVal]) => {
+        const group = document.querySelector(`.inline-pill-group[data-va-group="${groupId}"]`);
+        const chosen = state.selected.vocabA[groupId];
+        if (chosen === correctVal) score++;
+
+        group.querySelectorAll('.inline-pill').forEach(pill => {
+          pill.classList.remove('selected', 'correct', 'incorrect');
+          if (pill.dataset.val === correctVal) pill.classList.add('correct');
+          else if (pill.dataset.val === chosen && chosen !== correctVal) pill.classList.add('incorrect');
+        });
+      });
+
+      state.scores.vocabA = score;
+      const badge = document.getElementById('vocabA-score-badge');
+      badge.textContent = `${score} / 5`;
+      badge.classList.remove('hidden');
+      updateGlobalScore();
+      finishCheck('vocabA', options);
+    }
+
+    function setupVocabCHelpers() {
+      document.querySelectorAll('.vc-input').forEach(inp => {
+        inp.addEventListener('focus', () => { state.focusedVcInput = inp; });
+      });
+
+      document.querySelectorAll('.vc-word').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.checked.vocabC) return;
+          const word = btn.dataset.word;
+          let target = state.focusedVcInput;
+          if (!target) {
+            target = Array.from(document.querySelectorAll('.vc-input')).find(i => !i.value.trim()) || document.querySelector('.vc-input');
+          }
+          if (target) {
+            target.value = word;
+            const next = Array.from(document.querySelectorAll('.vc-input')).find(i => !i.value.trim());
+            state.focusedVcInput = next || null;
+          }
+          saveLocalState();
+        });
+      });
+    }
+
+    function checkVocabC(options = {}) {
+      if (!options.restore && !beginCheck('vocabC')) return;
+      let score = 0;
+
+      Object.entries(VOCAB_C_ANSWERS).forEach(([id, expected]) => {
+        const inp = document.getElementById(`vc-input-${id}`);
+        const val = inp.value.trim().toLowerCase();
+        const isCorrect = val === expected;
+        inp.classList.remove('border-slate-400', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        if (isCorrect) {
+          score++;
+          inp.classList.add('border-emerald-500', 'bg-emerald-50');
+        } else {
+          inp.classList.add('border-rose-500', 'bg-rose-50');
+        }
+      });
+
+      const showFb = (elId, text) => {
+        const el = document.getElementById(elId);
+        el.textContent = text;
+        el.classList.remove('hidden');
+      };
+      showFb('vc-fb-1', 'Answers: athletic  |  genetic');
+      showFb('vc-fb-2', 'Answer: democratic');
+      showFb('vc-fb-3', 'Answer: dramatic');
+
+      state.scores.vocabC = score;
+      const badge = document.getElementById('vocabC-score-badge');
+      badge.textContent = `${score} / 4`;
+      badge.classList.remove('hidden');
+      updateGlobalScore();
+      finishCheck('vocabC', options);
+    }
+
+    /* -----------------------------------------------------------------------
+       11. GLOBAL SCORE BAR & CLEAR-ALL FLOW
+    ----------------------------------------------------------------------- */
+    function updateGlobalScore() {
+      const totalCorrect = Object.values(state.scores).reduce((sum, n) => sum + n, 0);
+      const pct = Math.round((totalCorrect / TOTAL_ITEMS) * 100);
+      document.getElementById('global-score-text').textContent = `${totalCorrect} / ${TOTAL_ITEMS} Correct (${pct}%)`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+    }
+
+    function confirmClearAll() {
+      const modal = document.getElementById('clear-modal');
+      modalReturnFocus = document.activeElement;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('clear-cancel-btn').focus();
+    }
+
+    function closeClearModal() {
+      const modal = document.getElementById('clear-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') modalReturnFocus.focus();
+      modalReturnFocus = null;
+    }
+
+    function executeClearAll() {
+      closeClearModal();
+      closeVocabPopover();
+      localChangeSeq++;
+      state.sync.clientSeq++;
+      resetRetryBudget();
+      if (syncDebounceTimer) { clearTimeout(syncDebounceTimer); syncDebounceTimer = null; }
+      if (syncRetryTimer) { clearTimeout(syncRetryTimer); syncRetryTimer = null; }
+
+      Object.keys(state.selected).forEach(k => state.selected[k] = {});
+      Object.keys(state.scores).forEach(k => state.scores[k] = 0);
+      Object.keys(state.checked).forEach(k => state.checked[k] = false);
+      state.focusedVcInput = null;
+
+      Object.keys(CHOICE_EXERCISES).forEach(renderChoiceSection);
+      renderMatchSection();
+
+      document.querySelectorAll('.inline-pill').forEach(p => p.classList.remove('selected', 'correct', 'incorrect'));
+      document.querySelectorAll('.vc-input').forEach(inp => {
+        inp.value = '';
+        inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        inp.classList.add('border-slate-400');
+      });
+
+      ['rcMc-score-badge', 'rcMatch-score-badge', 'rsMcA-score-badge', 'rsMcB-score-badge',
+       'vocabA-score-badge', 'vocabB-score-badge', 'vocabC-score-badge',
+       'vc-fb-1', 'vc-fb-2', 'vc-fb-3'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      document.getElementById('ct-pros').value = '';
+      document.getElementById('ct-cons').value = '';
+      document.getElementById('ct-opinion').value = '';
+
+      state.sync.dirty = false;
+      state.sync.needsDelete = true;
+      state.sync.status = 'deleting';
+      state.sync.lastError = '';
+      state.sync.lastSyncedAt = null;
+
+      applyLocks();
+      updateGlobalScore();
+      saveLocalState();
+      updateSyncStatus();
+      dispatchDelete();
+    }
+  </script>
+</body>
+</html>
