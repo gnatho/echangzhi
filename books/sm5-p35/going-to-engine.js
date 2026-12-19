@@ -249,9 +249,10 @@
         var grid = el('div', 'city-grid');
         (widget.cities || []).forEach(function (city) {
             var info = CITY_META[city] || { name: city, icon: '📍' };
-            var highlighted = city === widget.highlight;
+            /* Never mark the answer card before the teacher taps REVEAL ANSWER. */
+            var highlighted = state.revealed && city === widget.highlight;
             var card = el('div', 'city-card' + (highlighted ? ' is-highlight' : ''));
-            if (highlighted) card.appendChild(el('span', 'city-flag', 'Clue'));
+            if (highlighted) card.appendChild(el('span', 'city-flag', 'Answer'));
             card.appendChild(cityVisual(city, 'city-emoji', 'city-img'));
             card.appendChild(el('span', 'city-name', info.name));
             grid.appendChild(card);
@@ -263,7 +264,9 @@
     function buildItinerary(widget) {
         var wrap = el('div', 'itinerary');
         (widget.rows || []).forEach(function (row, index) {
-            var active = index === widget.activeRow;
+            /* The "Look here" pointer appears only after REVEAL ANSWER,
+               so students must find and read the row themselves. */
+            var active = state.revealed && index === widget.activeRow;
             var line = el('div', 'itin-row' + (active ? ' is-active' : ''));
             line.appendChild(el('span', 'itin-date', row.date));
             var main = el('div', 'itin-main');

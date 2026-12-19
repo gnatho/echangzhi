@@ -12,8 +12,48 @@
 
 html {
     color-scheme: light !important;
+    /* Classroom base: never smaller than the 16px browser default. */
+    font-size: 16px;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+}
+
+/* ═══ Shared classroom type scale (all three games) ═══
+   Every size is a clamp() capped with min(vw, dvh): text grows with the
+   larger of the two viewport axes but never past what the visible height
+   allows, so nothing clips when the Android browser bar is open.
+   Fallback block first uses vmin for engines without dvh support. */
+:root {
+    --fs-question: clamp(28px, 3.2vmin, 38px);        /* question heading  */
+    --fs-scenario: clamp(18px, 1.9vmin, 23px);        /* clue/scenario     */
+    --fs-option: clamp(20px, 2.6vmin, 27px);          /* answers A–D       */
+    --fs-chip: clamp(14px, 1.7vmin, 19px);            /* stage/level badge */
+    --fs-topbar: clamp(16px, 2vmin, 21px);            /* top bar buttons   */
+    --fs-title: clamp(17px, 2.15vmin, 22px);         /* title pill        */
+    --fs-counter: clamp(15px, 1.85vmin, 19px);        /* challenge counter */
+    --fs-nav: clamp(16px, 2.1vmin, 21px);             /* bottom nav buttons*/
+    --fs-nav-primary: clamp(17px, 2.25vmin, 22px);    /* reveal button     */
+    --fs-hint: clamp(15px, 1.75vmin, 20px);           /* bottom hint bar   */
+    --fs-body: clamp(15px, 1.8vmin, 19px);            /* clue/summary text */
+    --fs-widget-head: clamp(13px, 1.5vmin, 17px);    /* widget headings   */
+    --fs-widget-label: clamp(14px, 1.7vmin, 18px);   /* item/destination   */
+}
+@supports (height: 1dvh) {
+    :root {
+        --fs-question: clamp(28px, min(3.1vw, 5.4dvh), 38px);
+        --fs-scenario: clamp(18px, min(1.6vw, 2.8dvh), 23px);
+        --fs-option: clamp(20px, min(2.2vw, 3.8dvh), 27px);
+        --fs-chip: clamp(14px, min(1.3vw, 2.3dvh), 19px);
+        --fs-topbar: clamp(16px, min(1.55vw, 2.7dvh), 21px);
+        --fs-title: clamp(17px, min(1.65vw, 2.85dvh), 22px);
+        --fs-counter: clamp(15px, min(1.4vw, 2.45dvh), 19px);
+        --fs-nav: clamp(16px, min(1.6vw, 2.8dvh), 21px);
+        --fs-nav-primary: clamp(17px, min(1.7vw, 3dvh), 22px);
+        --fs-hint: clamp(15px, min(1.5vw, 2.6dvh), 20px);
+        --fs-body: clamp(15px, min(1.45vw, 2.55dvh), 19px);
+        --fs-widget-head: clamp(13px, min(1.2vw, 2.1dvh), 17px);
+        --fs-widget-label: clamp(14px, min(1.35vw, 2.4dvh), 18px);
+    }
 }
 
 @font-face {
@@ -29,7 +69,8 @@ body {
     width: 100vw;
     height: 100vh;
     height: 100dvh;
-    overflow: hidden;
+    overflow-x: clip;
+    overflow-y: hidden;
     touch-action: manipulation;
     user-select: none;
     -webkit-user-select: none;
@@ -164,7 +205,7 @@ body.hub-page {
     justify-content: space-between;
     gap: clamp(6px, 1.1vmin, 14px);
     flex-shrink: 0;
-    min-height: clamp(42px, 5.4vmin, 60px);
+    min-height: clamp(40px, 5vmin, 54px);
     position: relative;
     z-index: 10;
 }
@@ -175,9 +216,9 @@ body.hub-page {
     gap: 6px;
     border: none;
     border-radius: 999px;
-    padding: clamp(8px, 1.25vmin, 13px) clamp(13px, 2.1vmin, 24px);
-    min-height: clamp(42px, 5.3vmin, 56px);
-    font-size: clamp(0.9rem, 2.05vmin, 1.4rem);
+    padding: clamp(6px, 1vmin, 12px) clamp(13px, 2.1vmin, 24px);
+    min-height: clamp(40px, 5vmin, 52px);
+    font-size: var(--fs-topbar);
     font-weight: 900;
     color: #1e293b;
     background: rgba(255, 255, 255, 0.94);
@@ -198,8 +239,8 @@ body.hub-page {
     background: #ffffff;
     color: #172033;
     border-radius: 999px;
-    padding: clamp(8px, 1.1vmin, 12px) clamp(15px, 2.3vmin, 30px);
-    font-size: clamp(1.02rem, 2.25vmin, 1.65rem);
+    padding: clamp(7px, 1vmin, 11px) clamp(15px, 2.3vmin, 30px);
+    font-size: var(--fs-title);
     font-weight: 900;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     text-align: center;
@@ -219,8 +260,8 @@ body.hub-page {
     color: var(--accent-contrast, #fff);
     border: 2px solid rgba(255, 255, 255, 0.34);
     border-radius: 999px;
-    padding: clamp(8px, 1.1vmin, 12px) clamp(13px, 1.8vmin, 22px);
-    font-size: clamp(0.9rem, 1.9vmin, 1.4rem);
+    padding: clamp(6px, 1vmin, 11px) clamp(13px, 1.8vmin, 22px);
+    font-size: var(--fs-counter);
     font-weight: 900;
     white-space: nowrap;
     line-height: 1.1;
@@ -233,16 +274,16 @@ body.hub-page {
     display: flex;
     align-items: stretch;
     gap: clamp(5px, 1.15vmin, 14px);
-    padding-top: clamp(6px, 1.1vmin, 12px);
+    padding-top: clamp(4px, 0.8vmin, 10px);
     position: relative;
     z-index: 10;
 }
 .t-btn {
     border: none;
     border-radius: clamp(13px, 1.75vmin, 20px);
-    padding: clamp(10px, 1.4vmin, 16px) clamp(10px, 1.55vmin, 22px);
-    min-height: clamp(46px, 5.8vmin, 64px);
-    font-size: clamp(0.88rem, 2.0vmin, 1.42rem);
+    padding: clamp(8px, 1.2vmin, 14px) clamp(10px, 1.55vmin, 22px);
+    min-height: clamp(44px, 5.4vmin, 58px);
+    font-size: var(--fs-nav);
     font-weight: 900;
     letter-spacing: 0.02em;
     text-transform: uppercase;
@@ -266,7 +307,7 @@ body.hub-page {
 .t-btn.primary {
     background: linear-gradient(135deg, #fde68a 0%, #fbbf24 52%, #f59e0b 100%);
     color: #4a2500;
-    font-size: clamp(0.92rem, 2.12vmin, 1.56rem);
+    font-size: var(--fs-nav-primary);
 }
 .t-btn.go {
     background: linear-gradient(135deg, #4ade80 0%, #22c55e 48%, #16a34a 100%);
@@ -291,14 +332,15 @@ body.hub-page {
     100% { transform: scale(1); opacity: 1; }
 }
 
+/* Compact landscape heights: the shared clamp() scale above already
+   shrinks text with the viewport, so only spacing is tightened here. */
 @media (max-height: 640px) {
-    .topbar { min-height: 44px; }
-    .top-btn { min-height: 42px; padding: 8px 13px; font-size: 0.92rem; }
-    .title-pill { padding: 8px 16px; font-size: 1.02rem; }
-    .counter { padding: 8px 13px; font-size: 0.9rem; }
-    .teacher-bar { gap: 6px; padding-top: 6px; }
-    .t-btn { min-height: 46px; padding: 9px 10px; font-size: 0.88rem; border-radius: 12px; }
-    .t-btn.primary { font-size: 0.93rem; }
+    .topbar { min-height: 40px; }
+    .top-btn { min-height: 40px; padding: 6px 13px; }
+    .title-pill { padding: 6px 16px; }
+    .counter { padding: 6px 13px; }
+    .teacher-bar { gap: 6px; padding-top: 5px; }
+    .t-btn { min-height: 44px; padding: 8px 10px; border-radius: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

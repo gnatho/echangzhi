@@ -743,7 +743,7 @@
           widget: {
             type: 'destinations',
             highlight: 'paris',
-            cities: ['paris', 'london', 'tokyo', 'rome']
+            cities: ['paris', 'tokyo', 'sydney', 'rome']
           },
           scenario: 'Look at the boarding pass clue: "Destination: PARIS (CDG) · Departs: Next Monday · Gate B14".',
           question: 'Where are the four friends going to travel next Monday?',
