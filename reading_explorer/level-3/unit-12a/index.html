@@ -149,6 +149,33 @@
       border: 1px solid #E2E8F0;
       box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.05);
     }
+
+    /* Locked-answer styling: keep feedback colours, remove the editable look. */
+    .answer-locked,
+    button:disabled,
+    .inline-pill:disabled {
+      cursor: default !important;
+    }
+    #scan-word-bank button:disabled,
+    .vb-a-word:disabled {
+      opacity: 0.5;
+    }
+    .check-btn.is-locked {
+      background-color: #334155 !important;
+      color: #E2E8F0 !important;
+      box-shadow: none !important;
+    }
+    #student-name::placeholder {
+      color: #94A3B8;
+    }
+    #sync-dot[data-tone="ok"] { background-color: #10B981; }
+    #sync-dot[data-tone="busy"] { background-color: #F59E0B; }
+    #sync-dot[data-tone="error"] { background-color: #FB7185; }
+    #sync-dot[data-tone="idle"] { background-color: #94A3B8; }
+    #sync-status[data-tone="ok"] { color: #047857; }
+    #sync-status[data-tone="busy"] { color: #B45309; }
+    #sync-status[data-tone="error"] { color: #BE123C; }
+    #sync-status[data-tone="idle"] { color: #64748B; }
   </style>
   <link rel="stylesheet" href="../../../static/performance.css" />
 </head>
@@ -178,6 +205,21 @@
           Pages 189–193
         </span>
       </div>
+
+      <!-- Student identity & the one and only way to remove locked answers -->
+      <div class="mt-3 flex items-center gap-2">
+        <label for="student-name" class="shrink-0 text-[11px] font-bold uppercase tracking-wider text-slate-400">Name</label>
+        <input id="student-name" name="student-name" type="text" maxlength="50" autocomplete="name" spellcheck="false"
+               placeholder="Type your name" aria-describedby="name-error"
+               class="min-w-0 flex-1 px-2.5 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs sm:text-sm font-semibold text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/60" />
+        <button id="clear-all-btn" type="button" onclick="confirmClearAll()"
+                class="shrink-0 whitespace-nowrap px-2 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-rose-200 hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 transition">
+          Clear All Answers
+        </button>
+      </div>
+      <p id="name-error" class="hidden mt-1.5 text-[11px] font-semibold text-rose-300" role="alert">
+        Please type your name before checking your answers.
+      </p>
 
       <!-- Horizontally Scrollable Tab Bar -->
       <nav aria-label="Lesson Sections" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-3 pb-0.5">
@@ -360,7 +402,7 @@
         </div>
 
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-          <button type="button" onclick="checkComprehensionMC()" class="flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+          <button type="button" data-check="mc" onclick="checkComprehensionMC()" class="check-btn flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
             Check Answers (Part A)
           </button>
           <span id="mc-score-badge" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
@@ -394,12 +436,12 @@
               Astronauts practice
               <span class="inline-flex items-center">
                 <strong class="text-xs text-slate-400 mr-1">1</strong>
-                <input type="text" data-scan-id="1" placeholder="word 1" autocomplete="off" autocapitalize="none" class="scan-input w-28 sm:w-32 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
+                <input type="text" data-scan-id="1" placeholder="word 1" autocomplete="off" autocapitalize="none" maxlength="80" class="scan-input w-28 sm:w-32 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
               </span>
               in water on Earth. This gives them a similar feeling of
               <span class="inline-flex items-center">
                 <strong class="text-xs text-slate-400 mr-1">2</strong>
-                <input type="text" data-scan-id="2" placeholder="word 2" autocomplete="off" autocapitalize="none" class="scan-input w-32 sm:w-36 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
+                <input type="text" data-scan-id="2" placeholder="word 2" autocomplete="off" autocapitalize="none" maxlength="80" class="scan-input w-32 sm:w-36 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
               </span>
               that they will have in space.
             </p>
@@ -415,7 +457,7 @@
               Astronauts practice the
               <span class="inline-flex items-center">
                 <strong class="text-xs text-slate-400 mr-1">3</strong>
-                <input type="text" data-scan-id="3" placeholder="word 3" autocomplete="off" autocapitalize="none" class="scan-input w-28 sm:w-32 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
+                <input type="text" data-scan-id="3" placeholder="word 3" autocomplete="off" autocapitalize="none" maxlength="80" class="scan-input w-28 sm:w-32 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
               </span>
               on Earth many times.
             </p>
@@ -431,12 +473,12 @@
               Astronauts are taught to
               <span class="inline-flex items-center">
                 <strong class="text-xs text-slate-400 mr-1">4</strong>
-                <input type="text" data-scan-id="4" placeholder="word 4" autocomplete="off" autocapitalize="none" class="scan-input w-28 sm:w-32 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
+                <input type="text" data-scan-id="4" placeholder="word 4" autocomplete="off" autocapitalize="none" maxlength="80" class="scan-input w-28 sm:w-32 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
               </span>
               their breathing and check they don’t
               <span class="inline-flex items-center">
                 <strong class="text-xs text-slate-400 mr-1">5</strong>
-                <input type="text" data-scan-id="5" placeholder="word 5" autocomplete="off" autocapitalize="none" class="scan-input w-28 sm:w-32 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
+                <input type="text" data-scan-id="5" placeholder="word 5" autocomplete="off" autocapitalize="none" maxlength="80" class="scan-input w-28 sm:w-32 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
               </span>.
             </p>
             <div id="scan-feedback-4-5" class="text-xs font-semibold hidden"></div>
@@ -451,7 +493,7 @@
               Astronauts are taught to use a small
               <span class="inline-flex items-center">
                 <strong class="text-xs text-slate-400 mr-1">6</strong>
-                <input type="text" data-scan-id="6" placeholder="word 6" autocomplete="off" autocapitalize="none" class="scan-input w-28 sm:w-32 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
+                <input type="text" data-scan-id="6" placeholder="word 6" autocomplete="off" autocapitalize="none" maxlength="80" class="scan-input w-28 sm:w-32 px-2.5 py-1 text-sm font-semibold bg-white border-b-2 border-slate-400 rounded-t-md focus:outline-none focus:border-space text-center" />
               </span>
               to steer back to spacecraft.
             </p>
@@ -460,7 +502,7 @@
         </div>
 
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-          <button type="button" onclick="checkScanningChart()" class="flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+          <button type="button" data-check="scan" onclick="checkScanningChart()" class="check-btn flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
             Check Answers (Part B)
           </button>
           <span id="scan-score-badge" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
@@ -496,7 +538,7 @@
         </div>
 
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-          <button type="button" onclick="checkPhrasalDefinitions()" class="flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+          <button type="button" data-check="pvDef" onclick="checkPhrasalDefinitions()" class="check-btn flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
             Check Answers (Part A)
           </button>
           <span id="pv-def-score" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
@@ -560,7 +602,7 @@
         </p>
 
         <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-          <button type="button" onclick="checkPhrasalCompletion()" class="flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+          <button type="button" data-check="pvComp" onclick="checkPhrasalCompletion()" class="check-btn flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
             Check Answers (Part B)
           </button>
           <span id="pv-comp-score" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
@@ -585,7 +627,7 @@
           <button type="button" class="ct-chip px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 transition">communication challenges</button>
         </div>
 
-        <textarea id="ct-notes" rows="2" placeholder="Other idea or personal reason to share with your partner..." class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-space focus:bg-white"></textarea>
+        <textarea id="ct-notes" rows="2" maxlength="1000" placeholder="Other idea or personal reason to share with your partner..." class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-space focus:bg-white"></textarea>
       </div>
     </section>
 
@@ -616,26 +658,26 @@
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm sm:text-[15px] leading-[2.25] text-slate-800">
           Before they can
           <strong class="text-xs text-slate-400">1</strong>
-          <input type="text" data-va-id="1" placeholder="1" autocomplete="off" autocapitalize="none" class="va-input w-28 px-2 py-0.5 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
+          <input type="text" data-va-id="1" placeholder="1" autocomplete="off" autocapitalize="none" maxlength="80" class="va-input w-28 px-2 py-0.5 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
           into space, astronauts on the ISS have to undergo a very
           <strong class="text-xs text-slate-400">2</strong>
-          <input type="text" data-va-id="2" placeholder="2" autocomplete="off" autocapitalize="none" class="va-input w-28 px-2 py-0.5 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
+          <input type="text" data-va-id="2" placeholder="2" autocomplete="off" autocapitalize="none" maxlength="80" class="va-input w-28 px-2 py-0.5 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
           training process. First, they have to pass a one-year course of basic training in which they learn about space technology, medical procedures, and the
           <strong class="text-xs text-slate-400">3</strong>
-          <input type="text" data-va-id="3" placeholder="3" autocomplete="off" autocapitalize="none" class="va-input w-28 px-2 py-0.5 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
+          <input type="text" data-va-id="3" placeholder="3" autocomplete="off" autocapitalize="none" maxlength="80" class="va-input w-28 px-2 py-0.5 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
           workings of the ISS. They also
           <strong class="text-xs text-slate-400">4</strong>
-          <input type="text" data-va-id="4" placeholder="4" autocomplete="off" autocapitalize="none" class="va-input w-28 px-2 py-0.5 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
+          <input type="text" data-va-id="4" placeholder="4" autocomplete="off" autocapitalize="none" maxlength="80" class="va-input w-28 px-2 py-0.5 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
           themselves with scuba diving to get used to the feeling of floating in space. After they have
           <strong class="text-xs text-slate-400">5</strong>
-          <input type="text" data-va-id="5" placeholder="5" autocomplete="off" autocapitalize="none" class="va-input w-32 px-2 py-0.5 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
+          <input type="text" data-va-id="5" placeholder="5" autocomplete="off" autocapitalize="none" maxlength="80" class="va-input w-32 px-2 py-0.5 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
           the required number of training hours, they can be assigned to a mission.
         </div>
 
         <div id="va-feedback" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-700"></div>
 
         <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-          <button type="button" onclick="checkVocabA()" class="flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+          <button type="button" data-check="vocabA" onclick="checkVocabA()" class="check-btn flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
             Check Answers (Part A)
           </button>
           <span id="va-score" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
@@ -663,7 +705,7 @@
         </div>
 
         <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-          <button type="button" onclick="checkVocabB()" class="flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+          <button type="button" data-check="vocabB" onclick="checkVocabB()" class="check-btn flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
             Check Answers (Part B)
           </button>
           <span id="vb-score" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-slate-100 text-slate-800"></span>
@@ -693,7 +735,7 @@
         </div>
 
         <div class="mt-4 pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
-          <button type="button" onclick="checkVocabC()" class="flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+          <button type="button" data-check="vocabC" onclick="checkVocabC()" class="check-btn flex-1 py-3 px-4 rounded-xl bg-space text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
             Check Answers (Part C)
           </button>
           <span id="vc-score" class="hidden text-xs font-extrabold px-3 py-2 rounded-xl bg-white text-slate-800"></span>
@@ -747,33 +789,32 @@
   </aside>
 
   <!-- =====================================================================
-       STICKY BOTTOM PROGRESS & RESET BAR
+       STICKY BOTTOM PROGRESS & SAVE-STATUS BAR
   ===================================================================== -->
   <footer class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-2.5 shadow-lg">
-    <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
-      <div class="flex-1 min-w-0">
-        <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
-          <span>Exercise Progress</span>
-          <span id="global-score-text" class="text-sky-800">0 / 28 Checked</span>
-        </div>
-        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-          <div id="global-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
-        </div>
+    <div class="max-w-2xl mx-auto">
+      <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+        <span>Exercise Progress</span>
+        <span id="global-score-text" class="text-sky-800">0 / 38 Correct (0%)</span>
       </div>
-      <button type="button" onclick="confirmResetAll()" class="shrink-0 px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 active:scale-95 transition">
-        Reset All
-      </button>
+      <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+        <div id="global-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+      <div class="mt-1.5 flex items-center gap-1.5 min-w-0">
+        <span id="sync-dot" data-tone="idle" aria-hidden="true" class="w-1.5 h-1.5 rounded-full shrink-0"></span>
+        <span id="sync-status" data-tone="idle" role="status" aria-live="polite" class="text-[11px] font-medium truncate">Answers save automatically on this device.</span>
+      </div>
     </div>
   </footer>
 
   <!-- Custom Non-Native Confirmation Modal (No alert/confirm used) -->
-  <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/50 hidden items-center justify-center p-4">
+  <div id="clear-modal" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title" class="fixed inset-0 z-50 bg-slate-900/50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl border border-slate-200 text-center space-y-4">
-      <h3 class="text-base font-extrabold text-slate-900">Reset All Exercises?</h3>
-      <p class="text-xs text-slate-600">This will clear all your answers and scores across every section.</p>
+      <h3 id="clear-modal-title" class="text-base font-extrabold text-slate-900">Clear All Answers?</h3>
+      <p class="text-xs text-slate-600">This removes every answer and score from this device and from your teacher’s view. Your name will be kept.</p>
       <div class="flex gap-2">
-        <button type="button" onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
-        <button type="button" onclick="executeResetAll()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Yes, Reset</button>
+        <button id="clear-cancel-btn" type="button" onclick="closeClearModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Keep Answers</button>
+        <button id="clear-confirm-btn" type="button" onclick="executeClearAll()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Yes, Clear All</button>
       </div>
     </div>
   </div>
@@ -1386,12 +1427,28 @@
     /* -----------------------------------------------------------------------
        3. STATE MANAGEMENT
     ----------------------------------------------------------------------- */
+    const STORAGE_KEY = 'readingExplorer.unit12a.v1';
+    const API_BASE = 'https://103.131.189.39.sslip.io/api';
+    const EXERCISE_KEYS = ['mc', 'scan', 'pvDef', 'pvComp', 'vocabA', 'vocabB', 'vocabC'];
+    const MAX_NAME_LENGTH = 50;
+
     const state = {
       activeTab: 'reading',
       hintsEnabled: true,
       activeVocabEl: null,
       focusedScanInput: null,
       focusedVaInput: null,
+      studentId: '',
+      lastValidName: '',
+      checked: {
+        mc: false,
+        scan: false,
+        pvDef: false,
+        pvComp: false,
+        vocabA: false,
+        vocabB: false,
+        vocabC: false
+      },
       mcSelected: {},
       pvSelected: {},
       scores: {
@@ -1402,9 +1459,39 @@
         vocabA: 0,  // out of 5
         vocabB: 0,  // out of 5
         vocabC: 0   // out of 4  -> Total = 38 items? Wait: 5+6+7+6+5+5+4 = 38 items!
+      },
+      sync: {
+        dirty: false,
+        needsDelete: false,
+        saving: false,
+        status: 'idle',
+        lastError: '',
+        lastSyncedAt: null,
+        clientSeq: 0
       }
     };
     const TOTAL_ITEMS = 38;
+    const INPUT_GROUPS = {
+      scan: ['.scan-input', 'scanId'],
+      pvDef: ['.pv-def-input', 'pvId'],
+      vocabA: ['.va-input', 'vaId'],
+      vocabB: ['.vb-input', 'vbId'],
+      vocabC: ['.vc-input', 'vcId']
+    };
+    const CHECK_LABELS = {
+      mc: 'Check Answers (Part A)',
+      scan: 'Check Answers (Part B)',
+      pvDef: 'Check Answers (Part A)',
+      pvComp: 'Check Answers (Part B)',
+      vocabA: 'Check Answers (Part A)',
+      vocabB: 'Check Answers (Part B)',
+      vocabC: 'Check Answers (Part C)'
+    };
+    let localChangeSeq = 0;
+    let syncDebounceTimer = null;
+    let syncRetryTimer = null;
+    let deleteInFlight = false;
+    let modalReturnFocus = null;
 
     /* -----------------------------------------------------------------------
        4. INITIALIZATION & DOM RENDERING
@@ -1420,7 +1507,18 @@
       setupInlinePills();
       setupQuickFillHelpers();
       setupCriticalThinking();
+      setupPersistenceUI();
+      restoreSavedState();
+      restoreCheckedAnswers();
+      applyLocks();
       updateGlobalScore();
+      updateSyncStatus();
+
+      if (state.sync.needsDelete) {
+        processSyncQueue();
+      } else if (state.sync.dirty && hasAnyChecked()) {
+        requestSync(250);
+      }
     });
 
     /* Tab Switching */
@@ -1455,6 +1553,596 @@
       });
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -----------------------------------------------------------------------
+       4B. LOCAL PERSISTENCE, ANSWER LOCKS & TEACHER SYNC
+    ----------------------------------------------------------------------- */
+    function normalizeName(value) {
+      return String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+    }
+
+    function readPlainObject(value) {
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    }
+
+    function hasAnyChecked() {
+      return EXERCISE_KEYS.some(key => state.checked[key]);
+    }
+
+    function getInputGroupValues(key, trimValues) {
+      const config = INPUT_GROUPS[key];
+      const values = {};
+      if (!config) return values;
+      document.querySelectorAll(config[0]).forEach(inp => {
+        const id = inp.dataset[config[1]];
+        if (!id) return;
+        values[id] = trimValues ? inp.value.trim().slice(0, 200) : inp.value.slice(0, 200);
+      });
+      return values;
+    }
+
+    function setInputGroupValues(key, savedValues) {
+      const config = INPUT_GROUPS[key];
+      if (!config) return;
+      const values = readPlainObject(savedValues);
+      document.querySelectorAll(config[0]).forEach(inp => {
+        const id = inp.dataset[config[1]];
+        const value = values[id];
+        inp.value = typeof value === 'string' ? value.slice(0, 200) : '';
+      });
+    }
+
+    function getSelectedCtChips() {
+      return Array.from(document.querySelectorAll('.ct-chip'))
+        .filter(chip => chip.classList.contains('bg-rose-600'))
+        .map(chip => chip.textContent.trim());
+    }
+
+    function generateStudentId() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+      }
+      const bytes = new Uint8Array(18);
+      if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        window.crypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      return 's_' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function buildLocalSnapshot() {
+      const nameInput = document.getElementById('student-name');
+      const answers = {};
+      Object.keys(INPUT_GROUPS).forEach(key => {
+        answers[key] = getInputGroupValues(key, false);
+      });
+      const typedName = nameInput ? nameInput.value.slice(0, MAX_NAME_LENGTH) : '';
+      const savedName = hasAnyChecked() && !typedName.trim() ? state.lastValidName : typedName;
+      const mcSelected = {};
+      MC_QUESTIONS.forEach(q => {
+        if (typeof state.mcSelected[q.id] === 'string') mcSelected[q.id] = state.mcSelected[q.id];
+      });
+      const pvSelected = {};
+      Object.keys(PV_COMPLETION_ANSWERS).forEach(id => {
+        if (typeof state.pvSelected[id] === 'string') pvSelected[id] = state.pvSelected[id];
+      });
+      return {
+        version: 1,
+        studentId: state.studentId,
+        name: savedName.slice(0, MAX_NAME_LENGTH),
+        checked: Object.assign({}, state.checked),
+        mcSelected: mcSelected,
+        pvSelected: pvSelected,
+        answers: answers,
+        ctChips: getSelectedCtChips(),
+        ctNotes: (document.getElementById('ct-notes') || {}).value || '',
+        sync: {
+          dirty: state.sync.dirty === true,
+          needsDelete: state.sync.needsDelete === true,
+          lastSyncedAt: state.sync.lastSyncedAt || null,
+          clientSeq: state.sync.clientSeq || 0
+        }
+      };
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(buildLocalSnapshot()));
+        state.storageOk = true;
+      } catch (err) {
+        state.storageOk = false;
+      }
+    }
+
+    function restoreSavedState() {
+      let saved = null;
+      state.storageOk = true;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (err) {
+        saved = null;
+        state.storageOk = false;
+      }
+
+      if (!saved || typeof saved !== 'object' || Array.isArray(saved)) {
+        state.studentId = generateStudentId();
+        saveLocalState();
+        return;
+      }
+
+      state.studentId = /^[A-Za-z0-9_-]{16,64}$/.test(saved.studentId || '')
+        ? saved.studentId
+        : generateStudentId();
+
+      const nameInput = document.getElementById('student-name');
+      const savedName = typeof saved.name === 'string' ? saved.name.slice(0, MAX_NAME_LENGTH) : '';
+      nameInput.value = savedName;
+      state.lastValidName = normalizeName(savedName);
+
+      const savedChecked = readPlainObject(saved.checked);
+      EXERCISE_KEYS.forEach(key => { state.checked[key] = savedChecked[key] === true; });
+
+      state.mcSelected = {};
+      const savedMc = readPlainObject(saved.mcSelected);
+      MC_QUESTIONS.forEach(q => {
+        const val = savedMc[q.id];
+        if (typeof val === 'string' && q.options.some(opt => opt.key === val)) {
+          state.mcSelected[q.id] = val;
+        }
+      });
+
+      state.pvSelected = {};
+      const savedPv = readPlainObject(saved.pvSelected);
+      Object.keys(PV_COMPLETION_ANSWERS).forEach(id => {
+        const val = savedPv[id];
+        if (typeof val === 'string' && val.length <= 40) state.pvSelected[id] = val;
+      });
+
+      const savedAnswers = readPlainObject(saved.answers);
+      Object.keys(INPUT_GROUPS).forEach(key => setInputGroupValues(key, savedAnswers[key]));
+
+      const savedChips = Array.isArray(saved.ctChips) ? saved.ctChips : [];
+      document.querySelectorAll('.ct-chip').forEach(chip => {
+        const active = savedChips.includes(chip.textContent.trim());
+        chip.classList.toggle('bg-rose-600', active);
+        chip.classList.toggle('text-white', active);
+        chip.classList.toggle('border-rose-600', active);
+        chip.classList.toggle('bg-white', !active);
+        chip.classList.toggle('text-slate-700', !active);
+      });
+      const notes = document.getElementById('ct-notes');
+      notes.value = typeof saved.ctNotes === 'string' ? saved.ctNotes.slice(0, 1000) : '';
+
+      const savedSync = readPlainObject(saved.sync);
+      state.sync.dirty = savedSync.dirty === true;
+      state.sync.needsDelete = savedSync.needsDelete === true;
+      state.sync.lastSyncedAt = typeof savedSync.lastSyncedAt === 'string' ? savedSync.lastSyncedAt : null;
+      state.sync.clientSeq = Number.isInteger(savedSync.clientSeq) && savedSync.clientSeq >= 0 ? savedSync.clientSeq : 0;
+      state.sync.lastError = '';
+      state.sync.saving = false;
+      if (state.sync.needsDelete) state.sync.status = 'deleting';
+      else if (state.sync.dirty && hasAnyChecked()) state.sync.status = 'pending';
+      else if (hasAnyChecked()) state.sync.status = state.sync.lastSyncedAt ? 'saved' : 'pending';
+      else state.sync.status = 'idle';
+
+      saveLocalState();
+    }
+
+    function restoreCheckedAnswers() {
+      MC_QUESTIONS.forEach(q => {
+        if (state.mcSelected[q.id]) selectMCOption(q.id, state.mcSelected[q.id], { restore: true });
+      });
+
+      document.querySelectorAll('.inline-pill-group').forEach(group => {
+        const chosen = state.pvSelected[group.dataset.pvGroup];
+        if (!chosen) return;
+        group.querySelectorAll('.inline-pill').forEach(pill => {
+          if (pill.dataset.val === chosen) pill.classList.add('selected');
+        });
+      });
+
+      if (state.checked.mc) checkComprehensionMC({ restore: true });
+      if (state.checked.scan) checkScanningChart({ restore: true });
+      if (state.checked.pvDef) checkPhrasalDefinitions({ restore: true });
+      if (state.checked.pvComp) checkPhrasalCompletion({ restore: true });
+      if (state.checked.vocabA) checkVocabA({ restore: true });
+      if (state.checked.vocabB) checkVocabB({ restore: true });
+      if (state.checked.vocabC) checkVocabC({ restore: true });
+    }
+
+    function showNameError(show) {
+      const input = document.getElementById('student-name');
+      document.getElementById('name-error').classList.toggle('hidden', !show);
+      if (show) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+
+    function validateNameForCheck() {
+      const input = document.getElementById('student-name');
+      const clean = normalizeName(input.value);
+      if (!clean) {
+        showNameError(true);
+        input.focus();
+        return false;
+      }
+      if (input.value !== clean) input.value = clean;
+      state.lastValidName = clean;
+      showNameError(false);
+      saveLocalState();
+      return true;
+    }
+
+    function beginCheck(key) {
+      if (state.checked[key]) return false;
+      return validateNameForCheck();
+    }
+
+    function finishCheck(key, options) {
+      state.checked[key] = true;
+      if (!options || !options.restore) {
+        localChangeSeq++;
+        state.sync.clientSeq++;
+        state.sync.dirty = true;
+        applyLocks();
+        saveLocalState();
+        updateSyncStatus();
+        requestSync(0);
+      }
+    }
+
+    function buildSubmissionPayload() {
+      const nameInput = document.getElementById('student-name');
+      const payload = {
+        studentId: state.studentId,
+        clientSeq: state.sync.clientSeq,
+        name: normalizeName(nameInput.value),
+        checked: {},
+        responses: {}
+      };
+
+      EXERCISE_KEYS.forEach(key => {
+        if (!state.checked[key]) return;
+        payload.checked[key] = true;
+        if (key === 'mc') payload.responses.mc = Object.assign({}, state.mcSelected);
+        else if (key === 'pvComp') payload.responses.pvComp = Object.assign({}, state.pvSelected);
+        else payload.responses[key] = getInputGroupValues(key, true);
+      });
+
+      payload.responses.ctChips = getSelectedCtChips();
+      payload.responses.ctNotes = document.getElementById('ct-notes').value.trim().slice(0, 1000);
+      return payload;
+    }
+
+    function applyLocks() {
+      const locks = {
+        mc: { buttons: '.mc-opt-btn' },
+        scan: { inputs: '.scan-input', buttons: '#scan-word-bank button' },
+        pvDef: { inputs: '.pv-def-input' },
+        pvComp: { buttons: '.inline-pill' },
+        vocabA: { inputs: '.va-input', buttons: '.vb-a-word' },
+        vocabB: { inputs: '.vb-input' },
+        vocabC: { inputs: '.vc-input' }
+      };
+
+      Object.keys(locks).forEach(key => {
+        const locked = state.checked[key] === true;
+        const config = locks[key];
+        if (config.inputs) {
+          document.querySelectorAll(config.inputs).forEach(inp => {
+            inp.readOnly = locked;
+            if (locked) inp.setAttribute('aria-readonly', 'true');
+            else inp.removeAttribute('aria-readonly');
+            inp.classList.toggle('answer-locked', locked);
+          });
+        }
+        if (config.buttons) {
+          document.querySelectorAll(config.buttons).forEach(btn => { btn.disabled = locked; });
+        }
+        const checkBtn = document.querySelector(`[data-check="${key}"]`);
+        if (checkBtn) {
+          checkBtn.disabled = locked;
+          checkBtn.classList.toggle('is-locked', locked);
+          checkBtn.textContent = locked ? 'Answers Locked' : CHECK_LABELS[key];
+        }
+      });
+    }
+
+    function requestSync(delay) {
+      const nameInput = document.getElementById('student-name');
+      if (!hasAnyChecked() || !normalizeName(nameInput.value)) {
+        updateSyncStatus();
+        return;
+      }
+      if (syncDebounceTimer) {
+        clearTimeout(syncDebounceTimer);
+        syncDebounceTimer = null;
+      }
+      if (delay > 0) {
+        syncDebounceTimer = setTimeout(() => {
+          syncDebounceTimer = null;
+          processSyncQueue();
+        }, delay);
+      } else if (!state.sync.saving) {
+        processSyncQueue();
+      }
+    }
+
+    function scheduleSyncRetry(delay) {
+      if (syncRetryTimer) return;
+      syncRetryTimer = setTimeout(() => {
+        syncRetryTimer = null;
+        processSyncQueue();
+      }, delay);
+    }
+
+    async function dispatchDelete() {
+      if (deleteInFlight || !state.sync.needsDelete) return;
+      deleteInFlight = true;
+      if (syncRetryTimer) {
+        clearTimeout(syncRetryTimer);
+        syncRetryTimer = null;
+      }
+      const studentId = state.studentId;
+      const deleteSeq = state.sync.clientSeq;
+      state.sync.status = 'deleting';
+      state.sync.lastError = '';
+      updateSyncStatus();
+
+      try {
+        const resp = await fetch(`${API_BASE}/submissions/${encodeURIComponent(studentId)}`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ clientSeq: deleteSeq }),
+          cache: 'no-store',
+          keepalive: true
+        });
+        let data = null;
+        try { data = await resp.json(); } catch (err) { data = null; }
+        if (resp.ok || resp.status === 404) {
+          if (state.studentId === studentId) {
+            state.sync.needsDelete = false;
+            state.sync.lastError = '';
+            if (state.sync.dirty && hasAnyChecked()) {
+              state.sync.status = 'pending';
+            } else {
+              state.sync.lastSyncedAt = null;
+              state.sync.status = 'cleared';
+            }
+          }
+        } else if (data && data.error === 'stale_operation') {
+          state.sync.status = 'delete_error';
+          state.sync.lastError = 'stale_operation';
+        } else {
+          throw new Error('delete_' + resp.status);
+        }
+      } catch (err) {
+        state.sync.status = 'delete_error';
+        state.sync.lastError = 'network';
+      } finally {
+        deleteInFlight = false;
+        saveLocalState();
+        updateSyncStatus();
+        if (state.sync.needsDelete) {
+          scheduleSyncRetry(5000);
+        } else if (state.sync.dirty && hasAnyChecked()) {
+          requestSync(0);
+        }
+      }
+    }
+
+    async function processSyncQueue() {
+      if (state.sync.needsDelete) {
+        dispatchDelete();
+        return;
+      }
+      if (state.sync.saving) return;
+      if (!state.sync.dirty) {
+        updateSyncStatus();
+        return;
+      }
+      if (!hasAnyChecked()) {
+        state.sync.dirty = false;
+        saveLocalState();
+        updateSyncStatus();
+        return;
+      }
+
+      const name = normalizeName(document.getElementById('student-name').value);
+      if (!name) {
+        state.sync.status = 'invalid_name';
+        state.sync.lastError = 'invalid_name';
+        updateSyncStatus();
+        return;
+      }
+
+      state.sync.saving = true;
+      if (syncRetryTimer) {
+        clearTimeout(syncRetryTimer);
+        syncRetryTimer = null;
+      }
+      const seq = localChangeSeq;
+      const clientSeq = state.sync.clientSeq;
+      state.sync.status = 'saving';
+      state.sync.lastError = '';
+      updateSyncStatus();
+
+      try {
+        const resp = await fetch(`${API_BASE}/submissions`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(buildSubmissionPayload()),
+          cache: 'no-store',
+          keepalive: true
+        });
+        let data = null;
+        try { data = await resp.json(); } catch (err) { data = null; }
+        if (!resp.ok) {
+          const syncError = new Error('sync_' + resp.status);
+          syncError.code = data && typeof data.error === 'string' ? data.error : 'sync_' + resp.status;
+          throw syncError;
+        }
+        if (clientSeq === state.sync.clientSeq) {
+          state.sync.lastSyncedAt = (data && data.updatedAt) || new Date().toISOString();
+          state.sync.lastError = '';
+          if (seq === localChangeSeq) {
+            state.sync.dirty = false;
+            state.sync.status = 'saved';
+          } else {
+            state.sync.status = 'pending';
+          }
+        }
+      } catch (err) {
+        if (clientSeq === state.sync.clientSeq) {
+          if (err.code === 'class_full') state.sync.status = 'class_full';
+          else if (err.code === 'invalid_name' || err.code === 'name_required') state.sync.status = 'invalid_name';
+          else state.sync.status = 'sync_error';
+          state.sync.lastError = err.code || 'network';
+        }
+      } finally {
+        state.sync.saving = false;
+        saveLocalState();
+        updateSyncStatus();
+        if (state.sync.needsDelete) {
+          if (!deleteInFlight && !syncRetryTimer) dispatchDelete();
+        } else if (state.sync.dirty && hasAnyChecked()) {
+          const retryable = state.sync.status === 'sync_error'
+            || state.sync.status === 'class_full'
+            || state.sync.status === 'invalid_name';
+          if (retryable) scheduleSyncRetry(state.sync.status === 'class_full' ? 8000 : 5000);
+          else setTimeout(() => processSyncQueue(), 0);
+        }
+      }
+    }
+
+    function updateSyncStatus() {
+      const statusEl = document.getElementById('sync-status');
+      const dotEl = document.getElementById('sync-dot');
+      if (!statusEl || !dotEl) return;
+
+      let tone = 'idle';
+      let text = 'Answers save automatically on this device.';
+
+      if (state.storageOk === false) {
+        tone = 'error';
+        text = 'This browser could not save your answers. Keep this tab open.';
+      } else {
+        switch (state.sync.status) {
+          case 'saving':
+            tone = 'busy'; text = 'Submitting answers to your teacher…'; break;
+          case 'saved':
+            tone = 'ok'; text = 'Submitted to teacher ✓ · Saved on this device'; break;
+          case 'pending':
+            tone = 'busy'; text = 'Waiting to submit answers…'; break;
+          case 'sync_error':
+            tone = 'error'; text = 'Saved on this device · Not submitted yet — retrying…'; break;
+          case 'class_full':
+            tone = 'error'; text = 'Saved on this device · Class is full (4 students).'; break;
+          case 'invalid_name':
+            tone = 'error'; text = 'Enter your name to submit.'; break;
+          case 'deleting':
+            tone = 'busy'; text = 'Clearing your answers from the teacher view…'; break;
+          case 'delete_error':
+            tone = 'error'; text = 'Cleared on this device · Still removing from teacher view…'; break;
+          case 'cleared':
+            tone = 'ok'; text = 'All answers cleared.'; break;
+          default:
+            tone = 'idle'; text = 'Answers save automatically on this device.';
+        }
+      }
+
+      statusEl.dataset.tone = tone;
+      dotEl.dataset.tone = tone;
+      statusEl.textContent = text;
+      statusEl.title = state.sync.lastSyncedAt ? `Last submitted: ${new Date(state.sync.lastSyncedAt).toLocaleString()}` : '';
+    }
+
+    function setupPersistenceUI() {
+      const nameInput = document.getElementById('student-name');
+
+      nameInput.addEventListener('input', () => {
+        const clean = normalizeName(nameInput.value);
+        if (clean) {
+          state.lastValidName = clean;
+          showNameError(false);
+        }
+        if (hasAnyChecked() && clean) {
+          localChangeSeq++;
+          state.sync.clientSeq++;
+          state.sync.dirty = true;
+          saveLocalState();
+          updateSyncStatus();
+          requestSync(550);
+        } else {
+          saveLocalState();
+          updateSyncStatus();
+        }
+      });
+
+      nameInput.addEventListener('blur', () => {
+        const clean = normalizeName(nameInput.value);
+        if (clean) {
+          if (nameInput.value !== clean) nameInput.value = clean;
+          state.lastValidName = clean;
+          showNameError(false);
+          saveLocalState();
+        } else if (hasAnyChecked() && state.lastValidName) {
+          nameInput.value = state.lastValidName;
+          showNameError(false);
+          saveLocalState();
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        const target = e.target;
+        if (!target) return;
+        if (target.id === 'ct-notes') {
+          if (hasAnyChecked()) {
+            localChangeSeq++;
+            state.sync.clientSeq++;
+            state.sync.dirty = true;
+            saveLocalState();
+            updateSyncStatus();
+            requestSync(600);
+          } else {
+            saveLocalState();
+          }
+          return;
+        }
+        if (target.matches('.scan-input, .va-input, .pv-def-input, .vb-input, .vc-input')) {
+          saveLocalState();
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        if (e.target && e.target.matches('.scan-input, .va-input, .pv-def-input, .vb-input, .vc-input, #ct-notes')) {
+          saveLocalState();
+        }
+      });
+
+      window.addEventListener('online', () => {
+        if (state.sync.needsDelete || state.sync.dirty) processSyncQueue();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && !state.sync.saving && (state.sync.needsDelete || state.sync.dirty)) {
+          processSyncQueue();
+        }
+      });
+
+      // Another tab changed this student's saved state. Adopt it instead of
+      // overwriting it later with this tab's stale in-memory answers.
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY && typeof e.newValue === 'string') window.location.reload();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !document.getElementById('clear-modal').classList.contains('hidden')) {
+          closeClearModal();
+        }
+      });
     }
 
     /* -----------------------------------------------------------------------
@@ -1555,7 +2243,8 @@
       `).join('');
     }
 
-    function selectMCOption(qId, optKey) {
+    function selectMCOption(qId, optKey, options = {}) {
+      if (state.checked.mc && !options.restore) return;
       state.mcSelected[qId] = optKey;
       // Reset visual styles on this question
       document.querySelectorAll(`[data-mc-q="${qId}"]`).forEach(btn => {
@@ -1570,9 +2259,11 @@
         badge.classList.toggle('border-space', isSelected);
       });
       document.getElementById(`mc-exp-${qId}`).classList.add('hidden');
+      if (!options.restore) saveLocalState();
     }
 
-    function checkComprehensionMC() {
+    function checkComprehensionMC(options = {}) {
+      if (!options.restore && !beginCheck('mc')) return;
       let correctCount = 0;
       MC_QUESTIONS.forEach(q => {
         const chosen = state.mcSelected[q.id];
@@ -1604,6 +2295,7 @@
       badge.textContent = `${correctCount} / 5`;
       badge.classList.remove('hidden');
       updateGlobalScore();
+      finishCheck('mc', options);
     }
 
     /* Part B: Scanning Chart */
@@ -1630,6 +2322,7 @@
 
       document.querySelectorAll('.vb-a-word').forEach(btn => {
         btn.addEventListener('click', () => {
+          if (state.checked.vocabA) return;
           const word = btn.dataset.word;
           let target = state.focusedVaInput;
           if (!target) {
@@ -1642,11 +2335,13 @@
             const next = all.find(i => !i.value.trim());
             state.focusedVaInput = next || null;
           }
+          saveLocalState();
         });
       });
     }
 
     function fillScanWord(word) {
+      if (state.checked.scan) return;
       let target = state.focusedScanInput;
       if (!target) {
         target = Array.from(document.querySelectorAll('.scan-input')).find(i => !i.value.trim()) || document.querySelector('.scan-input');
@@ -1656,9 +2351,11 @@
         const all = Array.from(document.querySelectorAll('.scan-input'));
         state.focusedScanInput = all.find(i => !i.value.trim()) || null;
       }
+      saveLocalState();
     }
 
-    function checkScanningChart() {
+    function checkScanningChart(options = {}) {
+      if (!options.restore && !beginCheck('scan')) return;
       let score = 0;
       document.querySelectorAll('.scan-input').forEach(inp => {
         const id = Number(inp.dataset.scanId);
@@ -1691,6 +2388,7 @@
       badge.textContent = `${score} / 6`;
       badge.classList.remove('hidden');
       updateGlobalScore();
+      finishCheck('scan', options);
     }
 
     /* -----------------------------------------------------------------------
@@ -1704,7 +2402,7 @@
             <span class="text-slate-400 font-bold mr-1">${item.id}.</span> ${item.clue}
           </label>
           <div class="flex items-center gap-2">
-            <input id="pv-def-input-${item.id}" type="text" data-pv-id="${item.id}" placeholder="two-word verb" autocomplete="off" autocapitalize="none"
+            <input id="pv-def-input-${item.id}" type="text" data-pv-id="${item.id}" placeholder="two-word verb" autocomplete="off" autocapitalize="none" maxlength="80"
                    class="pv-def-input w-full sm:w-40 px-3 py-1.5 text-sm font-bold bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-space" />
             <span id="pv-def-ans-${item.id}" class="hidden text-xs font-extrabold text-emerald-700 shrink-0"></span>
           </div>
@@ -1712,7 +2410,8 @@
       `).join('');
     }
 
-    function checkPhrasalDefinitions() {
+    function checkPhrasalDefinitions(options = {}) {
+      if (!options.restore && !beginCheck('pvDef')) return;
       let score = 0;
       PV_DEFINITIONS.forEach(item => {
         const inp = document.getElementById(`pv-def-input-${item.id}`);
@@ -1740,6 +2439,7 @@
       badge.textContent = `${score} / 7`;
       badge.classList.remove('hidden');
       updateGlobalScore();
+      finishCheck('pvDef', options);
     }
 
     /* Part B: Inline Pill Selection */
@@ -1748,17 +2448,20 @@
         const groupId = group.dataset.pvGroup;
         group.querySelectorAll('.inline-pill').forEach(pill => {
           pill.addEventListener('click', () => {
+            if (state.checked.pvComp) return;
             state.pvSelected[groupId] = pill.dataset.val;
             group.querySelectorAll('.inline-pill').forEach(p => {
               p.classList.remove('selected', 'correct', 'incorrect');
             });
             pill.classList.add('selected');
+            saveLocalState();
           });
         });
       });
     }
 
-    function checkPhrasalCompletion() {
+    function checkPhrasalCompletion(options = {}) {
+      if (!options.restore && !beginCheck('pvComp')) return;
       let score = 0;
       Object.entries(PV_COMPLETION_ANSWERS).forEach(([groupId, correctVal]) => {
         const group = document.querySelector(`.inline-pill-group[data-pv-group="${groupId}"]`);
@@ -1780,6 +2483,7 @@
       badge.textContent = `${score} / 6`;
       badge.classList.remove('hidden');
       updateGlobalScore();
+      finishCheck('pvComp', options);
     }
 
     /* Critical Thinking Chips */
@@ -1791,6 +2495,16 @@
           chip.classList.toggle('border-rose-600');
           chip.classList.toggle('bg-white');
           chip.classList.toggle('text-slate-700');
+          if (hasAnyChecked()) {
+            localChangeSeq++;
+            state.sync.clientSeq++;
+            state.sync.dirty = true;
+            saveLocalState();
+            updateSyncStatus();
+            requestSync(600);
+          } else {
+            saveLocalState();
+          }
         });
       });
     }
@@ -1798,7 +2512,8 @@
     /* -----------------------------------------------------------------------
        8. TAB 4: VOCABULARY PRACTICE RENDER & CHECK
     ----------------------------------------------------------------------- */
-    function checkVocabA() {
+    function checkVocabA(options = {}) {
+      if (!options.restore && !beginCheck('vocabA')) return;
       let score = 0;
       document.querySelectorAll('.va-input').forEach(inp => {
         const id = Number(inp.dataset.vaId);
@@ -1823,6 +2538,7 @@
       badge.textContent = `${score} / 5`;
       badge.classList.remove('hidden');
       updateGlobalScore();
+      finishCheck('vocabA', options);
     }
 
     function renderVocabB() {
@@ -1831,7 +2547,7 @@
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 text-xs sm:text-sm text-slate-800 leading-relaxed">
           <span class="text-slate-400 font-bold mr-1">${item.id}.</span>
           ${item.promptBefore ? item.promptBefore + ' ' : ''}
-          <input id="vb-input-${item.id}" type="text" placeholder="word form" autocomplete="off" autocapitalize="none"
+          <input id="vb-input-${item.id}" type="text" data-vb-id="${item.id}" placeholder="word form" autocomplete="off" autocapitalize="none" maxlength="80"
                  class="vb-input w-32 px-2.5 py-1 text-sm font-bold text-center bg-white border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space" />
           ${item.promptAfter}
           <span id="vb-ans-${item.id}" class="hidden ml-1.5 text-xs font-extrabold"></span>
@@ -1839,7 +2555,8 @@
       `).join('');
     }
 
-    function checkVocabB() {
+    function checkVocabB(options = {}) {
+      if (!options.restore && !beginCheck('vocabB')) return;
       let score = 0;
       VOCAB_B_ITEMS.forEach(item => {
         const inp = document.getElementById(`vb-input-${item.id}`);
@@ -1867,6 +2584,7 @@
       badge.textContent = `${score} / 5`;
       badge.classList.remove('hidden');
       updateGlobalScore();
+      finishCheck('vocabB', options);
     }
 
     function renderVocabC() {
@@ -1875,7 +2593,7 @@
         <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
           <span class="text-slate-400 font-bold mr-1">${item.id}.</span>
           ${item.promptBefore}
-          <input id="vc-input-${item.id}" type="text" placeholder="-ize form" autocomplete="off" autocapitalize="none"
+          <input id="vc-input-${item.id}" type="text" data-vc-id="${item.id}" placeholder="-ize form" autocomplete="off" autocapitalize="none" maxlength="80"
                  class="vc-input w-32 px-2.5 py-1 text-sm font-bold text-center bg-slate-50 border-b-2 border-slate-400 rounded-t focus:outline-none focus:border-space focus:bg-white" />
           ${item.promptAfter}
           <span id="vc-ans-${item.id}" class="hidden ml-1.5 text-xs font-extrabold"></span>
@@ -1883,7 +2601,8 @@
       `).join('');
     }
 
-    function checkVocabC() {
+    function checkVocabC(options = {}) {
+      if (!options.restore && !beginCheck('vocabC')) return;
       let score = 0;
       VOCAB_C_ITEMS.forEach(item => {
         const inp = document.getElementById(`vc-input-${item.id}`);
@@ -1911,10 +2630,11 @@
       badge.textContent = `${score} / 4`;
       badge.classList.remove('hidden');
       updateGlobalScore();
+      finishCheck('vocabC', options);
     }
 
     /* -----------------------------------------------------------------------
-       9. GLOBAL SCORE BAR & RESET FLOW
+       9. GLOBAL SCORE BAR & CLEAR-ALL FLOW
     ----------------------------------------------------------------------- */
     function updateGlobalScore() {
       const totalCorrect = Object.values(state.scores).reduce((sum, n) => sum + n, 0);
@@ -1923,28 +2643,43 @@
       document.getElementById('global-progress-bar').style.width = `${pct}%`;
     }
 
-    function confirmResetAll() {
-      const modal = document.getElementById('reset-modal');
+    function confirmClearAll() {
+      const modal = document.getElementById('clear-modal');
+      modalReturnFocus = document.activeElement;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      document.getElementById('clear-cancel-btn').focus();
     }
 
-    function closeResetModal() {
-      const modal = document.getElementById('reset-modal');
+    function closeClearModal() {
+      const modal = document.getElementById('clear-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') modalReturnFocus.focus();
+      modalReturnFocus = null;
     }
 
-    function executeResetAll() {
-      closeResetModal();
+    function executeClearAll() {
+      closeClearModal();
       closeVocabPopover();
+      localChangeSeq++;
+      state.sync.clientSeq++;
+      if (syncDebounceTimer) {
+        clearTimeout(syncDebounceTimer);
+        syncDebounceTimer = null;
+      }
+      if (syncRetryTimer) {
+        clearTimeout(syncRetryTimer);
+        syncRetryTimer = null;
+      }
 
-      // Reset State
+      // Remove every answer, reflection and score. The student's name is kept.
       state.mcSelected = {};
       state.pvSelected = {};
       state.focusedScanInput = null;
       state.focusedVaInput = null;
       Object.keys(state.scores).forEach(k => state.scores[k] = 0);
+      Object.keys(state.checked).forEach(k => state.checked[k] = false);
 
       // Re-render dynamic blocks
       renderMCQuestions();
@@ -1970,14 +2705,26 @@
         document.getElementById(id).classList.add('hidden');
       });
 
-      // Reset Critical Thinking
+      // Clear Critical Thinking
       document.getElementById('ct-notes').value = '';
       document.querySelectorAll('.ct-chip').forEach(chip => {
         chip.classList.remove('bg-rose-600', 'text-white', 'border-rose-600');
         chip.classList.add('bg-white', 'text-slate-700');
       });
 
+      // Send the delete now, even if an older POST is still in flight. clientSeq
+      // prevents that older POST from restoring the record after this clear.
+      state.sync.dirty = false;
+      state.sync.needsDelete = true;
+      state.sync.status = 'deleting';
+      state.sync.lastError = '';
+      state.sync.lastSyncedAt = null;
+
+      applyLocks();
       updateGlobalScore();
+      saveLocalState();
+      updateSyncStatus();
+      dispatchDelete();
     }
   </script>
 </body>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>Unit 12A · Teacher Answers</title>
+  <link rel="stylesheet" href="admin.css" />
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Reading Explorer · Level 3 · Unit 12A</p>
+          <h1>Defying Gravity <span>Teacher Answers</span></h1>
+        </div>
+      </div>
+      <div class="live-status" id="live-status" data-state="connecting" role="status" aria-live="polite">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="live-text">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="overview" aria-label="Submission overview">
+      <div class="stat">
+        <span class="stat-label">Students</span>
+        <strong id="student-count">– / 4</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Answers checked</span>
+        <strong id="checked-count">–</strong>
+      </div>
+      <div class="stat stat-wide">
+        <span class="stat-label">Last live update</span>
+        <strong id="last-update">Waiting…</strong>
+      </div>
+      <button type="button" id="refresh-btn" class="refresh-btn">Refresh now</button>
+    </section>
+
+    <p class="legend">
+      Answers appear here after a student clicks <strong>Check Answers</strong>. Each checked part locks on the student’s device.
+      <span class="legend-correct">Green</span> means correct; <span class="legend-wrong">red</span> means the student’s answer needs review.
+    </p>
+
+    <div id="notice" class="notice" role="alert" hidden></div>
+
+    <section id="empty-state" class="empty-state" hidden>
+      <div class="empty-orbit" aria-hidden="true"><span></span></div>
+      <h2>Waiting for the first submission</h2>
+      <p>As soon as a student types their name and clicks <strong>Check Answers</strong>, their work will appear here automatically.</p>
+      <p class="empty-small">Up to four students can submit at the same time.</p>
+    </section>
+
+    <section id="students-grid" class="students-grid" aria-label="Student submissions"></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>
+    <div class="noscript">JavaScript is needed to display live submissions. Please enable it and reload this page.</div>
+  </noscript>
+</body>
+</html>
