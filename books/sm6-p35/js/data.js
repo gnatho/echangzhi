@@ -1,7 +1,7 @@
 // Editable Game Data for Past Passive Studio (Super Minds 6 Unit 3+)
 window.GAME_DATA = {
   useRasterImagesDefault: false, // Set to true if you put treehouse.jpg, school.jpg, etc. in assets/images/
-  presetNames: ['Mia', 'Chloe', 'Zoe', 'Hana', 'Lily', 'Amy', 'Nina', 'Eva', 'Maya', 'Yuki', 'Emma', 'Ella'],
+  presetNames: ['Aiden', 'Albert', 'Amber', 'Amy', 'Angela', 'Anna', 'Clarence', 'Donnie', 'Draco', 'Emily', 'Emma', 'Ethan', 'Harry', 'Jason', 'Joy', 'Leo', 'Mia', 'Noah', 'Qiqi', 'Ridge', 'Stephen', 'Summer', 'Tiger', 'Vivian', 'Zoe'],
   mysteries: [
   {
     "id": "m1",

@@ -42,7 +42,7 @@
     "books":{"n":"Books — Super Minds","v":"1.0.4","d":"2026-12-20"},
     "sm2-p47-games":{"n":"Super Minds 2 · Page 47 — Food Games","v":"1.0.0","d":"2026-12-18"},
     "sm5-p35-games":{"n":"Super Minds 5 · Page 35 — Be Going To Adventure Games","v":"1.0.0","d":"2026-12-19"},
-    "sm6-p35-games":{"n":"Super Minds 6 · Page 35 — Past Passive Studio","v":"1.0.0","d":"2026-12-20"},
+    "sm6-p35-games":{"n":"Super Minds 6 · Page 35 — Past Passive Studio","v":"1.0.1","d":"2026-12-20"},
     "comparatives-games":{"n":"Comparatives & Superlatives","v":"1.0.0","d":"2026-12-18"}
   };
 
