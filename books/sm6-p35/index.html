@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-component="sm6-p35-games">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="color-scheme" content="light" />
+  <title>Past Passive Studio — Super Minds 6, Page 35</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="../../static/performance.css" />
+</head>
+<body class="show-grammar">
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand-btn" href="../index.html" aria-label="Back to Books">📚 Books</a>
+      <button class="brand-btn" id="btn-home" aria-label="Home">🏠 Home</button>
+      <span class="view-badge" id="view-title">Past Passive Studio</span>
+    </div>
+
+    <div class="players-bar" id="players-bar"></div>
+
+    <div class="topbar-right">
+      <button class="icon-btn on" id="grammar-toggle" title="Highlight Past Passive verbs">✨ Grammar ON</button>
+      <button class="icon-btn" id="mute-toggle" title="Sound Effects">🔊</button>
+      <button class="icon-btn" id="fs-toggle" title="Fullscreen">⛶</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Past Passive Studio</h1>
+          <p>Tap-only games for 3 students sharing one landscape tablet. Read clues, fix silly buildings, and cure broken sentences!</p>
+          <div class="formula-chip">🔑 Formula: <u>was / were</u> + past participle (+ <u>by</u> person)</div>
+        </div>
+        <div style="font-size:3.6rem;line-height:1;">🕵️‍♂️🐒🩺</div>
+      </div>
+
+      <div class="hub-grid">
+        <button class="game-card g1" id="card-g1">
+          <div class="game-card-top">
+            <div class="game-icon">🕵️</div>
+            <span class="progress-tag" id="home-p1">0 / 12 solved</span>
+          </div>
+          <h2>Who Was It Framed By?</h2>
+          <p>12 clever logic mysteries! Reveal Past Passive clues, cross out innocent friends, catch the real culprit, and build the final arrest sentence.</p>
+          <div class="cta-row"><span>Play Mysteries</span><span>→</span></div>
+        </button>
+
+        <button class="game-card g2" id="card-g2">
+          <div class="game-card-top">
+            <div class="game-icon">🐒</div>
+            <span class="progress-tag" id="home-p2">0 / 30 fixed</span>
+          </div>
+          <h2>Monkey Builders</h2>
+          <p>5 funny illustrated scenes: Treehouse, School, Bakery, Pyramid &amp; Robot Garage! Tap 30 crazy mistakes and fix every passive verb.</p>
+          <div class="cta-row"><span>Explore Buildings</span><span>→</span></div>
+        </button>
+
+        <button class="game-card g3" id="card-g3">
+          <div class="game-card-top">
+            <div class="game-icon">🩺</div>
+            <span class="progress-tag" id="home-p3">0 / 50 cured</span>
+          </div>
+          <h2>Sentence Surgeon</h2>
+          <p>50 rapid-fire tap-to-fix sentences across Everyday Life, Ancient Egypt &amp; History, Negatives/Questions, and Irregular Verbs!</p>
+          <div class="cta-row"><span>Start Surgery</span><span>→</span></div>
+        </button>
+      </div>
+
+      <div class="home-tools">
+        <div class="tool-group">
+          <button class="btn btn-ghost" id="edit-names-btn">✏️ Edit Student Names</button>
+          <button class="btn btn-ghost" id="img-mode-btn">🎨 Art: Built-in SVGs</button>
+        </div>
+        <div class="tool-group">
+          <button class="btn btn-ghost" id="reset-btn">🔄 Reset Progress</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAME 1: WHODUNNIT ==================== -->
+    <section class="view" id="view-mystery">
+      <div class="case-strip" id="case-strip"></div>
+
+      <div class="mystery-layout">
+        <!-- Left: 4 Suspects -->
+        <div class="panel-card">
+          <div class="suspects-header">
+            <h3>👥 Suspects (Shuffled)</h3>
+            <span class="mode-hint" id="m-mode-hint">Cross out innocent suspects</span>
+          </div>
+          <div class="suspects-grid" id="m-suspects"></div>
+        </div>
+
+        <!-- Right: Story & Clues -->
+        <div class="panel-card">
+          <div class="case-brief">
+            <div class="case-title-row">
+              <h2 id="m-title">Case Title</h2>
+              <span class="case-diff" id="m-diff">Starter</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;justify-content:space-between;">
+              <p class="case-setup" id="m-setup"></p>
+              <button class="btn-tts" id="m-say-setup" aria-label="Read story">🔊</button>
+            </div>
+          </div>
+
+          <div class="clues-header">
+            <h3>🔍 Evidence Clues</h3>
+            <button class="btn btn-ghost" id="m-random-btn" style="min-height:40px;padding:4px 12px;font-size:0.88rem;">🎲 Random Case</button>
+          </div>
+          <div class="clues-list" id="m-clues"></div>
+
+          <div class="mystery-footer">
+            <button class="btn btn-ghost" id="m-reveal-all">🔓 Reveal All Clues</button>
+            <button class="btn btn-amber" id="m-hint-btn">💡 Logic Hint</button>
+          </div>
+
+          <div class="feedback-banner" id="m-feedback"></div>
+          <div id="m-builder-wrap" style="display:none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAME 2: MONKEY BUILDERS ==================== -->
+    <section class="view" id="view-builders">
+      <div class="scene-tabs" id="b-scene-tabs"></div>
+
+      <div class="builders-layout">
+        <div class="scene-stage" id="b-stage"></div>
+
+        <div class="panel-card">
+          <div class="scene-panel-title">
+            <h2 id="b-title">Building</h2>
+            <span class="progress-tag" id="b-count">0 / 6 fixed</span>
+          </div>
+          <div class="scene-progress-bar">
+            <div class="scene-progress-fill" id="b-progress-fill"></div>
+          </div>
+          <div id="b-panel-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAME 3: SENTENCE SURGEON ==================== -->
+    <section class="view" id="view-surgeon">
+      <div class="surgeon-top">
+        <div class="cat-pills" id="s-cats"></div>
+        <div class="stats-pills">
+          <span class="stat-pill" id="s-streak">🔥 Streak: 0</span>
+          <span class="stat-pill" id="s-best">🏆 Best: 0</span>
+          <button class="btn btn-ghost" id="s-shuffle-btn" style="min-height:44px;padding:6px 14px;font-size:0.9rem;">🔀 Shuffle</button>
+        </div>
+      </div>
+
+      <div class="surgery-card">
+        <div class="surgery-meta">
+          <span class="mistake-counter" id="s-counter">🩺 Find 1 mistake!</span>
+          <span class="progress-tag" id="s-progress">Case 1 / 50</span>
+        </div>
+
+        <div class="word-stage" id="s-words"></div>
+
+        <div class="surgery-tray" id="s-tray"></div>
+
+        <div class="feedback-banner" id="s-feedback"></div>
+
+        <div class="surgery-controls">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-amber" id="s-hint-btn">💡 Show Wrong Word</button>
+            <button class="btn-tts" id="s-listen-btn" style="display:none;">🔊 Listen</button>
+          </div>
+          <button class="btn btn-ghost" id="s-next-btn">Skip →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Student Names Modal -->
+  <div class="modal-backdrop" id="names-modal">
+    <div class="modal-box">
+      <h3>✏️ Edit Student Names</h3>
+      <div id="names-modal-body"></div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn btn-ghost" id="names-cancel">Cancel</button>
+        <button class="btn btn-primary-g1" id="names-save">Save Names</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="reset-modal">
+    <div class="modal-box">
+      <h3>🔄 Reset Progress?</h3>
+      <p style="color:var(--ink-muted);margin:0 0 18px;">This clears all scores, solved mysteries, fixed building spots, and streaks on this tablet.</p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn btn-ghost" id="reset-cancel">Keep Playing</button>
+        <button class="btn btn-primary-g3" id="reset-confirm">Yes, Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="../../version-display.js"></script>
+</body>
+</html>

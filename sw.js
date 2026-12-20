@@ -1,5 +1,5 @@
 /* Phonics Game Service Worker — offline support */
-const VERSION = '1.3.19';
+const VERSION = '1.3.20';
 const PRECACHE = 'phonics-precache-' + VERSION;
 const RUNTIME  = 'phonics-runtime-' + VERSION;
 const AUDIO    = 'phonics-audio-' + VERSION;
@@ -119,6 +119,16 @@ const PRECACHE_URLS = [
   'assets/images/going-to/travel-items/sunglasses.png',
   'assets/images/going-to/travel-items/toiletry-pouch.png',
   'assets/images/going-to/travel-items/wallet.png',
+  'books/sm6-p35/index.html',
+  'books/sm6-p35/css/styles.css',
+  'books/sm6-p35/js/audio.js',
+  'books/sm6-p35/js/data.js',
+  'books/sm6-p35/js/app.js',
+  'books/sm6-p35/assets/images/treehouse.svg',
+  'books/sm6-p35/assets/images/school.svg',
+  'books/sm6-p35/assets/images/bakery.svg',
+  'books/sm6-p35/assets/images/pyramid.svg',
+  'books/sm6-p35/assets/images/garage.svg',
   'games/town/index.html',
   'games/town/town.js',
   'games/town/town.css',

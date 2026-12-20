@@ -163,6 +163,16 @@ PHONICS GAME/
 - Landscape-first; portrait shows a rotate-device warning via CSS media query (no orientation-lock APIs). `static/performance.css` is linked last on `index.html` and `play.html`; animations are finite `transform`/`opacity` only.
 - Registered in `sw.js` precache (`VERSION` bumped to 1.3.18), `version-registry.json`, and `version-display.js` as `sm5-p35-games`; `books` version bumped to 1.0.3.
 
+### Super Minds 6 · Page 35 — Past Passive Studio (`books/sm6-p35/`)
+
+- Three tap-only tablet games for shared landscape play, reached from **Books → Super Minds 6 → Past Passive Studio** (`books/index.html`). They intentionally do **not** appear in the Games hub (`games/index.html`).
+- `index.html` is a single-page shell with three views: **Who Was It Framed By?** (12 logic mysteries with shuffled suspects and Past Passive clues), **Monkey Builders** (5 illustrated scenes, 30 defects to fix) and **Sentence Surgeon** (50 tap-to-fix sentences in 4 categories).
+- Shared files: `css/styles.css` (landscape tablet layout, oversized touch targets), `js/audio.js` (Web Audio SFX + Read Aloud via `speechSynthesis`), `js/data.js` (all editable content: mysteries, builder scenes, surgeon sentences, `useRasterImagesDefault`), `js/app.js` (SPA engine, player turn/score tracker, localStorage progress).
+- Art: five built-in 4:3 SVG scenes in `assets/images/` (`treehouse`, `school`, `bakery`, `pyramid`, `garage`) work offline by default. Optional 5 illustrated JPGs with the same filenames can be dropped in and enabled with the in-game `Art:` toggle or `useRasterImagesDefault: true`; hotspot pins are pre-aligned for both sets and missing JPGs fall back to the SVGs. The JPGs are not precached (about 12 MB) — only the SVGs are.
+- No external CDNs or network calls; TTS uses built-in browser voices and scores save in localStorage.
+- Integration: `Books` link in the top bar returns to `books/index.html`; `static/performance.css` is linked last; `data-component="sm6-p35-games"` drives the version badge via `version-display.js`.
+- Registered in `sw.js` precache (`VERSION` bumped to 1.3.20), `version-registry.json`, and `version-display.js` as `sm6-p35-games`; `books` version bumped to 1.0.4.
+
 ### Reading Explorer (`reading_explorer/`)
 
 - Reached from the main hub (`index.html`) via the **🧩 Extras** button, which opens an Extras screen whose only tile for now is Reading Explorer (add future extras as more tiles on that screen). Live URL: `https://gnatho.github.io/echangzhi/reading_explorer/`

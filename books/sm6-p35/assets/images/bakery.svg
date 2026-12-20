@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bk-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6CB9F5"/>
+      <stop offset="100%" stop-color="#CBEAFF"/>
+    </linearGradient>
+    <clipPath id="awning-clip">
+      <path d="M168,176 Q355,264 556,162 L556,144 Q355,220 168,150 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="600" fill="url(#bk-sky)"/>
+  <g fill="#FFFFFF" opacity="0.92">
+    <ellipse cx="105" cy="95" rx="54" ry="22"/><ellipse cx="150" cy="86" rx="34" ry="20"/>
+    <ellipse cx="670" cy="105" rx="64" ry="24"/><ellipse cx="720" cy="96" rx="38" ry="18"/>
+  </g>
+
+  <rect x="0" y="260" width="110" height="230" fill="#E8CFB3" stroke="#5E4D3A" stroke-width="3"/>
+  <rect x="690" y="270" width="110" height="220" fill="#BBD9E8" stroke="#425866" stroke-width="3"/>
+  <g fill="#FFFFFF" opacity="0.7" stroke="#5E4D3A" stroke-width="2">
+    <rect x="18" y="300" width="26" height="40"/><rect x="60" y="300" width="26" height="40"/>
+    <rect x="712" y="310" width="26" height="38"/><rect x="752" y="310" width="26" height="38"/>
+  </g>
+
+  <rect x="0" y="490" width="800" height="110" fill="#B5BDC4"/>
+  <polygon points="80,475 720,475 770,545 45,545" fill="#E8E4DA" stroke="#6E6A61" stroke-width="3"/>
+  <g stroke="#B8B2A6" stroke-width="2">
+    <line x1="200" y1="475" x2="170" y2="545"/><line x1="360" y1="475" x2="345" y2="545"/>
+    <line x1="520" y1="475" x2="535" y2="545"/><line x1="650" y1="475" x2="685" y2="545"/>
+  </g>
+
+  <polygon points="155,142 570,132 570,482 155,482" fill="#F7C2CC" stroke="#5E3540" stroke-width="3.5"/>
+  <polygon points="570,132 652,162 652,475 570,482" fill="#E39EA9" stroke="#5E3540" stroke-width="3.5"/>
+  <rect x="148" y="128" width="430" height="22" fill="#F5EBD6" stroke="#5E3540" stroke-width="3"/>
+  <rect x="150" y="290" width="426" height="20" fill="#F5EBD6" stroke="#5E3540" stroke-width="3"/>
+  <rect x="592" y="198" width="42" height="58" fill="#A9D9F5" stroke="#5E3540" stroke-width="3"/>
+
+  <!-- DEFECT 1: Upside-Down Striped Awning Holding Water (clipped cleanly!) -->
+  <g>
+    <g clip-path="url(#awning-clip)">
+      <rect x="155" y="130" width="420" height="150" fill="#F295AA"/>
+      <g fill="#FFFFFF">
+        <rect x="195" y="120" width="38" height="160"/>
+        <rect x="275" y="120" width="38" height="160"/>
+        <rect x="355" y="120" width="38" height="160"/>
+        <rect x="435" y="120" width="38" height="160"/>
+        <rect x="515" y="120" width="38" height="160"/>
+      </g>
+    </g>
+    <path d="M168,176 Q355,264 556,162 L556,144 Q355,220 168,150 Z" fill="none" stroke="#5E3540" stroke-width="3.5"/>
+    <!-- Sloshing water puddle sitting inside bowl -->
+    <path d="M210,174 Q355,204 514,166 Q480,224 355,224 Q242,220 210,174 Z" fill="#5CB8F5" opacity="0.88" stroke="#2D80B8" stroke-width="2.5"/>
+    <path d="M270,188 Q330,198 390,188 M415,182 Q455,188 485,178" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <line x1="215" y1="145" x2="215" y2="184" stroke="#4D545E" stroke-width="5"/>
+    <line x1="358" y1="142" x2="358" y2="190" stroke="#4D545E" stroke-width="5"/>
+    <line x1="505" y1="138" x2="505" y2="174" stroke="#4D545E" stroke-width="5"/>
+  </g>
+
+  <!-- DEFECT 2: Cracked Display Window with Tape -->
+  <rect x="200" y="328" width="198" height="132" fill="#F5EBD6" stroke="#5E3540" stroke-width="3.5"/>
+  <rect x="210" y="338" width="178" height="112" fill="#9DD0E8" stroke="#5E3540" stroke-width="2.5"/>
+  <rect x="220" y="395" width="76" height="10" fill="#B57E48"/><rect x="308" y="405" width="70" height="36" fill="#E6EEF2"/>
+  <ellipse cx="242" cy="388" rx="14" ry="8" fill="#D99B52"/><ellipse cx="272" cy="388" rx="14" ry="8" fill="#D99B52"/>
+  <path d="M214,344 L264,394 L322,368 L382,422 M264,394 L240,446 M322,368 L345,446" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+  <path d="M214,344 L264,394 L322,368 L382,422 M264,394 L240,446" fill="none" stroke="#425866" stroke-width="1.5"/>
+  <g fill="#D8BF8E" stroke="#6E5934" stroke-width="2">
+    <g transform="translate(248,370) rotate(36)"><rect x="-24" y="-6" width="48" height="12"/></g>
+    <g transform="translate(248,370) rotate(-36)"><rect x="-24" y="-6" width="48" height="12"/></g>
+    <g transform="translate(342,380) rotate(36)"><rect x="-24" y="-6" width="48" height="12"/></g>
+    <g transform="translate(342,380) rotate(-36)"><rect x="-24" y="-6" width="48" height="12"/></g>
+  </g>
+
+  <!-- DEFECT 3: Crooked Door with Doorknob on Top Edge -->
+  <rect x="424" y="346" width="98" height="136" fill="#4A382E" stroke="#5E3540" stroke-width="3.5"/>
+  <g transform="translate(474,414) rotate(7)">
+    <rect x="-40" y="-64" width="80" height="128" fill="#B87E45" stroke="#4A2E14" stroke-width="3.5"/>
+    <rect x="-28" y="-48" width="22" height="44" fill="#9E6834" stroke="#4A2E14" stroke-width="2"/>
+    <rect x="6" y="-48" width="22" height="44" fill="#9E6834" stroke="#4A2E14" stroke-width="2"/>
+    <rect x="-28" y="6" width="22" height="44" fill="#9E6834" stroke="#4A2E14" stroke-width="2"/>
+    <rect x="6" y="6" width="22" height="44" fill="#9E6834" stroke="#4A2E14" stroke-width="2"/>
+    <circle cx="0" cy="-54" r="8" fill="#F2C94C" stroke="#5C4412" stroke-width="2.5"/>
+  </g>
+
+  <!-- DEFECT 4: Brick Oven Outside on Sidewalk -->
+  <g transform="translate(652,438)">
+    <g fill="#CFD6DC" stroke="#7A848F" stroke-width="2">
+      <circle cx="18" cy="-120" r="14"/><circle cx="34" cy="-138" r="18"/><circle cx="22" cy="-162" r="15"/>
+    </g>
+    <path d="M-4,-66 L-4,-98 L16,-112" fill="none" stroke="#3B424A" stroke-width="20" stroke-linejoin="round"/>
+    <path d="M-4,-66 L-4,-98 L16,-112" fill="none" stroke="#8C96A1" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M-50,48 V-26 Q-50,-72 0,-72 Q50,-72 50,-26 V48 Z" fill="#C9644A" stroke="#4D241B" stroke-width="3.5"/>
+    <g stroke="#EED8CE" stroke-width="2" opacity="0.7">
+      <line x1="-48" y1="-26" x2="48" y2="-26"/><line x1="-50" y1="0" x2="50" y2="0"/><line x1="-50" y1="24" x2="50" y2="24"/>
+    </g>
+    <path d="M-24,-10 Q-24,-40 0,-40 Q24,-40 24,-10 Z" fill="#3B2B26" stroke="#221815" stroke-width="2.5"/>
+    <path d="M-26,48 V18 Q0,4 26,18 V48 Z" fill="#3B2B26" stroke="#221815" stroke-width="2.5"/>
+    <circle cx="-10" cy="36" r="8" fill="#A67442" stroke="#4D2E14" stroke-width="2"/>
+    <circle cx="8" cy="36" r="8" fill="#8C5831" stroke="#4D2E14" stroke-width="2"/>
+    <circle cx="0" cy="24" r="7" fill="#B8824B" stroke="#4D2E14" stroke-width="2"/>
+  </g>
+
+  <!-- DEFECT 5: Squashed Giant Pink Cake on Sidewalk -->
+  <g transform="translate(298,488)">
+    <!-- Frosting puddle -->
+    <ellipse cx="22" cy="22" rx="78" ry="15" fill="#F79BBF" stroke="#7A3A52" stroke-width="2.5"/>
+    <!-- Plate tilted on edge -->
+    <ellipse cx="-52" cy="-2" rx="14" ry="44" transform="rotate(-12 -52 -2)" fill="#DCE4EB" stroke="#4A5563" stroke-width="3"/>
+    <!-- Sideways Tier 1 -->
+    <rect x="-46" y="-32" width="44" height="62" rx="6" transform="rotate(6 -24 -1)" fill="#FCE0B3" stroke="#6E4424" stroke-width="3"/>
+    <path d="M-16,-32 Q6,-22 -4,0 Q8,18 -14,28 L-4,28 L-2,-32 Z" fill="#F79BBF" stroke="#7A3A52" stroke-width="2.5"/>
+    <!-- Sideways Tier 2 -->
+    <rect x="-4" y="-20" width="38" height="46" rx="5" transform="rotate(14 15 3)" fill="#FCE0B3" stroke="#6E4424" stroke-width="3"/>
+    <path d="M22,-18 Q44,-8 36,12 Q46,24 20,28 Z" fill="#F79BBF" stroke="#7A3A52" stroke-width="2.5"/>
+    <!-- Cherry rolled off -->
+    <circle cx="62" cy="20" r="9" fill="#E33B57" stroke="#5E1622" stroke-width="2"/>
+  </g>
+
+  <!-- DEFECT 6: Bent Crooked Lamppost -->
+  <g transform="translate(106,496)">
+    <path d="M0,0 L0,-105 L-24,-185 L-4,-288" fill="none" stroke="#2D5E46" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M0,0 L0,-105 L-24,-185 L-4,-288" fill="none" stroke="#4C9672" stroke-width="6" stroke-linejoin="round"/>
+    <polygon points="-24,-288 18,-288 10,-328 -16,-328" fill="#FFF3A8" stroke="#2D5E46" stroke-width="3.5" opacity="0.95"/>
+    <polygon points="-28,-328 22,-328 -3,-350" fill="#2D5E46"/>
+    <rect x="-18" y="-10" width="36" height="16" rx="4" fill="#2D5E46"/>
+  </g>
+</svg>

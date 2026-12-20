@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="th-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69B7F5"/>
+      <stop offset="100%" stop-color="#CBEBFF"/>
+    </linearGradient>
+    <linearGradient id="th-grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FD15E"/>
+      <stop offset="100%" stop-color="#61A83B"/>
+    </linearGradient>
+    <linearGradient id="th-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D7A163"/>
+      <stop offset="100%" stop-color="#B87E40"/>
+    </linearGradient>
+    <linearGradient id="th-roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BC8246"/>
+      <stop offset="100%" stop-color="#8F5C2D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky & Clouds -->
+  <rect width="800" height="600" fill="url(#th-sky)"/>
+  <g fill="#FFFFFF" opacity="0.92">
+    <ellipse cx="105" cy="95" rx="52" ry="26"/><ellipse cx="145" cy="88" rx="38" ry="24"/><ellipse cx="72" cy="103" rx="30" ry="18"/>
+    <ellipse cx="690" cy="112" rx="55" ry="22"/><ellipse cx="725" cy="98" rx="35" ry="20"/><ellipse cx="650" cy="115" rx="30" ry="16"/>
+  </g>
+
+  <!-- Background Foliage & Tree Canopy -->
+  <g fill="#4E9938" stroke="#2D5A20" stroke-width="3">
+    <circle cx="240" cy="120" r="88"/><circle cx="340" cy="70" r="95"/><circle cx="480" cy="75" r="102"/><circle cx="600" cy="110" r="92"/>
+  </g>
+  <g fill="#6EC249">
+    <circle cx="220" cy="95" r="55"/><circle cx="330" cy="45" r="65"/><circle cx="465" cy="52" r="70"/><circle cx="585" cy="88" r="60"/>
+    <circle cx="385" cy="85" r="50"/><circle cx="525" cy="95" r="45"/>
+  </g>
+
+  <!-- Picket Fence -->
+  <g fill="#C99A63" stroke="#5E4022" stroke-width="2.5">
+    <rect x="0" y="395" width="800" height="14"/><rect x="0" y="438" width="800" height="14"/>
+    <g id="fence-pickets">
+      <path d="M12 490 V375 l12-16 l12 16 V490 Z"/><path d="M48 490 V375 l12-16 l12 16 V490 Z"/>
+      <path d="M84 490 V375 l12-16 l12 16 V490 Z"/><path d="M120 490 V375 l12-16 l12 16 V490 Z"/>
+      <path d="M156 490 V375 l12-16 l12 16 V490 Z"/><path d="M192 490 V375 l12-16 l12 16 V490 Z"/>
+      <path d="M560 490 V375 l12-16 l12 16 V490 Z"/><path d="M596 490 V375 l12-16 l12 16 V490 Z"/>
+      <path d="M632 490 V375 l12-16 l12 16 V490 Z"/><path d="M668 490 V375 l12-16 l12 16 V490 Z"/>
+      <path d="M704 490 V375 l12-16 l12 16 V490 Z"/><path d="M740 490 V375 l12-16 l12 16 V490 Z"/>
+      <path d="M776 490 V375 l12-16 l12 16 V490 Z"/>
+    </g>
+  </g>
+
+  <!-- Lawn -->
+  <rect x="0" y="470" width="800" height="130" fill="url(#th-grass)"/>
+  <ellipse cx="400" cy="540" rx="190" ry="30" fill="#519431" opacity="0.45"/>
+
+  <!-- Oak Tree Trunk & Branches -->
+  <path d="M318 555 Q335 460 325 360 L470 360 Q462 465 495 558 Q465 565 440 538 Q425 568 388 564 Q365 545 340 562 Z" fill="#8C5831" stroke="#4D2F18" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M350 400 Q345 480 355 540 M415 390 Q420 465 408 535 M448 395 Q450 470 468 535" stroke="#6E4120" stroke-width="3" fill="none" opacity="0.6"/>
+  <!-- Upper Branches -->
+  <path d="M270 215 Q240 165 210 130 L248 115 Q280 160 315 210 Z" fill="#8C5831" stroke="#4D2F18" stroke-width="3"/>
+  <path d="M460 175 Q485 110 515 70 L558 90 Q530 140 500 185 Z" fill="#8C5831" stroke="#4D2F18" stroke-width="3"/>
+  <path d="M490 250 Q555 245 640 205 L648 228 Q570 268 495 278 Z" fill="#8C5831" stroke="#4D2F18" stroke-width="3"/>
+
+  <!-- Treehouse Cabin -->
+  <!-- Side Wall (Right) -->
+  <polygon points="440,185 572,188 572,382 440,382" fill="#AD743B" stroke="#4A2E14" stroke-width="3.5"/>
+  <g stroke="#6E4722" stroke-width="2" opacity="0.8">
+    <line x1="440" y1="215" x2="572" y2="218"/><line x1="440" y1="248" x2="572" y2="250"/>
+    <line x1="440" y1="280" x2="572" y2="282"/><line x1="440" y1="312" x2="572" y2="314"/>
+    <line x1="440" y1="345" x2="572" y2="347"/>
+  </g>
+  <!-- Front Wall -->
+  <polygon points="242,190 344,92 448,185 448,382 242,382" fill="url(#th-wood)" stroke="#4A2E14" stroke-width="3.5" stroke-linejoin="round"/>
+  <g stroke="#825429" stroke-width="2" opacity="0.7">
+    <line x1="305" y1="130" x2="385" y2="130"/><line x1="274" y1="160" x2="420" y2="160"/>
+    <line x1="242" y1="205" x2="448" y2="205"/><line x1="242" y1="240" x2="448" y2="240"/>
+    <line x1="242" y1="275" x2="448" y2="275"/><line x1="242" y1="310" x2="448" y2="310"/>
+    <line x1="242" y1="345" x2="448" y2="345"/>
+  </g>
+
+  <!-- Roof -->
+  <polygon points="342,68 492,68 608,212 456,216" fill="url(#th-roof)" stroke="#4A2E14" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M210,206 L342,68 L466,216 L450,224 L342,96 L225,216 Z" fill="#C99052" stroke="#4A2E14" stroke-width="3.5" stroke-linejoin="round"/>
+  <g stroke="#6E4622" stroke-width="2">
+    <line x1="378" y1="100" x2="518" y2="100"/><line x1="408" y1="138" x2="552" y2="138"/><line x1="436" y1="176" x2="582" y2="176"/>
+  </g>
+
+  <!-- DEFECT 1: Roof Holes Patched with Leaves (x=56%, y=24% -> 448,144) -->
+  <g transform="translate(445,115)">
+    <polygon points="-22,6 10,-6 28,12 4,28 -18,22" fill="#3B2512" stroke="#24160A" stroke-width="2"/>
+    <path d="M-24,8 Q-8,-8 6,6 Q22,-10 30,8 Q10,16 -4,26 Q-18,20 -24,8 Z" fill="#5CB539" stroke="#2C5E1A" stroke-width="2.5"/>
+    <path d="M-12,2 Q0,10 18,4 M-8,14 Q6,14 20,16" stroke="#2C5E1A" stroke-width="2" fill="none"/>
+  </g>
+  <g transform="translate(480,175)">
+    <polygon points="-18,0 16,-8 22,18 -10,22" fill="#3B2512" stroke="#24160A" stroke-width="2"/>
+    <path d="M-20,6 Q-4,-12 14,4 Q28,-2 24,18 Q2,24 -20,6 Z" fill="#6AC445" stroke="#2C5E1A" stroke-width="2.5"/>
+  </g>
+
+  <!-- DEFECT 2: Cracked Crooked Attic Window (x=42%, y=31% -> 336,186) -->
+  <g transform="translate(342,188) rotate(-5)">
+    <rect x="-34" y="-32" width="68" height="62" rx="4" fill="#A67442" stroke="#4A2E14" stroke-width="3.5"/>
+    <rect x="-25" y="-23" width="50" height="44" fill="#9DD4F5" stroke="#4A2E14" stroke-width="2.5"/>
+    <line x1="0" y1="-23" x2="0" y2="21" stroke="#4A2E14" stroke-width="4"/>
+    <line x1="-25" y1="-1" x2="25" y2="-1" stroke="#4A2E14" stroke-width="4"/>
+    <!-- Cracks -->
+    <path d="M-18,-20 L-6,-6 L-22,4 M8,-14 L18,-4 L10,16 M12,4 L22,14" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+    <path d="M-18,-20 L-6,-6 L-22,4 M8,-14 L18,-4 L10,16 M12,4 L22,14" stroke="#315268" stroke-width="1.2" fill="none"/>
+  </g>
+
+  <!-- DEFECT 3: Upside-Down Front Door (x=45%, y=51% -> 360,306) -->
+  <g transform="translate(352,310) rotate(2)">
+    <rect x="-46" y="-70" width="92" height="140" rx="3" fill="#8D5A2C" stroke="#4A2E14" stroke-width="3.5"/>
+    <rect x="-38" y="-62" width="76" height="124" fill="#B87E45" stroke="#4A2E14" stroke-width="3"/>
+    <!-- Mail slot weirdly near TOP & knob low left -->
+    <rect x="-22" y="-42" width="44" height="12" rx="2" fill="#8A8F99" stroke="#333" stroke-width="2"/>
+    <line x1="-16" y1="-36" x2="16" y2="-36" stroke="#222" stroke-width="3"/>
+    <rect x="-26" y="-12" width="22" height="60" rx="2" fill="#9E6834" stroke="#4A2E14" stroke-width="2"/>
+    <rect x="4" y="-12" width="22" height="60" rx="2" fill="#9E6834" stroke="#4A2E14" stroke-width="2"/>
+    <circle cx="-29" cy="14" r="6.5" fill="#F2C94C" stroke="#5C4412" stroke-width="2"/>
+    <!-- Reversed hinges on right -->
+    <rect x="33" y="-48" width="9" height="16" fill="#5C626E" stroke="#222" stroke-width="1.5"/>
+    <rect x="33" y="28" width="9" height="16" fill="#5C626E" stroke="#222" stroke-width="1.5"/>
+  </g>
+
+  <!-- DEFECT 4: Sideways Brick Chimney (x=70%, y=49% -> 560,294) -->
+  <g transform="translate(520,272)">
+    <!-- Smoke puffs -->
+    <g fill="#FFFFFF" stroke="#8C9EAE" stroke-width="2" opacity="0.9">
+      <circle cx="116" cy="24" r="10"/><circle cx="132" cy="18" r="13"/><circle cx="152" cy="22" r="11"/><circle cx="168" cy="15" r="8"/>
+    </g>
+    <rect x="0" y="0" width="84" height="48" rx="2" fill="#C95941" stroke="#4A2016" stroke-width="3"/>
+    <g stroke="#F0D8CF" stroke-width="2">
+      <line x1="0" y1="16" x2="84" y2="16"/><line x1="0" y1="32" x2="84" y2="32"/>
+      <line x1="28" y1="0" x2="28" y2="16"/><line x1="56" y1="0" x2="56" y2="16"/>
+      <line x1="14" y1="16" x2="14" y2="32"/><line x1="42" y1="16" x2="42" y2="32"/><line x1="70" y1="16" x2="70" y2="32"/>
+      <line x1="28" y1="32" x2="28" y2="48"/><line x1="56" y1="32" x2="56" y2="48"/>
+    </g>
+    <rect x="80" y="-4" width="18" height="56" rx="3" fill="#B5BDC4" stroke="#3D434A" stroke-width="3"/>
+    <ellipse cx="89" cy="24" rx="5" ry="18" fill="#3B3D42"/>
+  </g>
+
+  <!-- Porch Deck & Railings -->
+  <polygon points="182,380 510,380 580,362 580,388 510,408 182,408" fill="#C99257" stroke="#4A2E14" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="190" y="330" width="12" height="52" fill="#B57B40" stroke="#4A2E14" stroke-width="2.5"/>
+  <rect x="442" y="330" width="12" height="52" fill="#B57B40" stroke="#4A2E14" stroke-width="2.5"/>
+  <rect x="190" y="328" width="60" height="10" fill="#D9A368" stroke="#4A2E14" stroke-width="2.5"/>
+  <rect x="442" y="328" width="52" height="10" fill="#D9A368" stroke="#4A2E14" stroke-width="2.5"/>
+
+  <!-- DEFECT 6: Wobbly Leaning Ladder (x=33%, y=74% -> 264,444) -->
+  <g transform="translate(278,390) rotate(13)">
+    <rect x="-26" y="0" width="11" height="162" rx="2" fill="#B07A42" stroke="#4A2E14" stroke-width="3"/>
+    <rect x="28" y="0" width="11" height="162" rx="2" fill="#B07A42" stroke="#4A2E14" stroke-width="3"/>
+    <rect x="-22" y="24" width="56" height="9" fill="#C79259" stroke="#4A2E14" stroke-width="2.5"/>
+    <rect x="-22" y="58" width="56" height="9" transform="rotate(-7 6 62)" fill="#C79259" stroke="#4A2E14" stroke-width="2.5"/>
+    <rect x="-22" y="96" width="56" height="9" transform="rotate(9 6 100)" fill="#C79259" stroke="#4A2E14" stroke-width="2.5"/>
+    <rect x="-22" y="132" width="56" height="9" fill="#C79259" stroke="#4A2E14" stroke-width="2.5"/>
+  </g>
+
+  <!-- DEFECT 5: Spare Window Left on Grass (x=59%, y=85% -> 472,510) -->
+  <g transform="translate(476,512) rotate(-8)">
+    <rect x="-38" y="-42" width="76" height="84" rx="4" fill="#A67442" stroke="#4A2E14" stroke-width="3.5"/>
+    <rect x="-28" y="-32" width="56" height="64" fill="#90CCF0" stroke="#4A2E14" stroke-width="2.5"/>
+    <line x1="0" y1="-32" x2="0" y2="32" stroke="#4A2E14" stroke-width="4.5"/>
+    <line x1="-28" y1="0" x2="28" y2="0" stroke="#4A2E14" stroke-width="4.5"/>
+    <line x1="-18" y1="-22" x2="-4" y2="-8" stroke="#FFFFFF" stroke-width="3" opacity="0.7"/>
+  </g>
+
+  <!-- Monkey 1 (Left Porch holding hammer) -->
+  <g transform="translate(238,342)">
+    <path d="M-24,25 Q-52,20 -46,-10 Q-42,-28 -30,-20" fill="none" stroke="#6E4424" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="0" cy="14" rx="18" ry="22" fill="#8C5831" stroke="#402612" stroke-width="3"/>
+    <ellipse cx="0" cy="16" rx="11" ry="15" fill="#E8BE96"/>
+    <!-- Hammer arm -->
+    <path d="M-12,0 L-28,-22" stroke="#8C5831" stroke-width="11" stroke-linecap="round"/>
+    <g transform="translate(-32,-38) rotate(-18)">
+      <rect x="-4" y="0" width="8" height="36" fill="#B57E48" stroke="#402612" stroke-width="2"/>
+      <rect x="-15" y="-12" width="30" height="16" rx="4" fill="#7D8691" stroke="#2F343A" stroke-width="2.5"/>
+    </g>
+    <!-- Head -->
+    <circle cx="-20" cy="-16" r="10" fill="#8C5831" stroke="#402612" stroke-width="2.5"/>
+    <circle cx="20" cy="-16" r="10" fill="#8C5831" stroke="#402612" stroke-width="2.5"/>
+    <circle cx="0" cy="-16" r="18" fill="#8C5831" stroke="#402612" stroke-width="3"/>
+    <ellipse cx="0" cy="-12" rx="13" ry="11" fill="#E8BE96"/>
+    <circle cx="-6" cy="-18" r="2.8" fill="#222"/><circle cx="6" cy="-18" r="2.8" fill="#222"/>
+    <path d="M-7,-7 Q0,-1 7,-7" stroke="#402612" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- Waving arm -->
+    <path d="M14,2 L32,-8" stroke="#8C5831" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="34" cy="-10" r="6" fill="#E8BE96" stroke="#402612" stroke-width="2"/>
+  </g>
+
+  <!-- Monkey 2 (Right Branch holding screwdriver) -->
+  <g transform="translate(578,194)">
+    <path d="M22,22 Q48,18 46,-14" fill="none" stroke="#6E4424" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="0" cy="14" rx="17" ry="20" fill="#8C5831" stroke="#402612" stroke-width="3"/>
+    <ellipse cx="0" cy="16" rx="10" ry="14" fill="#E8BE96"/>
+    <!-- Screwdriver arm -->
+    <path d="M-12,2 L-30,-12" stroke="#8C5831" stroke-width="10" stroke-linecap="round"/>
+    <g transform="translate(-33,-26) rotate(-14)">
+      <rect x="-4" y="6" width="8" height="18" rx="3" fill="#E34B3B" stroke="#4A1712" stroke-width="2"/>
+      <rect x="-1.5" y="-14" width="3" height="20" fill="#AEB8C2" stroke="#3B424A" stroke-width="1.5"/>
+    </g>
+    <!-- Head -->
+    <circle cx="-19" cy="-16" r="9.5" fill="#8C5831" stroke="#402612" stroke-width="2.5"/>
+    <circle cx="19" cy="-16" r="9.5" fill="#8C5831" stroke="#402612" stroke-width="2.5"/>
+    <circle cx="0" cy="-16" r="17" fill="#8C5831" stroke="#402612" stroke-width="3"/>
+    <ellipse cx="0" cy="-12" rx="12" ry="10.5" fill="#E8BE96"/>
+    <circle cx="-5.5" cy="-17" r="2.7" fill="#222"/><circle cx="5.5" cy="-17" r="2.7" fill="#222"/>
+    <path d="M-6,-7 Q0,-1 6,-7" stroke="#402612" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bushes & Flowers -->
+  <g fill="#4E9938" stroke="#2D5A20" stroke-width="3">
+    <circle cx="48" cy="528" r="36"/><circle cx="96" cy="542" r="32"/><circle cx="18" cy="560" r="38"/>
+    <circle cx="720" cy="532" r="38"/><circle cx="766" cy="554" r="36"/><circle cx="678" cy="552" r="30"/>
+  </g>
+  <g stroke="#333" stroke-width="1.2">
+    <circle cx="62" cy="516" r="8" fill="#FF7EA5"/><circle cx="62" cy="516" r="3" fill="#FFD147"/>
+    <circle cx="110" cy="545" r="7" fill="#FFD147"/><circle cx="110" cy="545" r="2.8" fill="#FF8C32"/>
+    <circle cx="710" cy="522" r="8" fill="#C488FF"/><circle cx="710" cy="522" r="3" fill="#FFD147"/>
+    <circle cx="748" cy="552" r="7" fill="#FF7EA5"/><circle cx="748" cy="552" r="2.8" fill="#FFD147"/>
+    <circle cx="24" cy="548" r="6" fill="#FFFFFF"/><circle cx="24" cy="548" r="2.5" fill="#FFD147"/>
+  </g>
+</svg>

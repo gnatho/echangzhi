@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sc-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69B7F5"/>
+      <stop offset="100%" stop-color="#C9E9FF"/>
+    </linearGradient>
+    <linearGradient id="sc-grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9BD365"/>
+      <stop offset="100%" stop-color="#6BA63B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#sc-sky)"/>
+  <g fill="#FFFFFF" opacity="0.92">
+    <ellipse cx="100" cy="115" rx="60" ry="26"/><ellipse cx="148" cy="108" rx="40" ry="22"/>
+    <ellipse cx="670" cy="95" rx="65" ry="24"/><ellipse cx="720" cy="88" rx="40" ry="20"/>
+    <ellipse cx="440" cy="80" rx="46" ry="18"/>
+  </g>
+
+  <!-- Ground & Stone Path -->
+  <rect x="0" y="455" width="800" height="145" fill="url(#sc-grass)"/>
+  <g fill="#C9C1B1" stroke="#6E6557" stroke-width="2.5">
+    <polygon points="175,485 280,485 110,600 0,600 0,565"/>
+    <line x1="100" y1="530" x2="215" y2="530"/><line x1="35" y1="566" x2="155" y2="566"/>
+  </g>
+
+  <!-- Flagpole with dangling rope -->
+  <g stroke="#4B5563" stroke-width="3">
+    <line x1="58" y1="165" x2="58" y2="495" stroke="#B0B8C1" stroke-width="8"/>
+    <line x1="58" y1="165" x2="58" y2="495" stroke="#4B5563" stroke-width="2.5"/>
+    <circle cx="58" cy="160" r="8" fill="#F2C94C" stroke="#5C4412" stroke-width="2.5"/>
+    <path d="M52,175 Q30,270 42,350 Q48,370 36,390" fill="none" stroke="#C9A86A" stroke-width="3.5"/>
+  </g>
+
+  <!-- DEFECT 1: Broken Crooked Roof Railing anchored to roofline -->
+  <g stroke="#3F4752" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M138,228 L138,192 L228,170 M168,185 L168,218 M198,178 L198,210"/>
+    <path d="M320,168 L320,136 L475,104 L468,88 M356,129 L356,162 M398,120 L398,154 M440,111 L440,145"/>
+    <path d="M494,104 L558,76 L622,70 L652,78" stroke="#7A848F" stroke-width="7"/>
+    <path d="M494,104 L558,76 L622,70 L652,78" stroke="#3F4752" stroke-width="2.5"/>
+    <line x1="526" y1="90" x2="526" y2="128" stroke="#3F4752" stroke-width="5"/>
+    <line x1="572" y1="74" x2="572" y2="114" stroke="#3F4752" stroke-width="5"/>
+    <line x1="618" y1="70" x2="622" y2="120" stroke="#3F4752" stroke-width="5"/>
+  </g>
+
+  <!-- Main School Roof -->
+  <polygon points="88,242 356,160 645,102 745,230 132,265" fill="#C95942" stroke="#4D241B" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Roof tile hole -->
+  <polygon points="418,172 474,160 482,190 432,200" fill="#4A4E57" stroke="#26282E" stroke-width="2.5"/>
+
+  <!-- Bell Tower -->
+  <rect x="225" y="106" width="84" height="94" fill="#C9644A" stroke="#4D241B" stroke-width="3.5"/>
+  <polygon points="210,110 267,56 326,110" fill="#C95942" stroke="#4D241B" stroke-width="3.5"/>
+  <rect x="242" y="124" width="50" height="52" rx="8" fill="#4D2C22"/>
+  <path d="M254,164 Q256,134 267,132 Q278,134 280,164 Z" fill="#F2C94C" stroke="#5C4412" stroke-width="2.5"/>
+
+  <!-- Exterior Left Brick Wall -->
+  <polygon points="108,246 376,256 376,488 108,478" fill="#C9644A" stroke="#4D241B" stroke-width="3.5"/>
+  <g stroke="#9E4833" stroke-width="2" opacity="0.65">
+    <line x1="108" y1="286" x2="376" y2="294"/><line x1="108" y1="326" x2="376" y2="334"/>
+    <line x1="108" y1="366" x2="376" y2="374"/><line x1="108" y1="406" x2="376" y2="414"/>
+    <line x1="108" y1="446" x2="376" y2="454"/>
+  </g>
+  <!-- Normal left windows -->
+  <g fill="#9DD4F5" stroke="#4D241B" stroke-width="3">
+    <rect x="122" y="294" width="38" height="52"/><rect x="122" y="370" width="38" height="52"/>
+    <line x1="141" y1="294" x2="141" y2="346"/><line x1="122" y1="320" x2="160" y2="320"/>
+    <line x1="141" y1="370" x2="141" y2="422"/><line x1="122" y1="396" x2="160" y2="396"/>
+  </g>
+  <!-- Right cracked wall -->
+  <polygon points="376,256 485,248 485,480 376,488" fill="#D47459" stroke="#4D241B" stroke-width="3.5"/>
+  <!-- Cutaway Classroom Interior -->
+  <polygon points="466,226 722,226 722,478 466,478" fill="#F0E5CC" stroke="#4D241B" stroke-width="3.5"/>
+  <!-- Classroom wooden floor -->
+  <polygon points="466,478 722,478 738,512 456,512" fill="#C99A63" stroke="#4D241B" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="466,226 594,154 722,226" fill="#8C5D34" stroke="#4D241B" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Bookshelf & Globe inside -->
+  <rect x="478" y="368" width="54" height="110" fill="#B57D44" stroke="#4D241B" stroke-width="2.5"/>
+  <rect x="484" y="382" width="42" height="18" fill="#4E9938"/><rect x="484" y="410" width="42" height="18" fill="#4A8FE2"/>
+  <circle cx="505" cy="350" r="15" fill="#6EC2E8" stroke="#2D4A5E" stroke-width="2.5"/>
+
+  <!-- DEFECT 2: Red Door Off Hinges -->
+  <rect x="200" y="302" width="76" height="176" fill="#4A3F38" stroke="#4D241B" stroke-width="3.5"/>
+  <g transform="translate(216,390) rotate(-13)">
+    <rect x="-34" y="-82" width="74" height="166" rx="3" fill="#D9453B" stroke="#4D1A16" stroke-width="3.5"/>
+    <rect x="-24" y="-68" width="22" height="44" fill="#B3DEF7" stroke="#4D1A16" stroke-width="2.5"/>
+    <rect x="8" y="-68" width="22" height="44" fill="#B3DEF7" stroke="#4D1A16" stroke-width="2.5"/>
+    <rect x="-24" y="-4" width="22" height="48" fill="#B8332B" stroke="#4D1A16" stroke-width="2"/>
+    <rect x="8" y="-4" width="22" height="48" fill="#B8332B" stroke="#4D1A16" stroke-width="2"/>
+    <circle cx="-24" cy="24" r="6" fill="#E8ECEF" stroke="#333" stroke-width="2"/>
+    <rect x="36" y="44" width="12" height="12" fill="#5C626E" stroke="#222" stroke-width="2"/>
+  </g>
+  <rect x="176" y="476" width="118" height="16" fill="#C9C5BC" stroke="#4D4840" stroke-width="2.5"/>
+
+  <!-- DEFECT 3: Cracked Brick Wall with Duct Tape -->
+  <path d="M312,265 L342,298 L318,325 L354,365 L322,402 L348,448" fill="none" stroke="#3A2218" stroke-width="5" stroke-linejoin="round"/>
+  <g transform="translate(332,338) rotate(36)"><rect x="-26" y="-8" width="52" height="16" fill="#D1D5DB" stroke="#4B5563" stroke-width="2"/></g>
+  <g transform="translate(332,338) rotate(-36)"><rect x="-26" y="-8" width="52" height="16" fill="#F2C94C" stroke="#5C4412" stroke-width="2"/></g>
+  <g transform="translate(338,402) rotate(34)"><rect x="-26" y="-8" width="52" height="16" fill="#C9CFD6" stroke="#4B5563" stroke-width="2"/></g>
+  <g transform="translate(338,402) rotate(-34)"><rect x="-26" y="-8" width="52" height="16" fill="#C9CFD6" stroke="#4B5563" stroke-width="2"/></g>
+
+  <!-- DEFECT 4: Giant Wall Clock Hanging Upside Down on Rope -->
+  <g transform="translate(604,295)">
+    <path d="M-2,-68 Q-12,-46 0,-26" fill="none" stroke="#8C6D46" stroke-width="4"/>
+    <circle cx="0" cy="14" r="34" fill="#E6E9ED" stroke="#3B424A" stroke-width="4"/>
+    <circle cx="0" cy="14" r="27" fill="#FFFFFF" stroke="#B0B8C1" stroke-width="2"/>
+    <line x1="0" y1="14" x2="-8" y2="-4" stroke="#222" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="0" y1="14" x2="10" y2="28" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="14" r="3.5" fill="#D9453B"/>
+    <line x1="0" y1="48" x2="0" y2="66" stroke="#555" stroke-width="3"/>
+    <polygon points="0,62 -10,80 10,80" fill="#B0B8C1" stroke="#3B424A" stroke-width="2.5"/>
+  </g>
+
+  <!-- DEFECT 5: Leaking Water Pipe Spraying -->
+  <g>
+    <path d="M490,486 L490,404 Q490,388 510,388" fill="none" stroke="#3B424A" stroke-width="20" stroke-linecap="round"/>
+    <path d="M490,486 L490,404 Q490,388 510,388" fill="none" stroke="#8A95A1" stroke-width="12" stroke-linecap="round"/>
+    <path d="M512,386 Q545,358 572,384 M512,390 Q545,380 568,408 M514,382 Q538,348 560,362" fill="none" stroke="#4CB4F5" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="486" cy="498" rx="44" ry="10" fill="#77C9FF" stroke="#2E86C1" stroke-width="2"/>
+  </g>
+
+  <!-- DEFECT 6: Upside-Down Desk & Chair -->
+  <g transform="translate(576,472)">
+    <rect x="-36" y="-8" width="72" height="22" fill="#9AA3AD" stroke="#3B424A" stroke-width="3"/>
+    <rect x="-40" y="10" width="80" height="10" rx="2" fill="#E8B968" stroke="#5C4412" stroke-width="2.5"/>
+    <g stroke="#3B424A" stroke-width="5" stroke-linecap="round">
+      <line x1="-26" y1="-8" x2="-30" y2="-56"/>
+      <line x1="24" y1="-8" x2="28" y2="-56"/>
+      <line x1="-12" y1="-8" x2="-10" y2="-48"/>
+      <line x1="12" y1="-8" x2="10" y2="-48"/>
+    </g>
+    <rect x="-46" y="-36" width="38" height="10" rx="2" transform="rotate(-12 -27 -31)" fill="#E8B968" stroke="#5C4412" stroke-width="2.5"/>
+  </g>
+
+  <!-- DEFECT 7: Sideways Green Chalkboard -->
+  <g transform="translate(674,414) rotate(12)">
+    <rect x="-38" y="-58" width="76" height="116" rx="3" fill="#B57E48" stroke="#4D2E14" stroke-width="3.5"/>
+    <rect x="-30" y="-50" width="60" height="100" fill="#3B6E4A" stroke="#24452E" stroke-width="2"/>
+    <path d="M-16,-24 Q0,-12 18,-22 M-18,12 Q4,2 14,24" stroke="#E5F2E8" stroke-width="3" fill="none" opacity="0.55" stroke-linecap="round"/>
+    <line x1="32" y1="-34" x2="48" y2="-38" stroke="#6B7280" stroke-width="5"/><line x1="32" y1="22" x2="48" y2="26" stroke="#6B7280" stroke-width="5"/>
+  </g>
+
+  <!-- Bushes -->
+  <g fill="#4D9436" stroke="#2D5A20" stroke-width="3">
+    <circle cx="88" cy="492" r="32"/><circle cx="122" cy="500" r="24"/>
+    <circle cx="380" cy="495" r="28"/><circle cx="722" cy="488" r="30"/><circle cx="755" cy="500" r="26"/>
+  </g>
+</svg>

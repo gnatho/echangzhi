@@ -398,8 +398,8 @@
   },
   "books": {
     "name": "Books — Super Minds",
-    "version": "1.0.3",
-    "date": "2026-12-19",
+    "version": "1.0.4",
+    "date": "2026-12-20",
     "files": [
       "books/index.html"
     ]
@@ -434,6 +434,23 @@
       "books/sm5-p35/goingToAssets.js",
       "books/sm5-p35/going-to-data.js",
       "books/sm5-p35/going-to-engine.js"
+    ]
+  },
+  "sm6-p35-games": {
+    "name": "Super Minds 6 · Page 35 — Past Passive Studio",
+    "version": "1.0.0",
+    "date": "2026-12-20",
+    "files": [
+      "books/sm6-p35/index.html",
+      "books/sm6-p35/css/styles.css",
+      "books/sm6-p35/js/audio.js",
+      "books/sm6-p35/js/data.js",
+      "books/sm6-p35/js/app.js",
+      "books/sm6-p35/assets/images/treehouse.svg",
+      "books/sm6-p35/assets/images/school.svg",
+      "books/sm6-p35/assets/images/bakery.svg",
+      "books/sm6-p35/assets/images/pyramid.svg",
+      "books/sm6-p35/assets/images/garage.svg"
     ]
   },
   "comparatives-games": {
