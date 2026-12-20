@@ -181,7 +181,9 @@ PHONICS GAME/
 - Initial roster loads the shared `data/students.js` class list (25 single-name `username`s sorted A–Z, matching Page 35), keeping `DEFAULT_NAMES` as a fallback; player names are saved in `localStorage`.
 - No external CDNs or network calls; all art is inline SVG.
 - Integration: `📚 Books` link in the topbar returns to `../index.html` on all three pages; `static/performance.css` is linked last; `data-component="sm6-p37-games"` drives the version badge via `../../version-display.js`.
-- Registered in `sw.js` precache (`VERSION` bumped to 1.3.22, also precaching `data/students.js`), `version-registry.json`, and `version-display.js` as `sm6-p37-games`; `books` version bumped to 1.0.5.
+- Short-landscape fit (e.g. 1280×800 browser window): a `(orientation: landscape) and (min-width: 900px) and (max-height: 900px)` block in `css/styles.css` compacts the shared chrome and caps the 4:3 boards (`.bp-grid`, `.mm-grid`) from viewport height so every Memory Match row (3 or 4 rows) and Blind Point board stays fully on screen without scrolling; Save the Jungle panorama/card zone is compacted the same way.
+- Topbar has a `⛶` fullscreen toggle (`#fs-toggle`) on all three pages (`AppUI.mountFullscreenButton` in `js/app.js`, supports `webkit` prefixed APIs, reflects state with `.on`).
+- Registered in `sw.js` precache (`VERSION` bumped to 1.3.23, also precaching `data/students.js`), `version-registry.json`, and `version-display.js` as `sm6-p37-games`; `books` version bumped to 1.0.5.
 
 ### Reading Explorer (`reading_explorer/`)
 

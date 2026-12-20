@@ -326,6 +326,44 @@
     });
   }
 
+  function fullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function mountFullscreenButton(btnId) {
+    const b = document.getElementById(btnId);
+    if (!b) return;
+    const sync = () => {
+      const on = !!fullscreenElement();
+      b.classList.toggle('on', on);
+      b.title = on ? 'Exit fullscreen' : 'Fullscreen';
+      b.setAttribute('aria-label', on ? 'Exit fullscreen' : 'Enter fullscreen');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    };
+    b.addEventListener('click', () => {
+      try {
+        if (!fullscreenElement()) {
+          const target = document.documentElement;
+          const req = target.requestFullscreen || target.webkitRequestFullscreen;
+          if (req) {
+            const p = req.call(target);
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+        } else {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exit) {
+            const p = exit.call(document);
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+        }
+      } catch (_) {}
+      if (global.SFX) global.SFX.click();
+    });
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('webkitfullscreenchange', sync);
+    sync();
+  }
+
   function mountSoundButton(btnId) {
     const b = document.getElementById(btnId);
     if (!b) return;
@@ -350,6 +388,7 @@
     closeRoster,
     mountStudentBar,
     mountSoundButton,
+    mountFullscreenButton,
     renderRosterModal
   };
 })(window);
