@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-component="uni-story-exam">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06070a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Story Exam — Uni</title>
+<link rel="icon" type="image/svg+xml" href="../../static/imgs/icon.svg">
+<link rel="stylesheet" href="story-exam.css">
+<link rel="stylesheet" href="../../static/performance.css">
+</head>
+<body>
+
+<header class="bar" id="bar">
+    <a class="bar-btn bar-back" href="index.html" aria-label="Back to Uni">←<span class="bar-label"> Uni</span></a>
+    <div class="bar-title">Story Exam</div>
+    <div class="bar-right">
+        <button class="bar-btn" id="settingsBtn" type="button" aria-label="Settings" title="Settings">⚙</button>
+        <button class="bar-btn" id="fsBtn" type="button" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+    </div>
+</header>
+
+<main id="stage">
+    <section class="cover" id="cover" role="button" tabindex="0" aria-label="Reveal a random story">
+        <div class="cover-inner">
+            <p class="cover-kicker">Oral exam</p>
+            <h1 class="cover-title">Story Exam</h1>
+            <div class="cover-play" aria-hidden="true">▶</div>
+            <p class="cover-cta" id="coverCta">Tap anywhere to reveal a story</p>
+            <p class="cover-last" id="coverLast"></p>
+            <p class="cover-meta" id="coverMeta">15 s to look · 1:00 to speak</p>
+        </div>
+    </section>
+
+    <section class="exam" id="exam" hidden>
+        <div class="image-pane">
+            <img id="storyImg" alt="Story with four numbered pictures" draggable="false">
+        </div>
+
+        <aside class="rail" aria-label="Exam timer">
+            <div class="ring-wrap" id="ringWrap">
+                <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="ringGrad" x1="1" y1="0.5" x2="0.5" y2="0">
+                            <stop offset="0" stop-color="#38bdf8"></stop>
+                            <stop offset="1" stop-color="#fbbf24"></stop>
+                        </linearGradient>
+                    </defs>
+                    <circle class="ring-track" cx="60" cy="60" r="54"></circle>
+                    <circle class="ring-progress" id="ringProgress" cx="60" cy="60" r="54"></circle>
+                </svg>
+                <div class="ring-center">
+                    <div class="ring-seconds" id="ringSeconds">15</div>
+                    <div class="ring-unit" id="ringUnit">seconds</div>
+                </div>
+            </div>
+            <p class="rail-label" id="railLabel">Look at the pictures</p>
+            <div class="real-timer" id="realTimer">0:00</div>
+            <p class="rail-sub" id="railSub">You have 15 seconds</p>
+            <div class="rail-actions">
+                <button class="action-btn" id="actionBtn" type="button" hidden>Start speaking</button>
+                <button class="ghost-btn" id="skipBtn" type="button">Skip prep →</button>
+            </div>
+        </aside>
+    </section>
+</main>
+
+<div class="modal" id="settings" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="modal-head">
+            <h2 id="settingsTitle">Story Exam settings</h2>
+            <button class="modal-close" id="closeSettingsBtn" type="button" aria-label="Close settings">×</button>
+        </div>
+
+        <div class="field">
+            <div class="field-head">
+                <span class="field-label">Look at the pictures</span>
+                <span class="field-hint">Preparation time</span>
+            </div>
+            <div class="chips" id="prepChips">
+                <button class="chip" type="button" data-value="10">10 s</button>
+                <button class="chip" type="button" data-value="15">15 s</button>
+                <button class="chip" type="button" data-value="20">20 s</button>
+                <button class="chip" type="button" data-value="30">30 s</button>
+                <button class="chip" type="button" data-value="45">45 s</button>
+            </div>
+        </div>
+
+        <div class="field">
+            <div class="field-head">
+                <span class="field-label">Speaking time</span>
+                <span class="field-hint">Target to fill the ring</span>
+            </div>
+            <div class="chips" id="targetChips">
+                <button class="chip" type="button" data-value="30">30 s</button>
+                <button class="chip" type="button" data-value="45">45 s</button>
+                <button class="chip" type="button" data-value="60">1 min</button>
+                <button class="chip" type="button" data-value="90">90 s</button>
+                <button class="chip" type="button" data-value="120">2 min</button>
+                <button class="chip" type="button" data-value="180">3 min</button>
+            </div>
+        </div>
+
+        <div class="deck-row">
+            <div>
+                <div class="field-label">Story deck</div>
+                <div class="field-hint" id="deckStatus">0 of 0 stories used</div>
+            </div>
+            <button class="ghost-btn reset-deck" id="resetDeckBtn" type="button">Reset deck</button>
+        </div>
+
+        <button class="done-btn" id="doneSettingsBtn" type="button">Done</button>
+    </div>
+</div>
+
+<script src="story-list.js"></script>
+<script src="story-exam.js"></script>
+<script src="../../version-display.js"></script>
+</body>
+</html>

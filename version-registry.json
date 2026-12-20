@@ -1,8 +1,8 @@
 {
   "hub": {
     "name": "Hub Page",
-    "version": "1.0.4",
-    "date": "2026-12-13",
+    "version": "1.0.5",
+    "date": "2026-12-20",
     "files": [
       "index.html"
     ]
@@ -71,10 +71,10 @@
   },
   "pair-selector-uni": {
     "name": "Student Pair Selector (Uni)",
-    "version": "1.0.0",
-    "date": "2026-05-07",
+    "version": "1.0.1",
+    "date": "2026-12-20",
     "files": [
-      "uni.html"
+      "extras/uni/pairs.html"
     ]
   },
   "pair-selector-mid": {
@@ -482,6 +482,36 @@
       "games/comparatives/comparatives.css",
       "games/comparatives/data.js",
       "games/comparatives/comparatives.js"
+    ]
+  },
+  "uni-hub": {
+    "name": "Uni Hub",
+    "version": "1.0.0",
+    "date": "2026-12-20",
+    "files": [
+      "extras/uni/index.html",
+      "extras/uni/uni.css"
+    ]
+  },
+  "uni-countdown": {
+    "name": "Uni Countdown",
+    "version": "1.0.0",
+    "date": "2026-12-20",
+    "files": [
+      "extras/uni/countdown.html",
+      "extras/uni/countdown.js"
+    ]
+  },
+  "uni-story-exam": {
+    "name": "Uni Story Exam",
+    "version": "1.0.0",
+    "date": "2026-12-20",
+    "files": [
+      "extras/uni/story-exam.html",
+      "extras/uni/story-exam.css",
+      "extras/uni/story-exam.js",
+      "extras/uni/story-list.js",
+      "extras/uni/story-images"
     ]
   }
 }

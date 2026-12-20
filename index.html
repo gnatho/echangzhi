@@ -375,6 +375,7 @@
         .cat-grammar2 { background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); }
         .cat-documentary { background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); }
         .cat-story { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); }
+        .cat-uni { background: linear-gradient(135deg, #e8b44a 0%, #8e5a1e 100%); }
 
         /* Video Player Mockup */
         .video-player-container {
@@ -661,7 +662,7 @@
 
             <button class="gateway-btn btn-extras" onclick="showScreen('extras')">
                 🧩 Extras
-                <span>Reading Explorer inside</span>
+                <span>Reading Explorer · Uni</span>
             </button>
         </div>
     </div>
@@ -671,6 +672,7 @@
         <button class="back-btn" onclick="showScreen('main-hub')">← Back</button>
         <div class="section-title">🧩 Extras</div>
         <div class="category-grid">
+            <a class="category-tile cat-uni" href="extras/uni/">🎓 Uni</a>
             <a class="category-tile cat-story" href="reading_explorer/">📚 Reading Explorer</a>
         </div>
     </div>
@@ -793,6 +795,15 @@
                 document.exitFullscreen();
             }
         }
+
+        // Deep link back into a sub-screen, e.g. index.html?screen=extras
+        (function() {
+            var params = new URLSearchParams(window.location.search);
+            var screen = params.get('screen');
+            if (screen && document.getElementById(screen)) {
+                showScreen(screen);
+            }
+        })();
     </script>
 
 <script src="version-display.js"></script>

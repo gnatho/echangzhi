@@ -1,14 +1,14 @@
 (function(){
   var registry = {
-    "hub":{"n":"Hub Page","v":"1.0.4","d":"2026-12-13"},
+    "hub":{"n":"Hub Page","v":"1.0.5","d":"2026-12-20"},
     "phonics-app":{"n":"Phonics App","v":"1.0.0","d":"2026-05-07"},
     "phonics2-app":{"n":"Phonics 2 — Sound Sweep","v":"1.0.0","d":"2026-12-03"},
-    "spin-wheel":{"n":"Spin Wheel","v":"1.0.0","d":"2026-11-29"},
+    "spin-wheel":{"n":"Spin Wheel","v":"1.0.0","d":"2026-05-07"},
     "spin-pen":{"n":"Spin the Pen","v":"1.0.0","d":"2026-05-07"},
     "soundboard":{"n":"Soundboard","v":"1.0.0","d":"2026-05-07"},
     "audio-player":{"n":"Audio Player","v":"1.0.0","d":"2026-06-22"},
     "key-tester":{"n":"Key Tester","v":"1.0.0","d":"2026-05-07"},
-    "pair-selector-uni":{"n":"Student Pair Selector (Uni)","v":"1.0.0","d":"2026-05-07"},
+    "pair-selector-uni":{"n":"Student Pair Selector (Uni)","v":"1.0.1","d":"2026-12-20"},
     "pair-selector-mid":{"n":"Student Pair Selector (Mid)","v":"1.0.0","d":"2026-05-07"},
     "games-hub":{"n":"Games Hub","v":"1.0.3","d":"2026-12-18"},
     "car-game":{"n":"Arcade Bumpers","v":"1.0.0","d":"2026-05-07"},
@@ -44,7 +44,10 @@
     "sm5-p35-games":{"n":"Super Minds 5 · Page 35 — Be Going To Adventure Games","v":"1.0.0","d":"2026-12-19"},
     "sm6-p35-games":{"n":"Super Minds 6 · Page 35 — Past Passive Studio","v":"1.0.1","d":"2026-12-20"},
     "sm6-p37-games":{"n":"Super Minds 6 · Page 37 — Quantifier Games","v":"1.0.1","d":"2026-12-20"},
-    "comparatives-games":{"n":"Comparatives & Superlatives","v":"1.0.0","d":"2026-12-18"}
+    "comparatives-games":{"n":"Comparatives & Superlatives","v":"1.0.0","d":"2026-12-18"},
+    "uni-hub":{"n":"Uni Hub","v":"1.0.0","d":"2026-12-20"},
+    "uni-countdown":{"n":"Uni Countdown","v":"1.0.0","d":"2026-12-20"},
+    "uni-story-exam":{"n":"Uni Story Exam","v":"1.0.0","d":"2026-12-20"}
   };
 
   function init() {

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-component="uni-countdown">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0c11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Countdown — Uni</title>
+<link rel="icon" type="image/svg+xml" href="../../static/imgs/icon.svg">
+<link rel="stylesheet" href="uni.css">
+<link rel="stylesheet" href="../../static/performance.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="back-link" href="index.html">← <span>Uni</span></a>
+    <div class="topbar-title">Countdown</div>
+    <div class="topbar-actions">
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="Sound on" title="Sound on">🔊</button>
+        <button class="icon-btn" type="button" onclick="toggleFullscreen()" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+    </div>
+</header>
+
+<main class="countdown-main">
+    <div class="cd-ring" id="cdRing">
+        <svg class="cd-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="cd-track" cx="60" cy="60" r="54"></circle>
+            <circle class="cd-progress" id="cdProgress" cx="60" cy="60" r="54"></circle>
+        </svg>
+        <div class="cd-center">
+            <div class="cd-time" id="cdTime">3:00</div>
+            <div class="cd-label" id="cdLabel">ready</div>
+        </div>
+    </div>
+
+    <div class="presets" id="presets" aria-label="Countdown presets">
+        <button class="preset" type="button" data-min="1">1 min</button>
+        <button class="preset" type="button" data-min="2">2 min</button>
+        <button class="preset" type="button" data-min="3">3 min</button>
+        <button class="preset" type="button" data-min="5">5 min</button>
+        <button class="preset" type="button" data-min="10">10 min</button>
+        <button class="preset" type="button" data-min="15">15 min</button>
+    </div>
+
+    <div class="cd-adjust" aria-label="Fine adjustment">
+        <button class="chip-btn" type="button" data-delta="-30">−30 s</button>
+        <button class="chip-btn" type="button" data-delta="30">+30 s</button>
+    </div>
+
+    <div class="cd-controls">
+        <button class="primary-btn" id="startBtn" type="button">Start</button>
+        <button class="secondary-btn" id="resetBtn" type="button">Reset</button>
+    </div>
+</main>
+
+<script src="countdown.js"></script>
+<script src="../../version-display.js"></script>
+</body>
+</html>

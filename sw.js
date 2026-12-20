@@ -1,5 +1,5 @@
 /* Phonics Game Service Worker — offline support */
-const VERSION = '1.3.23';
+const VERSION = '1.3.24';
 const PRECACHE = 'phonics-precache-' + VERSION;
 const RUNTIME  = 'phonics-runtime-' + VERSION;
 const AUDIO    = 'phonics-audio-' + VERSION;
@@ -170,7 +170,60 @@ const PRECACHE_URLS = [
   'reading_explorer/level-4/index.html',
   'reading_explorer/level-5/index.html',
   'reading_explorer/level-3/unit-12a/index.html',
-  'reading_explorer/level-4/unit-1a/index.html'
+  'reading_explorer/level-4/unit-1a/index.html',
+  'uni.html',
+  'extras/uni/index.html',
+  'extras/uni/uni.css',
+  'extras/uni/pairs.html',
+  'extras/uni/countdown.html',
+  'extras/uni/countdown.js',
+  'extras/uni/story-exam.html',
+  'extras/uni/story-exam.css',
+  'extras/uni/story-exam.js',
+  'extras/uni/story-list.js',
+  'extras/uni/story-images/story-01.jpg',
+  'extras/uni/story-images/story-02.jpg',
+  'extras/uni/story-images/story-03.jpg',
+  'extras/uni/story-images/story-04.jpg',
+  'extras/uni/story-images/story-05.jpg',
+  'extras/uni/story-images/story-06.jpg',
+  'extras/uni/story-images/story-07.jpg',
+  'extras/uni/story-images/story-08.jpg',
+  'extras/uni/story-images/story-09.jpg',
+  'extras/uni/story-images/story-10.jpg',
+  'extras/uni/story-images/story-11.jpg',
+  'extras/uni/story-images/story-12.jpg',
+  'extras/uni/story-images/story-13.jpg',
+  'extras/uni/story-images/story-14.jpg',
+  'extras/uni/story-images/story-15.jpg',
+  'extras/uni/story-images/story-16.jpg',
+  'extras/uni/story-images/story-17.jpg',
+  'extras/uni/story-images/story-18.jpg',
+  'extras/uni/story-images/story-19.jpg',
+  'extras/uni/story-images/story-20.jpg',
+  'extras/uni/story-images/story-21.jpg',
+  'extras/uni/story-images/story-22.jpg',
+  'extras/uni/story-images/story-23.jpg',
+  'extras/uni/story-images/story-24.jpg',
+  'extras/uni/story-images/story-25.jpg',
+  'extras/uni/story-images/story-26.jpg',
+  'extras/uni/story-images/story-27.jpg',
+  'extras/uni/story-images/story-28.jpg',
+  'extras/uni/story-images/story-29.jpg',
+  'extras/uni/story-images/story-30.jpg',
+  'extras/uni/story-images/story-31.jpg',
+  'extras/uni/story-images/story-32.jpg',
+  'extras/uni/story-images/story-33.jpg',
+  'extras/uni/story-images/story-34.jpg',
+  'extras/uni/story-images/story-35.jpg',
+  'extras/uni/story-images/story-36.jpg',
+  'extras/uni/story-images/story-37.jpg',
+  'extras/uni/story-images/story-38.jpg',
+  'extras/uni/story-images/story-39.jpg',
+  'extras/uni/story-images/story-40.jpg',
+  'extras/uni/story-images/story-41.jpg',
+  'extras/uni/story-images/story-42.jpg',
+  'extras/uni/story-images/story-43.jpg'
 ];
 
 self.addEventListener('install', (event) => {

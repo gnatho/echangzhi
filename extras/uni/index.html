@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-component="uni-hub">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0c11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Uni — Teaching Toolkit</title>
+<link rel="icon" type="image/svg+xml" href="../../static/imgs/icon.svg">
+<link rel="stylesheet" href="uni.css">
+<link rel="stylesheet" href="../../static/performance.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="back-link" href="../../index.html?screen=extras">← <span>Extras</span></a>
+    <div class="topbar-title">Uni</div>
+    <div class="topbar-actions">
+        <button class="icon-btn" type="button" onclick="toggleFullscreen()" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+    </div>
+</header>
+
+<main class="hub">
+    <header class="hub-head">
+        <p class="kicker">University teaching toolkit</p>
+        <h1>Uni</h1>
+        <p class="lede">Everything for the university classroom in one place: random student pairs, a countdown clock, and the storytelling oral exam.</p>
+    </header>
+
+    <nav class="tool-grid" aria-label="Uni tools">
+        <a class="tool-card tool-pairs" href="pairs.html">
+            <span class="tool-icon" aria-hidden="true">👥</span>
+            <h2>Student Pairs</h2>
+            <p>Split-screen random pair picker with a built-in countdown timer.</p>
+            <span class="tool-cta">Open pairs →</span>
+        </a>
+
+        <a class="tool-card tool-countdown" href="countdown.html">
+            <span class="tool-icon" aria-hidden="true">⏱</span>
+            <h2>Countdown</h2>
+            <p>A big, calm classroom clock for any activity. Presets from one to fifteen minutes.</p>
+            <span class="tool-cta">Open countdown →</span>
+        </a>
+
+        <a class="tool-card tool-story" href="story-exam.html">
+            <span class="tool-icon" aria-hidden="true">🗣</span>
+            <h2>Story Exam</h2>
+            <p>Reveal a random four-picture story, give 15 seconds to look, then time the student speaking.</p>
+            <span class="tool-cta">Open story exam →</span>
+        </a>
+    </nav>
+
+    <p class="hub-note">Designed for the classroom tablet. The Story Exam is silent on purpose, so students can keep speaking past the target.</p>
+</main>
+
+<script>
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(function () {});
+        } else {
+            document.exitFullscreen();
+        }
+    }
+</script>
+<script src="../../version-display.js"></script>
+</body>
+</html>
