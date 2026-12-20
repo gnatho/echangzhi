@@ -24,12 +24,23 @@
 </header>
 
 <main id="stage">
-    <section class="cover" id="cover" role="button" tabindex="0" aria-label="Reveal a random story">
-        <div class="cover-inner">
-            <p class="cover-kicker">Oral exam</p>
+    <section class="cover" id="cover" aria-label="Story picker">
+        <div class="cover-head">
             <h1 class="cover-title">Story Exam</h1>
-            <div class="cover-play" aria-hidden="true">▶</div>
-            <p class="cover-cta" id="coverCta">Tap anywhere to reveal a story</p>
+            <p class="cover-cta" id="coverCta">Pick a number — or tap Random for a surprise</p>
+        </div>
+
+        <div class="orbit" id="orbit">
+            <div class="orbit-track" id="orbitTrack" aria-hidden="true"></div>
+            <div class="orbit-track orbit-track-inner" id="orbitTrackInner" aria-hidden="true" hidden></div>
+            <div class="orbit-numbers" id="storyNumbers" role="group" aria-label="Story numbers"></div>
+            <button class="random-btn" id="randomBtn" type="button" aria-label="Random story" title="Random story">
+                <span class="random-icon" aria-hidden="true">🎲</span>
+                <span class="random-label">Random</span>
+            </button>
+        </div>
+
+        <div class="cover-foot">
             <p class="cover-last" id="coverLast"></p>
             <p class="cover-meta" id="coverMeta">15 s to look · 1:00 to speak</p>
         </div>
@@ -107,10 +118,12 @@
         <div class="deck-row">
             <div>
                 <div class="field-label">Story deck</div>
-                <div class="field-hint" id="deckStatus">0 of 0 stories used</div>
+                <div class="field-hint" id="deckStatus">0 of 0 used this session</div>
             </div>
-            <button class="ghost-btn reset-deck" id="resetDeckBtn" type="button">Reset deck</button>
+            <button class="ghost-btn reset-deck" id="resetDeckBtn" type="button" title="Clear used stories and shuffle the numbers again">Reset &amp; shuffle</button>
         </div>
+
+        <p class="deck-note">Numbers are shuffled for every new browser session and stay fixed while this tab is open. Each story can be picked only once per session.</p>
 
         <button class="done-btn" id="doneSettingsBtn" type="button">Done</button>
     </div>
