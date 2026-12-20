@@ -1,5 +1,5 @@
 /* Phonics Game Service Worker — offline support */
-const VERSION = '1.3.21';
+const VERSION = '1.3.22';
 const PRECACHE = 'phonics-precache-' + VERSION;
 const RUNTIME  = 'phonics-runtime-' + VERSION;
 const AUDIO    = 'phonics-audio-' + VERSION;
@@ -22,6 +22,7 @@ const PRECACHE_URLS = [
   'static/imgs/phonics2/paper.jpg',
   'script.js',
   'data.js',
+  'data/students.js',
   'version-display.js',
   'manifest.json',
   'static/imgs/icon.svg',
@@ -129,6 +130,19 @@ const PRECACHE_URLS = [
   'books/sm6-p35/assets/images/bakery.svg',
   'books/sm6-p35/assets/images/pyramid.svg',
   'books/sm6-p35/assets/images/garage.svg',
+  'books/sm6-p37/index.html',
+  'books/sm6-p37/play.html',
+  'books/sm6-p37/gallery.html',
+  'books/sm6-p37/css/styles.css',
+  'books/sm6-p37/js/config.js',
+  'books/sm6-p37/js/audio.js',
+  'books/sm6-p37/js/students.js',
+  'books/sm6-p37/js/svgs.js',
+  'books/sm6-p37/js/data.js',
+  'books/sm6-p37/js/app.js',
+  'books/sm6-p37/js/game-blind-point.js',
+  'books/sm6-p37/js/game-save-jungle.js',
+  'books/sm6-p37/js/game-memory-match.js',
   'games/town/index.html',
   'games/town/town.js',
   'games/town/town.css',

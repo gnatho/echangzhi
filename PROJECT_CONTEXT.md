@@ -173,6 +173,16 @@ PHONICS GAME/
 - Integration: `Books` link in the top bar returns to `books/index.html`; `static/performance.css` is linked last; `data-component="sm6-p35-games"` drives the version badge via `version-display.js`.
 - Registered in `sw.js` precache (`VERSION` bumped to 1.3.20), `version-registry.json`, and `version-display.js` as `sm6-p35-games`; `books` version bumped to 1.0.4.
 
+### Super Minds 6 · Page 37 — Quantifier Games (`books/sm6-p37/`)
+
+- Three individual-student tablet games for `a lot of / lots of / a few / a little`, reached from **Books → Super Minds 6 → Quantifier Games** (`books/index.html`). They do not appear in the Games hub.
+- `index.html` is the game hub and vocabulary overview; `play.html` is the unified runner (`?game=blind-point`, `?game=save-jungle`, `?game=memory-match`); `gallery.html` previews all 16 noun pairs (32 inline SVGs) with per-card `.svg` download.
+- Shared files: `css/styles.css` (landscape tablet layout, `overflow-x: clip`, `clamp()`), `js/config.js` (`unitId: 'sm6-p37'`, `storagePrefix: 'sm6_p37_'`), `js/audio.js` (Web Audio SFX + optional TTS), `js/students.js` (individual roster, fair random picker, streaks/accuracy, CSV export, localStorage), `js/svgs.js`, `js/data.js` (16 countable/uncountable noun pairs), `js/app.js` (topbar, student bar, roster modal, toasts, confetti) and `js/game-*.js` (Blind Point & Race, Save the Jungle!, Memory Match).
+- Initial roster loads the shared `data/students.js` class list (25 single-name `username`s sorted A–Z, matching Page 35), keeping `DEFAULT_NAMES` as a fallback; player names are saved in `localStorage`.
+- No external CDNs or network calls; all art is inline SVG.
+- Integration: `📚 Books` link in the topbar returns to `../index.html` on all three pages; `static/performance.css` is linked last; `data-component="sm6-p37-games"` drives the version badge via `../../version-display.js`.
+- Registered in `sw.js` precache (`VERSION` bumped to 1.3.22, also precaching `data/students.js`), `version-registry.json`, and `version-display.js` as `sm6-p37-games`; `books` version bumped to 1.0.5.
+
 ### Reading Explorer (`reading_explorer/`)
 
 - Reached from the main hub (`index.html`) via the **🧩 Extras** button, which opens an Extras screen whose only tile for now is Reading Explorer (add future extras as more tiles on that screen). Live URL: `https://gnatho.github.io/echangzhi/reading_explorer/`

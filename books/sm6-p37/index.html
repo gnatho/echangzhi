@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-component="sm6-p37-games">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Minds 6 • Page 37 — Quantifier Games</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="../../static/performance.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-link" href="index.html">
+      <span class="brand-badge">🌿</span>
+      <span>
+        Quantifier Games • p. 37
+        <span class="brand-sub">Super Minds 6 • Unit 3</span>
+      </span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill" href="../index.html" aria-label="Back to Books">📚 Books</a>
+      <a class="nav-pill active" href="index.html">Home</a>
+      <a class="nav-pill" href="play.html?game=blind-point">Blind Point</a>
+      <a class="nav-pill" href="play.html?game=save-jungle">Save the Jungle</a>
+      <a class="nav-pill" href="play.html?game=memory-match">Memory Match</a>
+      <a class="nav-pill" href="gallery.html">SVG Gallery</a>
+      <button class="icon-btn" id="sound-toggle" aria-label="Toggle sound">🔊</button>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <div id="student-bar-slot"></div>
+
+    <section class="hero-card">
+      <div>
+        <span class="hero-eyebrow">Individual Students • Offline Classroom Pack</span>
+        <h1>a lot of / lots of • a few • a little</h1>
+        <p>Three classroom tablet games featuring <strong>16 brand-new illustrated pairs</strong> (32 custom vector scenes) — juice, cola, toys, cookies, honey, balloons, pencils, snow, trees and more — with fair random student picking and individual score tracking.</p>
+        <div class="rule-pills">
+          <span class="rule-chip lot">a lot of / lots of → BIG (any noun)</span>
+          <span class="rule-chip few">a few → SMALL (countable)</span>
+          <span class="rule-chip little">a little → SMALL (uncountable)</span>
+        </div>
+      </div>
+      <div class="hero-preview-grid" id="hero-preview"></div>
+    </section>
+
+    <section class="hub-games-grid">
+      <a class="hub-game-card" href="play.html?game=blind-point">
+        <div class="hgc-art" style="background:#e8f8ef" id="art-g1"></div>
+        <div class="hgc-body">
+          <span class="hgc-num">Game 1 • Activity 3 Upgrade</span>
+          <h2>Blind Point & Race</h2>
+          <span class="hgc-sub">12-tile roulette spin, countdown timer, sneaky Trap Check cards, TTS sentence prompts & speaking bonuses.</span>
+          <div class="hgc-tag" style="color:#147a49">
+            <span>Spin • Speak • Beat Clock</span>
+            <span>Play →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="hub-game-card" href="play.html?game=save-jungle">
+        <div class="hgc-art hgc-art-single" style="background:#e3f3ff" id="art-g2"></div>
+        <div class="hgc-body">
+          <span class="hgc-num">Game 2 • Jungle Chant Sorter</span>
+          <h2>Save the Jungle!</h2>
+          <span class="hgc-sub">Sort countable & uncountable items into the right bucket (tap or drag) to regrow all 10 rainforest trees!</span>
+          <div class="hgc-tag" style="color:#175f9c">
+            <span>Sort • Regrow • Chant</span>
+            <span>Play →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="hub-game-card" href="play.html?game=memory-match">
+        <div class="hgc-art" style="background:#fff4db" id="art-g3"></div>
+        <div class="hgc-body">
+          <span class="hgc-num">Game 3 • Big vs. Small</span>
+          <h2>Memory Match</h2>
+          <span class="hgc-sub">Flip numbered cards to match Big ↔ Small pairs of the same word, then lock in the sentence for +2 points!</span>
+          <div class="hgc-tag" style="color:#b36a00">
+            <span>Flip • Pair • Sentence Lock</span>
+            <span>Play →</span>
+          </div>
+        </div>
+      </a>
+    </section>
+
+    <section class="hub-footer-panel">
+      <div class="info-box">
+        <h3>16 Fresh Vocabulary Pairs (32 Custom SVGs)</h3>
+        <div class="noun-chips" id="noun-chips"></div>
+      </div>
+      <div class="info-box">
+        <h3>Quick Teacher Notes</h3>
+        <p style="margin:0 0 8px;font-size:14.5px;line-height:1.5;color:#415b50;">
+          No teams — every point belongs to an <strong>individual student</strong> saved in <code>localStorage</code> across all three games. Tap <strong>Roster</strong> above to paste your real class list (up to 60 names), award <strong>+1</strong> speaking bonuses, or export scores to CSV.
+        </p>
+        <a class="btn btn-sm btn-outline" href="gallery.html">Open Printable / Flashcard SVG Gallery →</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../data/students.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/students.js"></script>
+  <script src="js/svgs.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    AppUI.mountSoundButton('sound-toggle');
+    AppUI.mountStudentBar('student-bar-slot');
+
+    document.getElementById('hero-preview').innerHTML = [
+      SVGFactory.render('juice', 'big'),
+      SVGFactory.render('toys', 'small'),
+      SVGFactory.render('cola', 'big'),
+      SVGFactory.render('cookies', 'small')
+    ].map((s) => `<div class="hero-mini-card">${s}</div>`).join('');
+
+    document.getElementById('art-g1').innerHTML =
+      SVGFactory.render('balloons', 'big') + SVGFactory.render('honey', 'small');
+    document.getElementById('art-g2').innerHTML =
+      SVGFactory.renderJungleScene(8, 10);
+    document.getElementById('art-g3').innerHTML =
+      SVGFactory.render('cola', 'big') + SVGFactory.render('cola', 'small');
+
+    document.getElementById('noun-chips').innerHTML = GameData.NOUNS.map((n) =>
+      `<span class="nchip ${n.type === 'countable' ? 'cnt' : 'unc'}">${n.label} (${n.type === 'countable' ? 'a few' : 'a little'})</span>`
+    ).join('');
+  </script>
+  <script src="../../version-display.js"></script>
+</body>
+</html>

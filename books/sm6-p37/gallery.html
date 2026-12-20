@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-component="sm6-p37-games">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SVG Flashcard Gallery — Super Minds 6 • p. 37</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="../../static/performance.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-link" href="index.html">
+      <span class="brand-badge">🌿</span>
+      <span>
+        SVG Flashcard Gallery
+        <span class="brand-sub">16 Contrasting Pairs • 32 Vector Scenes</span>
+      </span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill" href="../index.html" aria-label="Back to Books">📚 Books</a>
+      <a class="nav-pill" href="index.html">Home</a>
+      <a class="nav-pill" href="play.html?game=blind-point">Blind Point</a>
+      <a class="nav-pill" href="play.html?game=save-jungle">Save the Jungle</a>
+      <a class="nav-pill" href="play.html?game=memory-match">Memory Match</a>
+      <a class="nav-pill active" href="gallery.html">SVG Gallery</a>
+      <button class="icon-btn" id="sound-toggle" aria-label="Toggle sound">🔊</button>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <div class="game-ctrl-strip" style="margin-bottom:14px;">
+      <div class="ctrl-group">
+        <button class="pill-btn active" data-filter="all">All 16 Pairs (32 SVGs)</button>
+        <button class="pill-btn" data-filter="uncountable">Uncountable (a little)</button>
+        <button class="pill-btn" data-filter="countable">Countable (a few)</button>
+      </div>
+      <span class="progress-badge">Click “↓ SVG” on any card to export standalone vector</span>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </main>
+
+  <script src="../../data/students.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/students.js"></script>
+  <script src="js/svgs.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    AppUI.mountSoundButton('sound-toggle');
+
+    function downloadSvg(nounKey, size) {
+      const raw = SVGFactory.getRaw(nounKey, size);
+      const blob = new Blob([raw], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${nounKey}-${size}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function render(filter = 'all') {
+      const list = GameData.NOUNS.filter((n) => filter === 'all' || n.type === filter);
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = list.map((n) => `
+        <div class="gal-pair">
+          <div class="gal-head">
+            <h3>${n.label}</h3>
+            <span class="nchip ${n.type === 'countable' ? 'cnt' : 'unc'}">${n.type}</span>
+          </div>
+          <div class="gal-row">
+            <div class="gal-card">
+              <div class="gal-art">${SVGFactory.render(n.key, 'big')}</div>
+              <div class="gal-cap">
+                <span>${n.bigPhrase}</span>
+                <button class="dl-svg-btn" data-dl="${n.key}" data-sz="big">↓ SVG</button>
+              </div>
+            </div>
+            <div class="gal-card">
+              <div class="gal-art">${SVGFactory.render(n.key, 'small')}</div>
+              <div class="gal-cap">
+                <span>${n.smallPhrase}</span>
+                <button class="dl-svg-btn" data-dl="${n.key}" data-sz="small">↓ SVG</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('[data-dl]').forEach((b) => {
+        b.addEventListener('click', () => downloadSvg(b.dataset.dl, b.dataset.sz));
+      });
+    }
+
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-filter]').forEach((x) => x.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.filter);
+      });
+    });
+
+    render('all');
+  </script>
+  <script src="../../version-display.js"></script>
+</body>
+</html>

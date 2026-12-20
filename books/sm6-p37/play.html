@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-component="sm6-p37-games">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play — Quantifier Games • p. 37</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="../../static/performance.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-link" href="index.html">
+      <span class="brand-badge">🌿</span>
+      <span>
+        <span id="hdr-game-title">Quantifier Games</span>
+        <span class="brand-sub" id="hdr-unit-sub">Super Minds 6 • Unit 3 • Page 37</span>
+      </span>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-pill" href="../index.html" aria-label="Back to Books">📚 Books</a>
+      <a class="nav-pill" href="index.html">Home</a>
+      <a class="nav-pill" data-nav="blind-point" href="play.html?game=blind-point">Blind Point</a>
+      <a class="nav-pill" data-nav="save-jungle" href="play.html?game=save-jungle">Save the Jungle</a>
+      <a class="nav-pill" data-nav="memory-match" href="play.html?game=memory-match">Memory Match</a>
+      <a class="nav-pill" href="gallery.html">SVGs</a>
+      <button class="icon-btn" id="sound-toggle" aria-label="Toggle sound">🔊</button>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <div id="student-bar-slot"></div>
+    <div id="game-root"></div>
+  </main>
+
+  <script src="../../data/students.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/students.js"></script>
+  <script src="js/svgs.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/game-blind-point.js"></script>
+  <script src="js/game-save-jungle.js"></script>
+  <script src="js/game-memory-match.js"></script>
+  <script>
+    AppUI.mountSoundButton('sound-toggle');
+    AppUI.mountStudentBar('student-bar-slot');
+
+    const params = new URLSearchParams(window.location.search);
+    let gameId = params.get('game') || 'blind-point';
+    if (!window.Games || !window.Games[gameId]) {
+      gameId = 'blind-point';
+    }
+
+    const meta = (window.UNIT_CONFIG?.games || []).find((g) => g.id === gameId);
+    if (meta) {
+      document.title = meta.title + ' — Super Minds 6 p. 37';
+      document.getElementById('hdr-game-title').textContent = meta.title;
+      document.getElementById('hdr-unit-sub').textContent = meta.subtitle;
+    }
+
+    document.querySelectorAll('[data-nav]').forEach((el) => {
+      el.classList.toggle('active', el.dataset.nav === gameId);
+    });
+
+    window.Games[gameId].mount(document.getElementById('game-root'));
+  </script>
+  <script src="../../version-display.js"></script>
+</body>
+</html>

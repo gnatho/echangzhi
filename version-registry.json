@@ -398,7 +398,7 @@
   },
   "books": {
     "name": "Books — Super Minds",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "date": "2026-12-20",
     "files": [
       "books/index.html"
@@ -451,6 +451,26 @@
       "books/sm6-p35/assets/images/bakery.svg",
       "books/sm6-p35/assets/images/pyramid.svg",
       "books/sm6-p35/assets/images/garage.svg"
+    ]
+  },
+  "sm6-p37-games": {
+    "name": "Super Minds 6 · Page 37 — Quantifier Games",
+    "version": "1.0.0",
+    "date": "2026-12-20",
+    "files": [
+      "books/sm6-p37/index.html",
+      "books/sm6-p37/play.html",
+      "books/sm6-p37/gallery.html",
+      "books/sm6-p37/css/styles.css",
+      "books/sm6-p37/js/config.js",
+      "books/sm6-p37/js/audio.js",
+      "books/sm6-p37/js/students.js",
+      "books/sm6-p37/js/svgs.js",
+      "books/sm6-p37/js/data.js",
+      "books/sm6-p37/js/app.js",
+      "books/sm6-p37/js/game-blind-point.js",
+      "books/sm6-p37/js/game-save-jungle.js",
+      "books/sm6-p37/js/game-memory-match.js"
     ]
   },
   "comparatives-games": {
