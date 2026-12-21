@@ -47,7 +47,7 @@
     "comparatives-games":{"n":"Comparatives & Superlatives","v":"1.0.0","d":"2026-12-18"},
     "uni-hub":{"n":"Uni Hub","v":"1.0.0","d":"2026-12-20"},
     "uni-countdown":{"n":"Uni Countdown","v":"1.0.0","d":"2026-12-20"},
-    "uni-story-exam":{"n":"Uni Story Exam","v":"1.0.1","d":"2026-12-20"}
+    "uni-story-exam":{"n":"Uni Story Exam","v":"1.0.2","d":"2026-12-21"}
   };
 
   function init() {

@@ -28,6 +28,7 @@
     var orbitTrackInner = document.getElementById('orbitTrackInner');
     var storyNumbers = document.getElementById('storyNumbers');
     var randomBtn = document.getElementById('randomBtn');
+    var orbitLoader = document.getElementById('orbitLoader');
     var exam = document.getElementById('exam');
     var storyImg = document.getElementById('storyImg');
     var ringProgress = document.getElementById('ringProgress');
@@ -38,6 +39,7 @@
     var railSub = document.getElementById('railSub');
     var actionBtn = document.getElementById('actionBtn');
     var skipBtn = document.getElementById('skipBtn');
+    var resetBtn = document.getElementById('resetBtn');
     var settingsBtn = document.getElementById('settingsBtn');
     var fsBtn = document.getElementById('fsBtn');
     var settings = document.getElementById('settings');
@@ -47,6 +49,12 @@
     var resetDeckBtn = document.getElementById('resetDeckBtn');
     var closeSettingsBtn = document.getElementById('closeSettingsBtn');
     var doneSettingsBtn = document.getElementById('doneSettingsBtn');
+    var resetDialog = document.getElementById('resetDialog');
+    var resetCopy = document.getElementById('resetCopy');
+    var closeResetBtn = document.getElementById('closeResetBtn');
+    var cancelResetBtn = document.getElementById('cancelResetBtn');
+    var confirmResetBtn = document.getElementById('confirmResetBtn');
+    var loaderLabel = orbitLoader.querySelector('.loader-label');
 
     var appSettings = readSettings();
     var session = readSession();
@@ -61,6 +69,7 @@
     var lastResult = 0;
     var actionGuard = 0;
     var layoutFrame = 0;
+    var loadToken = 0;
 
     /* ── Storage ─────────────────────────────────────────────────────────── */
 
@@ -189,6 +198,7 @@
     /* ── Cover ───────────────────────────────────────────────────────────── */
 
     function updateCover() {
+        coverCta.classList.remove('is-error');
         coverCta.textContent = lastResult > 0
             ? 'Next student: pick a number or tap Random'
             : 'Pick a number — or tap Random for a surprise';
@@ -401,8 +411,6 @@
         if (state !== 'cover') return;
         var id = session.order[index];
         if (!id || isUsed(id)) return;
-        markUsed(id);
-        updateBoardState();
         launchStory(id);
     }
 
@@ -413,6 +421,8 @@
             // Full round finished: fresh shuffle, fresh order, fresh deck.
             session.order = shuffle(IMAGES);
             session.used = [];
+            saveSession();
+            updateBoardState();
             unused = session.order.slice();
         }
         var candidates = unused;
@@ -422,38 +432,112 @@
         }
         var id = candidates[Math.floor(Math.random() * candidates.length)];
         if (!id) return;
-        markUsed(id);
-        updateBoardState();
         launchStory(id);
+    }
+
+    function afterPaint(callback) {
+        var done = false;
+        var run = function () {
+            if (done) return;
+            done = true;
+            callback();
+        };
+        requestAnimationFrame(function () {
+            requestAnimationFrame(run);
+        });
+        // Fallback for browsers that throttle rAF in a background tab.
+        window.setTimeout(run, 160);
+    }
+
+    function showLoader() {
+        loaderLabel.textContent = 'Loading…';
+        orbitLoader.hidden = false;
+        orbit.classList.add('is-loading');
+        orbit.setAttribute('aria-busy', 'true');
+        resetBtn.disabled = true;
+    }
+
+    function hideLoader() {
+        orbitLoader.hidden = true;
+        orbit.classList.remove('is-loading');
+        orbit.removeAttribute('aria-busy');
+        resetBtn.disabled = false;
     }
 
     function launchStory(id) {
         if (state !== 'cover' || !id) return;
         state = 'loading';
-        storyImg.src = 'story-images/' + id;
+        var token = ++loadToken;
+        var url = 'story-images/' + id;
+        var settled = false;
+        var timeoutId = 0;
 
-        var revealed = false;
-        var reveal = function () {
-            if (revealed || state !== 'loading') return;
-            revealed = true;
-            cover.hidden = true;
-            exam.hidden = false;
-            document.body.classList.add('is-exam');
-            settingsBtn.hidden = true;
-            exam.classList.remove('revealed');
-            void exam.offsetWidth;
-            requestAnimationFrame(function () {
-                exam.classList.add('revealed');
-            });
-            startPrep();
-        };
+        updateCover();
+        coverCta.textContent = 'Loading story…';
+        showLoader();
 
-        if (typeof storyImg.decode === 'function') {
-            storyImg.decode().then(reveal).catch(reveal);
-        } else {
-            storyImg.onload = reveal;
-            storyImg.onerror = reveal;
+        function settle() {
+            if (settled) return false;
+            settled = true;
+            if (timeoutId) {
+                clearTimeout(timeoutId);
+                timeoutId = 0;
+            }
+            return token === loadToken;
         }
+
+        function fail() {
+            if (!settle()) return;
+            hideLoader();
+            if (state === 'loading') state = 'cover';
+            coverCta.classList.add('is-error');
+            coverCta.textContent = 'Couldn’t load that story — tap the number again';
+            updateDeckStatus();
+        }
+
+        function ready() {
+            if (!settle()) return;
+            // The preload has the bytes; assigning src now never shows the old story.
+            storyImg.src = url;
+            var decoded = typeof storyImg.decode === 'function'
+                ? storyImg.decode().catch(function () {})
+                : Promise.resolve();
+            decoded.then(function () {
+                if (token !== loadToken || state !== 'loading') return;
+                afterPaint(function () {
+                    if (token !== loadToken || state !== 'loading') return;
+                    markUsed(id);
+                    updateBoardState();
+                    hideLoader();
+                    revealExam();
+                });
+            });
+        }
+
+        var preload = new Image();
+        preload.onload = ready;
+        preload.onerror = fail;
+        timeoutId = window.setTimeout(fail, 20000);
+        preload.src = url;
+        if (preload.complete && preload.naturalWidth > 0) ready();
+    }
+
+    function revealExam() {
+        cover.hidden = true;
+        exam.hidden = false;
+        document.body.classList.add('is-exam');
+        settingsBtn.hidden = true;
+        resetBtn.hidden = true;
+        exam.classList.remove('revealed');
+        void exam.offsetWidth;
+        requestAnimationFrame(function () {
+            if (state !== 'loading') return;
+            exam.classList.add('revealed');
+            // Give the loaded picture a beat on screen before the prep clock runs.
+            window.setTimeout(function () {
+                if (state === 'loading') startPrep();
+            }, 300);
+        });
     }
 
     /* ── Prep countdown ──────────────────────────────────────────────────── */
@@ -572,6 +656,8 @@
             setPhase(null);
             cover.hidden = false;
             settingsBtn.hidden = false;
+            resetBtn.hidden = false;
+            resetBtn.disabled = false;
             state = 'cover';
             updateCover();
             updateBoardState();
@@ -609,6 +695,16 @@
         if (event.target === settings) closeSettings();
     });
 
+    resetBtn.addEventListener('click', openResetDialog);
+    resetDeckBtn.addEventListener('click', openResetDialog);
+    closeResetBtn.addEventListener('click', closeResetDialog);
+    cancelResetBtn.addEventListener('click', closeResetDialog);
+    confirmResetBtn.addEventListener('click', resetStories);
+
+    resetDialog.addEventListener('click', function (event) {
+        if (event.target === resetDialog) closeResetDialog();
+    });
+
     prepChips.addEventListener('click', function (event) {
         var btn = event.target.closest('.chip');
         if (!btn) return;
@@ -624,15 +720,6 @@
         appSettings.target = Number(btn.dataset.value);
         saveSettings();
         updateChips();
-        updateCover();
-    });
-
-    resetDeckBtn.addEventListener('click', function () {
-        session.order = shuffle(IMAGES);
-        session.used = [];
-        session.last = null;
-        saveSession();
-        updateBoardState();
         updateCover();
     });
 
@@ -656,6 +743,34 @@
         settings.hidden = true;
     }
 
+    function openResetDialog() {
+        if (state !== 'cover' || IMAGES.length === 0) return;
+        var used = session.used.length;
+        resetCopy.textContent = used === 0
+            ? 'No stories have been used yet. Resetting will still shuffle the numbers and start a fresh deck.'
+            : used + ' of ' + IMAGES.length + ' stories have been used this session. Resetting clears them all and shuffles the numbers again.';
+        resetDialog.hidden = false;
+        cancelResetBtn.focus({ preventScroll: true });
+    }
+
+    function closeResetDialog() {
+        resetDialog.hidden = true;
+    }
+
+    function resetStories() {
+        session.order = shuffle(IMAGES);
+        session.used = [];
+        session.last = null;
+        saveSession();
+        lastResult = 0;
+        closeResetDialog();
+        if (!settings.hidden) closeSettings();
+        updateBoardState();
+        updateCover();
+        coverLast.textContent = 'All ' + IMAGES.length + ' stories reset — fresh deck ready.';
+        requestLayout();
+    }
+
     window.addEventListener('resize', requestLayout);
     if (typeof ResizeObserver === 'function') {
         new ResizeObserver(requestLayout).observe(orbit);
@@ -665,13 +780,18 @@
 
     document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') {
+            if (!resetDialog.hidden) {
+                closeResetDialog();
+                event.preventDefault();
+                return;
+            }
             if (!settings.hidden) {
                 closeSettings();
                 event.preventDefault();
             }
             return;
         }
-        if (!settings.hidden) return;
+        if (!resetDialog.hidden || !settings.hidden) return;
 
         if (event.code === 'Space' || event.key === 'Enter') {
             var tag = event.target && event.target.tagName;
@@ -697,6 +817,7 @@
         coverMeta.textContent = 'Run scripts/compress_story_images.py to build the set';
         randomBtn.hidden = true;
         settingsBtn.hidden = true;
+        resetBtn.hidden = true;
     } else {
         buildBoard();
         updateBoardState();

@@ -504,8 +504,8 @@
   },
   "uni-story-exam": {
     "name": "Uni Story Exam",
-    "version": "1.0.1",
-    "date": "2026-12-20",
+    "version": "1.0.2",
+    "date": "2026-12-21",
     "files": [
       "extras/uni/story-exam.html",
       "extras/uni/story-exam.css",
